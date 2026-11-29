@@ -1,0 +1,25 @@
+# 构建产物
+android/build/
+android/out/
+*.apk.idsig
+
+# 签名材料，绝不入库
+*.jks
+*.keystore
+keystore.properties
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 依赖（本项目没有，但保持习惯）
+node_modules/
+__pycache__/
+*.pyc
+
+# 个人题库：练习用的真实题库不入库
+private/
+*.personal.json

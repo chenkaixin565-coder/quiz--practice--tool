@@ -1,0 +1,52 @@
+name: 发布
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查 APK 是否存在
+        id: apk
+        run: |
+          f=$(ls dist/*.apk 2>/dev/null | head -1)
+          echo "file=$f" >> "$GITHUB_OUTPUT"
+          if [ -n "$f" ]; then
+            echo "size=$(du -h "$f" | cut -f1)" >> "$GITHUB_OUTPUT"
+            echo "sha256=$(sha256sum "$f" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 简表
+        run: |
+          echo "APK: ${{ steps.apk.outputs.file }} (${{ steps.apk.outputs.size }})"
+          echo "SHA256: ${{ steps.apk.outputs.sha256 }}"
+
+      - name: 创建 Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          body: |
+            ## 安装
+
+            下载下面的 `shuatiqi-*.apk`，手机点开安装。Android 7.0 及以上，**不申请任何权限**。
+
+            覆盖安装不会丢题库与进度（包名与签名未变）。
+
+            ## 校验
+
+            ```
+            SHA256: ${{ steps.apk.outputs.sha256 }}
+            ```
+
+            网页版免安装：https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          files: dist/*.apk

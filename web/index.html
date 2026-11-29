@@ -1,0 +1,2551 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<title>刷题器</title>
+<style>
+:root{
+  --bg:#F5F2EC; --card:#FFFEFB; --ink:#1F1B16; --muted:#7C7264; --line:#E3DCCC;
+  --accent:#8C2F26; --accent-soft:#FBF1ED; --green:#2C6E4E; --green-soft:#F0F7F2;
+  --blue:#2A4A66; --blue-soft:#EFF4F8; --gold:#A8814F; --amber:#B07416; --amber-soft:#FBF4E4;
+  --shadow:0 1px 2px rgba(60,45,25,.05), 0 10px 30px -24px rgba(60,45,25,.5);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.6;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+button,select,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+.hd{position:sticky;top:0;z-index:30;background:rgba(245,242,236,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{max-width:860px;margin:0 auto;padding:9px 14px 8px;display:flex;align-items:center;gap:9px}
+.logo{font-weight:800;letter-spacing:.3px;color:var(--accent);font-size:15px;white-space:nowrap;display:flex;flex-direction:column;line-height:1.15}
+.logo em{font-style:normal;font-weight:500;color:var(--muted);font-size:10.5px;letter-spacing:.2px;max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-sp{flex:1}
+.mode{display:flex;background:#EBE5D9;border-radius:9px;padding:2px}
+.mode button{border:0;background:transparent;border-radius:7px;padding:4px 9px;font-size:12.5px;color:#5B5145;font-weight:600}
+.mode button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.ibtn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-size:12.5px;color:#4B4237;font-weight:600}
+.prog{height:2px;background:#E8E1D3}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));transition:width .25s}
+main{max-width:860px;margin:0 auto;padding:13px 14px calc(74px + env(safe-area-inset-bottom))}
+.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font-size:11.5px;padding:1px 8px;border-radius:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ch{color:var(--blue);border-color:#D2DDE7;background:var(--blue-soft)}
+.pill.ok{color:var(--green);border-color:#CCDFD3;background:var(--green-soft)}
+.pill.bad{color:var(--accent);border-color:#EBCDC6;background:var(--accent-soft)}
+.pill.warn{color:#8A6412;border-color:#EADFC0;background:#FBF6E9}
+.pill.half{color:var(--amber);border-color:#EBDCB8;background:var(--amber-soft)}
+.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow)}
+.mat{background:#FBF7EF;border-left:3px solid #D9C6A6;border-radius:0 9px 9px 0;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.75;color:#3B332B}
+.mat .ml{font-size:10.5px;letter-spacing:2px;color:#9C8A6E;margin-bottom:3px;font-weight:700}
+.mat p{margin:0 0 5px}
+.mat p:last-child{margin:0}
+.stem{font-size:16.5px;font-weight:600;margin:2px 0 4px;line-height:1.68;white-space:pre-wrap}
+.stem.blank{font-weight:500;color:var(--muted);font-size:14px}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.qmeta span{font-size:10.5px;color:#9C8E7C;border:1px solid #EDE6D8;border-radius:4px;padding:0 5px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;font-size:14.5px;line-height:1.6;transition:.12s;text-align:left;width:100%}
+.opt:hover{border-color:#D8C6A7}
+.opt .k{flex:0 0 21px;height:21px;border-radius:50%;background:#F2ECE0;color:#6A5B45;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);color:#fff}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:#B4553F;background:#FBEFEB}
+.opt.wrong .k{background:#B4553F;color:#fff}
+.opt.miss{background:#FAFDFB;border-style:dashed;border-color:#BFD8C8}
+.opt.miss .k{background:#CFE3D6;color:#2C6E4E}
+.opt.miss:after{content:"漏选";margin-left:auto;font-size:10px;color:#2C6E4E;border:1px solid #BFD8C8;border-radius:4px;padding:0 4px;align-self:center}
+.player{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:11px;box-shadow:var(--shadow)}
+.pp{width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding-left:2px}
+.pp.ghost{background:#EFE8DB;color:#6A5B45;padding-left:0;font-size:11px;font-weight:700}
+.track{position:relative;flex:1;height:26px;display:flex;align-items:center;cursor:pointer;min-width:50px}
+.track .rail{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:#E8E1D3}
+.track .fill{position:absolute;left:0;height:4px;border-radius:2px;background:var(--accent)}
+.track .knob{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-left:-5px;box-shadow:0 0 0 3px #fff}
+.tm{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.spd{border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 7px;font-size:11.5px;color:#4B4237;font-weight:700;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-size:13.5px;font-weight:600;color:#3B332B}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.gh{background:transparent;color:var(--muted);border-style:dashed}
+.btn:active{transform:translateY(1px)}
+.ans{margin-top:13px;border-top:1px dashed var(--line);padding-top:12px;animation:fade .18s}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.ans .lab{font-size:10.5px;letter-spacing:2px;color:var(--muted);margin-bottom:5px}
+.ans .key{font-weight:700;color:var(--green);font-size:14px}
+.ans p{margin:7px 0 0;font-size:14.5px;color:#3B332B;line-height:1.78}
+.ans .tp{background:#FBF8F2;border-radius:8px;padding:9px 11px;margin-top:8px;font-size:13.5px;color:#5A5044}
+.self{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
+.self .lb{font-size:11.5px;color:var(--muted)}
+.self button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;color:#4B4237}
+.self button.on[data-v="1"]{background:var(--green-soft);border-color:#BFD8C8;color:var(--green)}
+.self button.on[data-v="2"]{background:var(--amber-soft);border-color:#E8D9B4;color:var(--amber)}
+.self button.on[data-v="0"]{background:var(--accent-soft);border-color:#E9C9C1;color:var(--accent)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(245,242,236,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+.nav-in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:7px}
+.pos{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hint{font-size:11.5px;color:var(--muted);text-align:center;margin:12px 0 4px}
+.empty{text-align:center;color:var(--muted);padding:44px 12px;font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(6px);background:#2A241E;color:#fff;font-size:12.5px;padding:7px 14px;border-radius:999px;opacity:0;transition:.22s;pointer-events:none;z-index:60;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(30,25,18,.35);display:none}
+.sheet.show{display:block}
+.sheet .box{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto;-webkit-overflow-scrolling:touch}
+.sheet h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.sheet h3 .grow{flex:1}
+.grp{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:700;margin:14px 0 7px}
+.bank{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:7px}
+.bank .nm{flex:1;min-width:0}
+.bank .nm b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bank .nm span{font-size:11px;color:var(--muted)}
+.bank.cur{border-color:var(--accent);box-shadow:0 0 0 2px rgba(140,47,38,.08)}
+.mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 8px;font-size:11.5px;color:#4B4237}
+.mini.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.mini[disabled]{opacity:.45}
+.filelist{font-size:12px;color:var(--muted);margin:8px 0;line-height:1.7}
+.mk{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);align-items:center}
+.sechead{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+.sechead:before{content:"";width:3px;height:13px;border-radius:2px;background:var(--accent)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;box-shadow:var(--shadow)}
+.qcard .qh{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.qcard .no{font-weight:800;color:var(--ink);font-size:13px}
+.score{background:linear-gradient(135deg,#FFFDF8,#FBF2EA);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px;text-align:center}
+.score .big{font-size:33px;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.score .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.rollist{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;justify-content:center}
+.rollist b{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11.5px;background:#F2ECE0;color:#6A5B45;font-weight:600}
+.rollist b.ok{background:var(--green-soft);color:var(--green)}
+.rollist b.bad{background:var(--accent-soft);color:var(--accent)}
+.rollist b.half{background:var(--amber-soft);color:var(--amber)}
+.filters{display:block}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:12px;color:#5B5145;white-space:nowrap}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stats{display:flex;gap:0;border:1px solid var(--line);border-radius:11px;background:var(--card);overflow:hidden;margin-bottom:10px}
+.stats div{flex:1;text-align:center;padding:7px 4px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.stats span{font-size:10.5px;color:var(--muted)}
+.stats .g b{color:var(--green)} .stats .r b{color:var(--accent)} .stats .a b{color:var(--amber)}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12.5px;line-height:1.6;background:#fff;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:430px){
+  .logo em{max-width:118px}
+  .hd-in{padding:8px 12px 7px;gap:7px}
+  main{padding:11px 12px 10px}
+  .card{padding:13px}
+  .stem{font-size:16px}
+  .mode button{padding:4px 8px}
+}
+
+/* ================= V4 ================= */
+#tabs{max-width:860px;margin:0 auto;padding:0 14px 7px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:0 0 auto;border:0;background:transparent;border-radius:8px;padding:5px 11px;font-size:13px;font-weight:700;color:#6A5F50;position:relative}
+#tabs button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+#tabs #dueN{display:inline-block;min-width:15px;height:15px;line-height:15px;border-radius:8px;background:var(--accent);color:#fff;font-size:9.5px;padding:0 4px;margin-left:3px;vertical-align:2px;font-weight:700}
+.agrid{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 11px;padding:9px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.agrid a{width:29px;height:29px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#F2ECE0;color:#6A5B45;font-size:11.5px;font-weight:600;text-decoration:none}
+.agrid a.done{background:var(--blue-soft);color:var(--blue);border:1px solid #D2DDE7}
+.bar .pill.ch{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.bl{flex:0 0 78px;color:#5B5145;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{flex:1;height:6px;background:#EDE7DA;border-radius:3px;overflow:hidden}
+.bt i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:3px}
+.bv{flex:0 0 96px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.bars7{display:flex;align-items:flex-end;gap:8px;height:86px;padding-top:6px}
+.bars7 div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars7 i{width:58%;background:linear-gradient(180deg,#B85A43,#8C2F1E);border-radius:4px 4px 0 0;min-height:3px;opacity:.92}
+.bars7 span{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.bars7 em{font-size:9px;color:#9C8E7C;font-style:normal}
+.erow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.et{flex:0 0 74px;font-weight:600;font-size:12.5px;line-height:1.25}
+.ec{flex:0 0 54px;color:var(--muted);font-size:11.5px}
+.ei{width:58px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;background:#fff;text-align:center}
+.ex{color:var(--muted);font-size:12px}
+.noteBox{background:#FBF7EF;border-left:3px solid #D9C6A6;border-radius:0 8px 8px 0;padding:8px 10px;margin-top:8px;font-size:13.5px;line-height:1.7;white-space:pre-wrap}
+.noteWrap{margin-top:8px}
+.noteWrap textarea{min-height:80px}
+.pv{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:6px;background:#fff}
+.pvt{font-size:10.5px;color:var(--muted)}
+.pvs{font-size:13px;margin:2px 0;line-height:1.55}
+.pva{font-size:11.5px;color:var(--green)}
+.revHide .stem{font-size:18px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-in">
+    <div class="logo">刷题器<em id="subName">未载入题库</em></div>
+    <div class="hd-sp"></div>
+    <button class="ibtn" id="openBank">题库</button>
+  </div>
+  <div id="tabs">
+    <button data-m="practice" class="on">练习</button>
+    <button data-m="recite">背题</button>
+    <button data-m="paper">整卷</button>
+    <button data-m="review">复习<i id="dueN"></i></button>
+    <button data-m="stats">统计</button>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+</div>
+
+<main id="main"></main>
+
+<div class="nav">
+  <div class="nav-in" id="nav"></div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="box" id="sheetBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DEMO = {"name":"示例题库","banks":[{"name":"示例 · 中国近现代史","subject":"中国近现代史纲要","chapters":{"1":"第一章 进入近代后中华民族的磨难与抗争","2":"第二章 对国家出路的早期探索","3":"第三章 辛亥革命与君主专制制度的终结","4":"第四章 中国共产党成立和中国革命新局面"},"questions":[{"id":"d-01","ch":1,"type":"单选题","lvl":1,"tag":"分期","stem":"中国近代史通常以哪一事件作为开端？","options":["鸦片战争","甲午中日战争","戊戌变法","辛亥革命"],"answer":"A","explain":"1840 年鸦片战争后中国开始沦为半殖民地半封建社会，一般以此作为中国近代史的开端。"},{"id":"d-02","ch":1,"type":"单选题","lvl":1,"tag":"不平等条约","stem":"《马关条约》签订于哪一年？","options":["1842 年","1858 年","1895 年","1901 年"],"answer":"C","explain":"1895 年 4 月，清政府与日本签订《马关条约》，割台湾、赔款二亿两，允许在华设厂。"},{"id":"d-03","ch":1,"type":"单选题","lvl":2,"tag":"条约内容","stem":"下列条约中，赔款数额最高的是：","options":["《南京条约》","《北京条约》","《马关条约》","《辛丑条约》"],"answer":"D","explain":"《辛丑条约》赔款 4.5 亿两，分 39 年还清，本息合计约 9.8 亿两，为近代赔款之最。"},{"id":"d-04","ch":3,"type":"单选题","lvl":1,"tag":"辛亥革命","stem":"辛亥革命爆发（武昌起义）的时间是：","options":["1911 年 10 月 10 日","1912 年 1 月 1 日","1919 年 5 月 4 日","1921 年 7 月 1 日"],"answer":"A","explain":"1911 年 10 月 10 日武昌起义爆发；1912 年 1 月 1 日中华民国临时政府成立。"},{"id":"d-05","ch":1,"type":"多选题","lvl":2,"tag":"不平等条约","stem":"下列属于中国近代史上不平等条约的有：","options":["《南京条约》","《马关条约》","《辛丑条约》","《天津条约》"],"answer":"ABCD","explain":"四项均为近代清政府被迫签订的不平等条约。"},{"id":"d-06","ch":2,"type":"多选题","lvl":2,"tag":"洋务运动","stem":"洋务运动的主要内容有：","options":["创办近代军事工业","创办近代民用工业","建立新式海军","派遣留学生出国学习"],"answer":"ABCD","explain":"洋务运动以「自强」「求富」为口号，涵盖军工、民用、海防、教育四个方面。"},{"id":"d-07","ch":3,"type":"判断题","lvl":1,"tag":"辛亥革命","stem":"辛亥革命推翻了统治中国两千多年的君主专制制度。","answer":"对","explain":"辛亥革命结束帝制、建立共和，这是其最大历史功绩。"},{"id":"d-08","ch":4,"type":"判断题","lvl":1,"tag":"五四运动","stem":"五四运动是由中国共产党发起和领导的。","answer":"错","explain":"五四运动爆发于 1919 年，中国共产党成立于 1921 年，时间上不可能由党领导。"},{"id":"d-09","ch":1,"type":"名词解释","lvl":2,"core":true,"tag":"不平等条约","stem":"《辛丑条约》","answer":["1901 年 9 月，清政府与英、美、俄、德、日、法、意、奥等十一国签订的不平等条约。","主要内容：赔款白银 4.5 亿两，分 39 年还清；划定北京东交民巷为使馆界，允许各国驻兵；拆毁大沽炮台，允许列强在京津沿线驻兵；禁止中国人民反帝斗争。","影响：使中国完全沦为半殖民地半封建社会，清政府成为「洋人的朝廷」。"]},{"id":"d-10","ch":3,"type":"简答题","lvl":2,"core":true,"tag":"辛亥革命","stem":"简述辛亥革命的历史意义。","answer":["推翻了清王朝的统治，结束了延续两千多年的君主专制制度，建立了中华民国。","使民主共和的观念深入人心，任何复辟帝制的尝试都遭到失败。","促进了民族资本主义的发展和工人阶级的成长，为新民主主义革命准备了条件。","局限性：没有改变中国半殖民地半封建的社会性质，没有完成反帝反封建的任务。"]},{"id":"d-11","ch":2,"type":"辨析题","lvl":3,"tag":"洋务运动","stem":"洋务运动失败的根本原因是技术落后、设备依赖外国。","answer":["这一说法不准确。技术落后是重要原因，但不是根本原因。","洋务运动只引进西方器物，不触动封建专制制度，试图用「中体西用」维护旧制度，这是其失败的根本原因。","甲午战争的失败证明，不改变封建制度，单纯引进技术无法使中国走上富强之路。"]},{"id":"d-12","ch":4,"type":"材料分析题","lvl":3,"tag":"五四运动","stem":"结合材料，说明五四运动为什么是中国新民主主义革命的开端。","material":"材料：五四运动是彻底地不妥协地反对帝国主义和封建主义的爱国运动。在运动中，中国工人阶级开始以独立的姿态登上政治舞台，一批具有初步共产主义思想的知识分子成为运动的骨干。","answer":["领导力量不同：五四运动由具有初步共产主义思想的知识分子推动，工人阶级开始独立登上政治舞台，此后中国革命由无产阶级领导。","指导思想不同：马克思主义在中国广泛传播，成为革命的理论武器。","革命前途不同：五四运动发生在十月革命之后，属于世界无产阶级革命的一部分，前途是社会主义。","群众基础不同：工人、学生、商人广泛参与，形成了彻底反帝反封建的群众运动。"]}]}]};
+const TEMPLATE = "{\n  \"name\": \"示例：某门课的题库\",\n  \"subject\": \"课程名（用于题库分组，可省略）\",\n  \"chapters\": {\n    \"1\": \"第一章\",\n    \"2\": \"第二章\"\n  },\n  \"questions\": [\n    {\n      \"id\": \"1-01\",\n      \"num\": 1,\n      \"ch\": 1,\n      \"type\": \"单项选择题\",\n      \"stem\": \"中国近代史的起点是\",\n      \"options\": [\n        \"1839 年虎门销烟\",\n        \"1840 年鸦片战争\",\n        \"1842 年《南京条约》签订\",\n        \"1856 年第二次鸦片战争\"\n      ],\n      \"answer\": \"B\",\n      \"explain\": \"鸦片战争后社会性质、主要矛盾、革命任务都发生根本变化。\",\n      \"level\": 1,\n      \"core\": true,\n      \"tag\": \"历史分期\"\n    },\n    {\n      \"id\": \"1-02\",\n      \"num\": 2,\n      \"ch\": 1,\n      \"type\": \"多项选择题\",\n      \"stem\": \"资本—帝国主义侵略中国的主要方式包括\",\n      \"options\": [\n        \"军事侵略\",\n        \"政治控制\",\n        \"经济掠夺\",\n        \"文化渗透\"\n      ],\n      \"answer\": \"ABCD\",\n      \"explain\": \"四种方式相互配合。\"\n    },\n    {\n      \"id\": \"1-03\",\n      \"num\": 3,\n      \"ch\": 1,\n      \"type\": \"判断题\",\n      \"stem\": \"列强对中国的侵略，首先和主要的是进行政治控制。\",\n      \"answer\": \"错\",\n      \"explain\": \"首先和主要的是军事侵略。\"\n    },\n    {\n      \"id\": \"1-04\",\n      \"num\": 4,\n      \"ch\": 1,\n      \"type\": \"名词解释\",\n      \"stem\": \"《南京条约》\",\n      \"answer\": [\n        \"1842 年 8 月清政府被迫签订的中国近代史上第一个不平等条约。\",\n        \"主要内容：割香港岛；赔款 2100 万银元；开放五口通商；协定关税。\",\n        \"标志中国开始沦为半殖民地半封建社会。\"\n      ]\n    },\n    {\n      \"id\": \"1-05\",\n      \"num\": 5,\n      \"ch\": 2,\n      \"type\": \"材料分析题\",\n      \"material\": \"材料：“一切别的东西都试过了，都失败了。”——毛泽东《论人民民主专政》（1949）\",\n      \"stem\": \"结合材料说明近代中国面临的两大历史任务及其关系。\",\n      \"answer\": [\n        \"（1）两大任务：争取民族独立、人民解放；实现国家富强、人民幸福。\",\n        \"（2）关系：前者是后者的前提，后者是前者的目的和归宿。\"\n      ]\n    },\n    {\n      \"id\": \"2-01\",\n      \"num\": 6,\n      \"ch\": 2,\n      \"type\": \"单项选择题\",\n      \"stem\": \"What is the speaker mainly talking about?\",\n      \"options\": [\n        \"A weather warning\",\n        \"A traffic accident\",\n        \"A school policy\",\n        \"A sports event\"\n      ],\n      \"answer\": \"A\",\n      \"audios\": {\n        \"a1\": {\n          \"file\": \"listening-01.mp3\"\n        }\n      },\n      \"audio\": {\n        \"src\": \"a1\",\n        \"start\": 0,\n        \"end\": 62.5\n      }\n    }\n  ]\n}";
+"use strict";
+/* =====================================================================
+   通用刷题器 · 单文件内核
+   支持题型：单选 / 多选 / 判断 / 填空 / 名词解释 / 简答 / 辨析 / 材料 / 论述
+   兼容 schema：V1（typ/opts/ans/an/mat）、V2（type/options/answer/audios/audio）
+   ===================================================================== */
+
+/* ---------- 存储层 ---------- */
+const mem = new Map();
+let idb = null;
+
+function openIDB(){
+  return new Promise((res)=>{
+    if(!window.indexedDB) return res(null);
+    let req;
+    try{ req = indexedDB.open("tl_quiz_db", 1); }catch(e){ return res(null); }
+    req.onupgradeneeded = ()=>{
+      const db = req.result;
+      if(!db.objectStoreNames.contains("banks")) db.createObjectStore("banks");
+      if(!db.objectStoreNames.contains("files")) db.createObjectStore("files");
+    };
+    req.onsuccess = ()=>res(req.result);
+    req.onerror = ()=>res(null);
+    setTimeout(()=>res(null), 1800);
+  });
+}
+function idbGet(store,key){
+  return new Promise((res)=>{
+    if(!idb) return res(null);
+    try{
+      const r = idb.transaction(store,"readonly").objectStore(store).get(key);
+      r.onsuccess = ()=>res(r.result === undefined ? null : r.result); r.onerror = ()=>res(null);
+    }catch(e){ res(null); }
+  });
+}
+function idbSet(store,key,val){
+  return new Promise((res)=>{
+    if(!idb) return res(false);
+    try{
+      const r = idb.transaction(store,"readwrite").objectStore(store).put(val,key);
+      r.onsuccess = ()=>res(true); r.onerror = ()=>res(false);
+    }catch(e){ res(false); }
+  });
+}
+function idbDel(store,key){
+  return new Promise((res)=>{
+    if(!idb) return res(false);
+    try{
+      const r = idb.transaction(store,"readwrite").objectStore(store).delete(key);
+      r.onsuccess = ()=>res(true); r.onerror = ()=>res(false);
+    }catch(e){ res(false); }
+  });
+}
+function idbKeys(store){
+  return new Promise((res)=>{
+    if(!idb) return res([]);
+    try{
+      const r = idb.transaction(store,"readonly").objectStore(store).getAllKeys();
+      r.onsuccess = ()=>res(r.result||[]); r.onerror = ()=>res([]);
+    }catch(e){ res([]); }
+  });
+}
+const LS = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v? JSON.parse(v): d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
+};
+const B = {
+  async keys(){ return idb ? idbKeys("banks") : Object.keys(LS.get("tl_banks",{})||{}); },
+  async get(k){ return idb ? idbGet("banks",k) : ((LS.get("tl_banks",{})||{})[k]||null); },
+  async set(k,v){
+    if(idb) return idbSet("banks",k,v);
+    const all = LS.get("tl_banks",{})||{}; all[k] = v;
+    if(!LS.set("tl_banks",all)){ toast("本机存储不足，请少导入几套"); return false; }
+    return true;
+  },
+  async del(k){
+    if(idb) return idbDel("banks",k);
+    const all = LS.get("tl_banks",{})||{}; delete all[k]; LS.set("tl_banks",all); return true;
+  }
+};
+const F = {
+  async get(name){ return (await idbGet("files",name)) || mem.get("f:"+name) || null; },
+  async set(name,blob){
+    mem.set("f:"+name, blob);
+    if(idb){
+      const ok = await idbSet("files",name,blob);
+      if(ok){ mem.delete("f:"+name); return true; }
+    }
+    return false;
+  },
+  async del(name){ mem.delete("f:"+name); return idb ? idbDel("files",name) : true; }
+};
+
+/* ---------- 状态 ---------- */
+const S = {
+  bankId:null, bank:null, mode:"practice", qi:0,
+  sel:{}, graded:{}, self:{},
+  paperDone:false, t0:0, tElapsed:0,
+  speed:1, autoNext:false, noteOpen:null,
+  paper:null,
+  filter:{ch:null, type:null, status:"all", shuffle:false, stu:false}
+};
+let PROG = LS.get("tl_prog",{});
+
+/* ---------- 工具 ---------- */
+function esc(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+let toastTimer;
+function toast(m){
+  const el = document.getElementById("toast");
+  el.textContent = m; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("show"), 1900);
+}
+function fmt(t){
+  t = Math.max(0, Math.floor(t||0));
+  const m = Math.floor(t/60), s = t%60;
+  return m + ":" + String(s).padStart(2,"0");
+}
+const LETTERS = "ABCDEFGH";
+function shortCh(name){
+  const m = String(name||"").match(/^第[一二三四五六七八九十\d]+章/);
+  return m ? m[0] : String(name||"");
+}
+
+/* ---------- 题型归一化 ---------- */
+function typeOf(q){
+  const t = String(q.type || "").toLowerCase();
+  if(/多选|多项|不定项/.test(t)) return "multi";
+  if(/判断/.test(t)) return "judge";
+  if(/单选|单项|选择/.test(t)) return "single";
+  return "text";                       // 名词/简答/辨析/材料/论述/填空
+}
+const TYPE_LABEL = {single:"单选", multi:"多选", judge:"判断", text:"主观"};
+const TEXT_TYPES = "名词解释|简答题|论述题|材料分析题|辨析题|填空题|分析题|问答题|简答|论述|名词";
+
+/* 答案 → 选项键集合；主观题返回 "" */
+function keyOf(q){
+  if(q._k !== undefined) return q._k;
+  const t = q._t || typeOf(q);
+  if(t === "text"){ q._k = ""; return ""; }
+  let a = q.answer;
+  let out = "";
+  if(Array.isArray(a)){
+    const arr = a.map(x=>String(x).trim());
+    if(arr.length && arr.every(x=>/^[A-Ha-h]$/.test(x))) out = arr.map(x=>x.toUpperCase()).sort().join("");
+    else if(arr.length && arr.every(x=>/^(对|错|正确|错误|是|否|T|F|√|×|✓|✗)$/i.test(x))) out = normJudge(arr[0]);
+  }else if(a != null){
+    const s = String(a).trim();
+    if(/^[A-Ha-h][A-Ha-h\s,，、;；]*$/.test(s)) out = s.replace(/[^A-Ha-h]/g,"").toUpperCase().split("").sort().join("");
+    else if(/^(对|正确|是|T|true|√|✓|A)$/i.test(s)) out = "A";
+    else if(/^(错|错误|否|F|false|×|✗|B)$/i.test(s)) out = "B";
+  }
+  q._k = out;
+  return out;
+}
+function normJudge(v){
+  const s = String(v).trim();
+  if(/^(对|正确|是|T|true|√|✓|A)$/i.test(s)) return "A";
+  if(/^(错|错误|否|F|false|×|✗|B)$/i.test(s)) return "B";
+  return "";
+}
+function ansText(q){
+  if(Array.isArray(q.answer)) return q.answer.map(x=>String(x));
+  const s = String(q.answer==null?"":q.answer);
+  return s ? [s] : [];
+}
+function isRight(q, mine){
+  const t = q._t || typeOf(q);
+  if(t === "text") return null;
+  if(!mine) return false;
+  if(t === "judge" && /^(对|错|正确|错误|√|×|✓|✗|T|F)$/i.test(mine)) mine = normJudge(mine);
+  const a = keyOf(q), b = String(mine).toUpperCase().replace(/[^A-H]/g,"").split("").sort().join("");
+  return !!a && a === b;
+}
+
+/* ---------- 题库归一化（兼容 V1 / V2 / V3） ---------- */
+function normalizeBank(raw){
+  const b = JSON.parse(JSON.stringify(raw || {}));
+  b.name = b.name || "未命名题库";
+  b.subject = b.subject || (b.meta && (b.meta.subject || b.meta.exam)) || "";
+  b.chapters = b.chapters || {};
+  b.audios = b.audios || {};
+  const list = Array.isArray(b.questions) ? b.questions : [];
+  b.questions = list.map((q,i)=>{
+    let type = q.type || q.typ || "";
+    let options = q.options || q.opts || null;
+    if(options && !Array.isArray(options)) options = Object.values(options);
+    options = Array.isArray(options) ? options.map(x=>String(x)) : [];
+
+    let answer = q.answer != null ? q.answer : (q.ans != null ? q.ans : q.an);
+    let explain = q.explain || q.exp || q.analysis || q.解析 || "";
+    const anArr = Array.isArray(q.an) ? q.an : null;
+
+    if(!type){
+      if(options.length) type = (Array.isArray(answer) && answer.length>1) ? "多项选择" : "单项选择题";
+      else type = "简答题";
+    }
+    /* 判断题：补默认对错选项 */
+    if(/判断/.test(type) && !options.length) options = ["对","错"];
+    if(/判断/.test(type) && options.length===2 && !/对|错|正确|错误|√|×/.test(options.join(""))) options = ["对","错"];
+
+    /* 主观题：answer 若为解析数组，用 an 作答案；V1 名词解释即此情形 */
+    if(!options.length && anArr && (answer == null || answer === "" || Array.isArray(answer))){
+      answer = anArr;
+      explain = explain || "";
+    }
+    if(!explain && anArr && options.length){
+      explain = anArr.join(" ");
+    }
+    const item = {
+      id: q.id || ("q"+(i+1)),
+      num: q.num || (i+1),
+      ch: Number(q.ch || q.chapter || 1),
+      type: type,
+      stem: q.stem || q.title || "",
+      material: q.material || q.mat || "",
+      options, answer: answer == null ? "" : answer,
+      explain, transcript: q.transcript || "",
+      audio: q.audio || null,
+      level: q.level || q.lvl || 0,
+      core: !!q.core, tag: q.tag || ""
+    };
+    item._t = typeOf(item);
+    item._k = keyOf(item);
+    return item;
+  });
+  if(!Object.keys(b.chapters).length){
+    [...new Set(b.questions.map(q=>q.ch))].forEach(c=>{ b.chapters[c] = "第"+c+"部分"; });
+  }
+  return b;
+}
+
+/* ---------- 进度 ---------- */
+function bankProg(id){ return PROG[id] || (PROG[id] = {}); }
+function saveProg(){ LS.set("tl_prog", PROG); }
+function stats(){
+  const p = bankProg(S.bankId);
+  let ok=0, half=0, bad=0, obj=0, subj=0;
+  if(S.bank) S.bank.questions.forEach(q=>{
+    if(q._t === "text") subj++; else obj++;
+    const r = p[q.id];
+    if(!r || r.ok === undefined || r.ok === null && r.self === undefined) return;
+    if(r.ok === true) ok++;
+    else if(r.ok === "half") half++;
+    else if(r.ok === false) bad++;
+  });
+  const done = ok + half + bad;
+  const total = S.bank ? S.bank.questions.length : 0;
+  return {ok, half, bad, done, total, obj, subj, rate: (ok+half*0.5)/total};
+}
+
+/* ---------- 列表 / 筛选（V4 版在引擎区） ---------- */
+
+/* ---------- 音频 ---------- */
+const AE = {el:new Audio(), ready:false, url:null, seg:null, file:""};
+AE.el.preload = "metadata";
+let audioErrShown = false;
+
+/* 题面指纹：用来识别"同一场考试的多套卷其实是同一份内容" */
+function bankSig(b){
+  if(!b || !b.questions) return "";
+  const s = b.questions.map(q => (q.stem || "") + "|" + (q.options || []).join("") + "|" + String(q.answer || "")).join("~");
+  let h = 0;
+  for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return b.questions.length + ":" + (h >>> 0).toString(36);
+}
+async function twinAudio(bank, missing){
+  if(!bank) return "";
+  const sig = bankSig(bank);
+  const keys = await B.keys();
+  for(const k of keys){
+    if(k === S.bankId) continue;
+    const b = await B.get(k);
+    if(!b || !b.audios || !b.questions || b.questions.length !== bank.questions.length) continue;
+    if(bankSig(b) !== sig) continue;
+    for(const a of Object.values(b.audios)){
+      if(a && a.file && a.file !== missing && await F.get(a.file)) return a.file;
+    }
+  }
+  return "";
+}
+async function audioName(bank){
+  if(!bank) return "";
+  const a = bank.audios || {};
+  const first = a.a1 || Object.values(a)[0];
+  const nm = first && first.file ? first.file : "";
+  if(!nm) return "";
+  if(await F.get(nm)) return nm;
+  const t = await twinAudio(bank, nm);
+  return t || nm;
+}
+async function ensureAudio(force){
+  const name = await audioName(S.bank);
+  if(!name){ AE.ready=false; return false; }
+  if(!force && AE.ready && AE.file === name) return true;
+  const blob = await F.get(name);
+  if(!blob){ AE.ready=false; AE.file=name; return false; }
+  if(AE.url) URL.revokeObjectURL(AE.url);
+  AE.url = URL.createObjectURL(blob);
+  AE.el.src = AE.url;
+  AE.el.load();
+  const own = ((S.bank.audios || {}).a1 || {}).file || "";
+  AE.shared = (own && name && own !== name) ? own : "";
+  AE.file = name; AE.ready = true; AE.seg = null;
+  AE.el.onerror = ()=>{ if(!audioErrShown){ audioErrShown=true; toast("音频无法播放，可能是格式不支持"); } };
+  return true;
+}
+function playSeg(start, end){
+  if(!AE.ready) return;
+  AE.el.currentTime = Math.max(0, start||0);
+  AE.seg = (end != null) ? {start:start||0, end} : null;
+  AE.el.playbackRate = S.speed;
+  AE.el.play().catch(()=>{});
+}
+AE.el.addEventListener("timeupdate", ()=>{
+  if(AE.seg && AE.el.currentTime >= AE.seg.end - 0.05){
+    AE.el.pause(); AE.seg = null;
+    paintPlayer();
+    if(S.autoNext && S.mode === "practice"){ setTimeout(()=>go(1), 220); }
+    return;
+  }
+  paintPlayer();
+});
+AE.el.addEventListener("play", paintPlayer);
+AE.el.addEventListener("pause", paintPlayer);
+
+function playerHTML(){
+  const dur = AE.el.duration || 0, cur = AE.el.currentTime || 0;
+  const pct = dur ? Math.min(100, cur/dur*100) : 0;
+  return `<div class="player">
+    <button class="pp" id="pp">${AE.el.paused? "▶":"❙❙"}</button>
+    <div class="track" id="track"><div class="rail"></div><div class="fill" style="width:${pct}%"></div><div class="knob" style="left:${pct}%"></div></div>
+    <span class="tm" id="tm2">${fmt(cur)} / ${fmt(dur)}</span>
+    <button class="spd" id="spd">${String(S.speed).replace(/0$/,"")}x</button>
+  </div>`;
+}
+function paintPlayer(){
+  const dur = AE.el.duration || 0, cur = AE.el.currentTime || 0;
+  const pct = dur ? Math.min(100, cur/dur*100) : 0;
+  const fill = document.querySelector(".player .fill");
+  const knob = document.querySelector(".player .knob");
+  const t = document.getElementById("tm2");
+  const pp = document.getElementById("pp");
+  if(fill) fill.style.width = pct+"%";
+  if(knob) knob.style.left = pct+"%";
+  if(t) t.textContent = fmt(cur)+" / "+fmt(dur);
+  if(pp) pp.textContent = AE.el.paused ? "▶" : "❙❙";
+}
+function bindPlayer(q){
+  const pp = document.getElementById("pp");
+  if(!pp) return;
+  pp.onclick = async ()=>{
+    if(!AE.ready){
+      const ok = await ensureAudio();
+      if(!ok){ toast("这套题还没有音频，先绑定"); pickAudio(); return; }
+      render(); return;
+    }
+    if(!AE.el.paused){ AE.el.pause(); return; }
+    if(S.mode === "practice" && q && q.audio){
+      const s = q.audio.start != null ? q.audio.start : 0;
+      const e = q.audio.end != null ? q.audio.end : null;
+      const t = AE.el.currentTime;
+      if(e != null && (t < s-0.2 || t > e-0.2)) playSeg(s,e);
+      else { AE.seg = e!=null? {start:s,end:e}:null; AE.el.playbackRate=S.speed; AE.el.play().catch(()=>{}); }
+    }else{
+      AE.seg = null; AE.el.playbackRate=S.speed; AE.el.play().catch(()=>{});
+    }
+  };
+  const track = document.getElementById("track");
+  if(track) track.onclick = (ev)=>{
+    if(!AE.ready || !AE.el.duration) return;
+    const r = track.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (ev.clientX-r.left)/r.width));
+    AE.el.currentTime = p*AE.el.duration; paintPlayer();
+  };
+  const spd = document.getElementById("spd");
+  if(spd) spd.onclick = ()=>{
+    const seq = [1,1.25,1.5,0.75,0.9];
+    let i = seq.findIndex(x=>Math.abs(x-S.speed)<0.01);
+    S.speed = seq[(i+1)%seq.length];
+    AE.el.playbackRate = S.speed;
+    spd.textContent = String(S.speed).replace(/0$/,"")+"x";
+  };
+  paintPlayer();
+}
+
+/* ---------- 顶栏 ---------- */
+function paintHeader(){
+  const st = stats();
+  document.getElementById("bar").style.width = st.total ? (st.done/st.total*100).toFixed(1)+"%" : "0%";
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", S.mode===b.dataset.m));
+  const nm = document.getElementById("subName");
+  nm.textContent = S.bank ? (S.bank.subject || S.bank.name) : "未载入题库";
+  nm.title = S.bank ? S.bank.name : "";
+  const dn = document.getElementById("dueN");
+  if(dn){
+    const n = S.bank ? dueQs().length : 0;
+    dn.textContent = n ? (n > 99 ? "99" : n) : "";
+    dn.style.display = n ? "inline-block" : "none";
+  }
+}
+function render(){
+  paintHeader();
+  if(!S.bank){ renderEmpty(); return; }
+  if(S.mode === "paper") renderPaper();
+  else if(S.mode === "recite") renderRecite();
+  else if(S.mode === "review") renderReview();
+  else if(S.mode === "stats") renderStats();
+  else renderPractice();
+}
+function renderEmpty(){
+  document.getElementById("main").innerHTML = `
+    <div class="empty">
+      <b>还没有题库</b>
+      点右上角「题库」导入 JSON，或先加载示例题库。<br>
+      <span style="font-size:12.5px">支持单选、多选、判断、名词解释、简答、材料、论述、听力题。</span>
+      <div class="acts" style="justify-content:center;margin-top:16px">
+        <button class="btn pri" id="eImp">导入题库</button>
+        <button class="btn" id="eDemo">加载示例</button>
+      </div>
+    </div>`;
+  document.getElementById("nav").innerHTML = "";
+  document.getElementById("bar").style.width = "0%";
+  document.getElementById("eImp").onclick = openBankSheet;
+  document.getElementById("eDemo").onclick = loadDemo;
+}
+
+/* ---------- 练习模式 ---------- */
+function renderPractice(){
+  const list = curList();
+  const nav = document.getElementById("nav");
+  if(!list.length){
+    document.getElementById("main").innerHTML = emptyFilterHTML();
+    nav.innerHTML = `<span class="pos">0 / 0</span>`;
+    bindEmpty();
+    return;
+  }
+  S.qi = Math.max(0, Math.min(S.qi, list.length-1));
+  const q = list[S.qi];
+  const pr = bankProg(S.bankId)[q.id] || {};
+  const graded = !!S.graded[q.id];
+  const mine = S.sel[q.id] || "";
+  const chName = S.bank.chapters[q.ch] || "";
+  const hasAudio = !!(q.audio && (q.audio.src || q.audio.start != null));
+  const typeLabel = q.type || TYPE_LABEL[q._t];
+
+  let h = `<div class="bar">
+    <span class="pill ch" title="${esc(chName)}">${esc(shortCh(chName))}</span>
+    <span class="pill">第 ${q.num} 题</span>
+    <span class="pill">${esc(typeLabel)}</span>
+    ${graded ? (pr.ok===true? `<span class="pill ok">对</span>` : pr.ok==="half"? `<span class="pill half">半对</span>` : pr.ok===false? `<span class="pill bad">错</span>` : `<span class="pill warn">待自评</span>`) : ``}
+    <span class="grow"></span>
+    ${fltBtnHTML()}
+    ${hasAudio ? `<span class="pill ${q.audio.start!=null?'':'warn'}">${q.audio.start!=null?"已切题":"整段"}</span>`:``}
+  </div>`;
+
+  if(hasAudio) h += playerHTML();
+  {
+    const au = (S.bank.audios || {});
+    const one = au[(q.audio && q.audio.src) || "a1"] || au.a1 || Object.values(au)[0] || {};
+    if(hasAudio && !AE.ready && one.file)
+      h += `<div class="filelist">缺音频：<b>${esc(one.file)}</b> · 点下面「绑定音频」选这个文件（可一次多选，按文件名自动分配）</div>`;
+    if(hasAudio && AE.ready && AE.shared)
+      h += `<div class="filelist">本套题目与另一套逐题相同（同一场考试的多套卷），已共用那份音频。</div>`;
+  }
+
+  h += `<div class="card">`;
+  if(q.material){
+    const mt = String(q.material).replace(/^\s*材料\s*[：:]\s*/,"");
+    h += `<div class="mat"><div class="ml">材料</div>${mt.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+  }
+  if(q.stem) h += `<div class="stem">${esc(q.stem)}</div>`;
+  else h += `<div class="stem blank">本题只印选项，问题在音频中读出</div>`;
+
+  /* 选项区 */
+  if(q._t !== "text" && q.options.length){
+    h += `<div class="opts">` + q.options.map((o,i)=>{
+      const k = LETTERS[i];
+      let cls = "opt";
+      if(graded){
+        const isAns = keyOf(q).includes(k), chosen = String(mine).includes(k);
+        if(isAns && chosen) cls += " right";
+        else if(isAns && q._t === "multi") cls += " right miss";
+        else if(isAns) cls += " right";
+        else if(chosen) cls += " wrong";
+      }else if(String(mine).includes(k)) cls += " sel";
+      return `<button class="${cls}" data-k="${k}"><span class="k">${k}</span><span>${esc(o)}</span></button>`;
+    }).join("") + `</div>`;
+  }
+
+  /* 主观题：未评分时给“看答案” */
+  if(q._t === "text" && !graded){
+    h += `<div class="acts"><button class="btn pri" id="showAns">显示参考答案</button></div>`;
+  }
+
+  /* 答案区 */
+  if(graded){
+    const keys = keyOf(q);
+    h += `<div class="ans"><div class="lab">参考答案</div>`;
+    if(q._t !== "text" && keys){
+      h += `<div class="key">正确答案：${keys}${q._t==="judge"? `（${keys==="A"?"对":"错"}）`:""}</div>`;
+      if(mine){
+        const okNow = isRight(q, mine);
+        h += `<div style="font-size:13px;margin-top:3px;color:${okNow?'var(--green)':'var(--accent)'}">你的作答：${esc(String(mine).toUpperCase())}${okNow?"":" ✗"}</div>`;
+      }
+    }
+    if(q._t === "text" || !keys) ansText(q).forEach(p=>{ h += `<p>${esc(p)}</p>`; });
+    if(q.explain && !ansText(q).join("").includes(q.explain.slice(0,10))) h += `<p style="color:#5A5044">${esc(q.explain)}</p>`;
+    if(q.transcript) h += `<div class="tp"><b>听力原文</b><br>${esc(q.transcript)}</div>`;
+    if(q._t === "text"){
+      h += `<div class="self"><span class="lb">自评：</span>
+        <button data-v="1" class="${pr.ok===true?'on':''}">会</button>
+        <button data-v="2" class="${pr.ok==='half'?'on':''}">半</button>
+        <button data-v="0" class="${pr.ok===false?'on':''}">不会</button></div>`;
+    }
+    h += `</div>`;
+  }
+
+  /* 动作 */
+  h += `<div class="acts">`;
+  if(!graded){
+    if(q._t !== "text") h += `<button class="btn pri" id="submit">${q._t==="multi"?"提交答案":"确认选择"}</button>`;
+    if(!AE.ready && hasAudio) h += `<button class="btn gh" id="bindAudio">绑定音频</button>`;
+  }else{
+    h += `<button class="btn" id="again">再做一次</button>`;
+  }
+  h += `</div>`;
+
+  /* 元信息 + 打点 */
+  const metas = [];
+  if(q.tag) metas.push(q.tag);
+  if(q.core) metas.push("核心题");
+  if(q.level) metas.push("难度 "+"★".repeat(Math.min(3,Number(q.level)||0)));
+  if(metas.length) h += `<div class="qmeta">${metas.map(m=>`<span>${esc(m)}</span>`).join("")}</div>`;
+
+  if(AE.ready && hasAudio){
+    h += `<div class="mk">
+      <span>打点：</span>
+      <button class="mini" id="mkS">设起点</button>
+      <button class="mini" id="mkE">设终点</button>
+      <button class="mini" id="mkC">清除</button>
+      <span class="grow"></span>
+      <span>${q.audio.start!=null? fmt(q.audio.start)+" – "+(q.audio.end!=null?fmt(q.audio.end):"…") : "未打点"}</span>
+    </div>`;
+  }
+  h += opsHTML(q);
+  h += `</div>`;
+
+  /* 筛选条 */
+  h += `<div style="margin-top:12px">${filterChipsHTML()}</div>`;
+
+  document.getElementById("main").innerHTML = h;
+  const st = stats();
+  nav.innerHTML = `<button class="btn" id="prev">上一题</button>
+    <span class="pos">${S.qi+1} / ${list.length}</span>
+    <button class="btn" id="next">下一题</button>
+    <span class="grow"></span>
+    <span class="pos" style="margin-right:2px">对 ${st.ok} · 错 ${st.bad}</span>`;
+
+  /* --- 交互 --- */
+  document.querySelectorAll(".opt").forEach(el=>{
+    el.onclick = ()=>{
+      if(S.graded[q.id]) return;
+      const k = el.dataset.k;
+      if(q._t === "single" || q._t === "judge"){
+        S.sel[q.id] = k;
+      }else{
+        let cur = S.sel[q.id] || "";
+        cur = cur.includes(k) ? cur.replace(k,"") : (cur + k).split("").sort().join("");
+        S.sel[q.id] = cur;
+      }
+      const p = bankProg(S.bankId); p[q.id] = Object.assign(p[q.id]||{}, {a:S.sel[q.id]});
+      saveProg(); renderPractice(); paintHeader();
+    };
+  });
+
+  const sub = document.getElementById("submit");
+  if(sub) sub.onclick = ()=>{
+    if(!S.sel[q.id]){ toast(q._t==="multi"?"至少选一项":"先选一项"); return; }
+    const ok = isRight(q, S.sel[q.id]);
+    S.graded[q.id] = true;
+    const p = bankProg(S.bankId);
+    p[q.id] = {a:S.sel[q.id], ok:ok, self:null, t:Date.now()};
+    saveProg(); renderPractice(); paintHeader();
+    toast(ok? "答对了" : "答错了，看下解析");
+  };
+
+  const showAns = document.getElementById("showAns");
+  if(showAns) showAns.onclick = ()=>{
+    S.graded[q.id] = true;
+    const p = bankProg(S.bankId);
+    if(!p[q.id]) p[q.id] = {a:"", ok:null, self:null, t:Date.now()};
+    saveProg(); renderPractice(); paintHeader();
+  };
+
+  document.querySelectorAll(".self button").forEach(el=>{
+    el.onclick = ()=>{
+      const v = Number(el.dataset.v);
+      const ok = v===1 ? true : (v===2 ? "half" : false);
+      const p = bankProg(S.bankId);
+      p[q.id] = Object.assign(p[q.id]||{a:""}, {ok, self:v, t:Date.now()});
+      saveProg(); renderPractice(); paintHeader();
+      toast(v===1? "记为会" : v===2? "记为半对" : "记为不会");
+    };
+  });
+
+  const again = document.getElementById("again");
+  if(again) again.onclick = ()=>{
+    S.graded[q.id] = false;
+    const p = bankProg(S.bankId); delete p[q.id];
+    saveProg(); renderPractice(); paintHeader();
+  };
+
+  const bind = document.getElementById("bindAudio");
+  if(bind) bind.onclick = pickAudio;
+  const mkS = document.getElementById("mkS");
+  if(mkS) mkS.onclick = ()=>mark("start");
+  const mkE = document.getElementById("mkE");
+  if(mkE) mkE.onclick = ()=>mark("end");
+  const mkC = document.getElementById("mkC");
+  if(mkC) mkC.onclick = async ()=>{
+    delete q.audio.start; delete q.audio.end;
+    await persistBank(); renderPractice(); toast("已清除本题打点");
+  };
+
+  document.getElementById("prev").onclick = ()=>go(-1);
+  document.getElementById("next").onclick = ()=>go(1);
+  const flt1 = document.getElementById("fltBtn");
+  if(flt1) flt1.onclick = openFilterSheet;
+  bindFilterChips();
+  bindOps(q);
+  bindPlayer(q);
+}
+
+function modeList(){
+  if(S.mode === "review") return dueQs();
+  return curList();
+}
+function go(d){
+  const list = modeList();
+  if(!list.length) return;
+  const n = S.qi + d;
+  if(n < 0){ toast("已经是第一题"); return; }
+  if(n >= list.length){ toast("已经是最后一题"); return; }
+  S.qi = n; stopAudioSoft(); render(); window.scrollTo({top:0});
+}
+function stopAudioSoft(){ try{ AE.el.pause(); }catch(e){} AE.seg = null; }
+
+/* ---------- 整卷 / 组卷（V4 版在引擎区） ---------- */
+
+/* ---------- 打点 ---------- */
+async function mark(which){
+  if(!AE.ready){ toast("先绑定音频"); return; }
+  const list = curList();
+  const q = list[S.qi];
+  if(!q) return;
+  const t = Math.round(AE.el.currentTime*10)/10;
+  q.audio = q.audio || {src:"a1"};
+  if(which === "start"){
+    q.audio.start = t;
+    if(q.audio.end != null && q.audio.end <= t) delete q.audio.end;
+    toast("起点 → "+fmt(t));
+  }else{
+    if(q.audio.start == null || t <= q.audio.start + 1){ toast("先设起点，终点要大于起点"); return; }
+    q.audio.end = t;
+    toast("终点 → "+fmt(t));
+  }
+  await persistBank();
+  renderPractice();
+}
+async function persistBank(){
+  if(!S.bankId || !S.bank) return;
+  await B.set(S.bankId, cleanBank(JSON.parse(JSON.stringify(S.bank))));
+}
+
+/* ---------- 音频绑定 ---------- */
+function baseName(n){
+  return String(n||"").toLowerCase()
+    .replace(/^.*[\/\\]/,"")
+    .replace(/\.(mp3|m4a|wav|aac|ogg|flac|wma)$/,"")
+    .replace(/[\s]*[\(\（]\d+[\)\）][\s]*$/,"")
+    .replace(/[\s]*(副本|copy)[\s]*$/,"");
+}
+function normName(n){
+  return baseName(n).replace(/[\s_\-—–·.,()（）\[\]【】]/g,"");
+}
+async function pickAudio(){
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = "audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac";
+  inp.multiple = true;
+  inp.onchange = async ()=>{
+    const files = [...inp.files];
+    if(!files.length) return;
+    const mb = files.reduce((s,f)=>s+(f.size||0),0) / 1048576;
+    if(mb > 400 && !confirm("这次选了 "+files.length+" 个音频，共 "+Math.round(mb)+" MB。\n一次存太多可能拖慢手机。建议先存 10–20 套，刷完再换下一批。\n仍然继续？")) return;
+    toast("正在存入 "+files.length+" 个音频…");
+    for(const f of files) await F.set(f.name, f);
+    const r = await autoBind(files.map(f=>f.name));
+    if(S.bankId) S.bank = await B.get(S.bankId);
+    await ensureAudio(true);
+    toast("存入 "+files.length+" 个音频 · 自动绑定 "+r.hit+" 套"+(r.miss?" · 仍缺 "+r.miss+" 套":""));
+    render();
+    if(document.getElementById("sheet").classList.contains("show")) renderBankSheet();
+  };
+  inp.click();
+}
+/* 把已存音频按文件名分配到各套题库的 audios.*.file */
+async function autoBind(names){
+  const pool = new Map();
+  for(const n of names){ pool.set(normName(n), n); }
+  const keys = await B.keys();
+  let hit = 0, miss = 0;
+  for(const k of keys){
+    const b = await B.get(k);
+    if(!b || !b.audios) continue;
+    let changed = false;
+    for(const key of Object.keys(b.audios)){
+      const a = b.audios[key] || {};
+      const cands = [a.file, a.url, String(a.file||"").split("/").pop()];
+      for(const c of cands){
+        const got = c ? pool.get(normName(c)) : null;
+        if(got && got !== a.file){ a.file = got; b.audios[key] = a; changed = true; break; }
+      }
+    }
+    if(changed) await B.set(k, b);
+    const nm = b.audios.a1 && b.audios.a1.file;
+    if(nm && await F.get(nm)) hit++; else if(nm) miss++;
+  }
+  return {hit, miss};
+}
+/* 音频总览：几套已就绪、缺哪几个文件 */
+async function audioStats(){
+  const keys = await B.keys();
+  const banks = [];
+  for(const k of keys){ const b = await B.get(k); if(b && b.audios && b.audios.a1 && b.audios.a1.file) banks.push({k, b, file: b.audios.a1.file}); }
+  const have = {};
+  for(const x of banks) have[x.file] = !!(await F.get(x.file));
+  const sigReady = {};
+  banks.forEach(x => { if(have[x.file]) sigReady[bankSig(x.b)] = true; });
+  let ready = 0, missing = 0;
+  const want = [];
+  for(const x of banks){
+    if(have[x.file] || sigReady[bankSig(x.b)]) ready++;
+    else { missing++; if(want.length < 4) want.push(x.file); }
+  }
+  return {ready, missing, want};
+}
+
+/* ---------- ZIP 直读（题库 + 音频一次搞定） ---------- */
+const AUDIO_EXT = /\.(mp3|m4a|wav|aac|ogg|flac|wma)$/i;
+function mimeOf(name){
+  const m = String(name).toLowerCase().match(/\.([a-z0-9]+)$/);
+  const t = m && m[1];
+  return {mp3:"audio/mpeg", m4a:"audio/mp4", wav:"audio/wav", aac:"audio/aac",
+          ogg:"audio/ogg", flac:"audio/flac", wma:"audio/x-ms-wma"}[t] || "application/octet-stream";
+}
+function decodeZipName(bytes, utf8flag){
+  if(utf8flag){
+    try{ return new TextDecoder("utf-8",{fatal:true}).decode(bytes); }catch(e){}
+  }
+  try{ return new TextDecoder("gbk").decode(bytes); }
+  catch(e){ return new TextDecoder("utf-8").decode(bytes); }
+}
+async function zipEntries(file){
+  const magic = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  if(magic[0] === 0x52 && magic[1] === 0x61 && magic[2] === 0x72) throw new Error("rar 暂不支持，请解压后重新压成 zip，或直接用「绑定音频」选 mp3");
+  if(magic[0] === 0x37 && magic[1] === 0x7A && magic[2] === 0xBC && magic[3] === 0xAF) throw new Error("7z 暂不支持，请改压成 zip（右键 → 压缩为 ZIP）");
+  if(magic[0] === 0x50 && magic[1] === 0x4B && magic[2] === 0x05 && magic[3] === 0x06) throw new Error("这个 zip 里没有文件");
+  const tailLen = Math.min(file.size, 65557);
+  const tail = new Uint8Array(await file.slice(file.size - tailLen).arrayBuffer());
+  const tv = new DataView(tail.buffer);
+  let eocd = -1;
+  for(let i = tail.length - 22; i >= 0; i--){ if(tv.getUint32(i, true) === 0x06054b50){ eocd = i; break; } }
+  if(eocd < 0) throw new Error("这不是 zip 文件");
+  const count = tv.getUint16(eocd + 10, true);
+  const cdSize = tv.getUint32(eocd + 12, true);
+  const cdOff = tv.getUint32(eocd + 16, true);
+  if(count === 0xFFFF || cdOff === 0xFFFFFFFF) throw new Error("ZIP64 超大压缩包暂不支持，请分成几个小包");
+  const cd = new Uint8Array(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
+  const cv = new DataView(cd.buffer);
+  const out = [];
+  let p = 0;
+  for(let i = 0; i < count; i++){
+    if(p + 46 > cd.length || cv.getUint32(p, true) !== 0x02014b50) break;
+    const flag = cv.getUint16(p + 8, true);
+    const method = cv.getUint16(p + 10, true);
+    const compSize = cv.getUint32(p + 20, true);
+    const rawSize = cv.getUint32(p + 24, true);
+    const nameLen = cv.getUint16(p + 28, true);
+    const extraLen = cv.getUint16(p + 30, true);
+    const cmtLen = cv.getUint16(p + 32, true);
+    const lho = cv.getUint32(p + 42, true);
+    if(nameLen > 0 && nameLen < 4096){
+      const name = decodeZipName(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nameLen), (flag & 0x800) !== 0);
+      out.push({name, method, compSize, rawSize, lho});
+    }
+    p += 46 + nameLen + extraLen + cmtLen;
+  }
+  return out;
+}
+/* 解压单个条目：优先用浏览器内置流式解压，没有就走自带 inflate */
+async function entryBlob(file, e){
+  const head = new Uint8Array(await file.slice(e.lho, e.lho + 30).arrayBuffer());
+  if(head.length < 30 || new DataView(head.buffer).getUint32(0, true) !== 0x04034b50)
+    throw new Error("压缩包结构异常：" + e.name);
+  const hv = new DataView(head.buffer);
+  const start = e.lho + 30 + hv.getUint16(26, true) + hv.getUint16(28, true);
+  const comp = file.slice(start, start + e.compSize);
+  const type = mimeOf(e.name);
+  if(e.method === 0) return new Blob([comp], {type});
+  if(e.method !== 8) throw new Error("不支持的压缩方式：" + e.name);
+  if(typeof DecompressionStream === "function"){
+    try{
+      const st = comp.stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      const buf = await new Response(st).arrayBuffer();
+      return new Blob([buf], {type});
+    }catch(err){ /* 老 WebView 落到自带 inflate */ }
+  }
+  const raw = await comp.arrayBuffer();
+  return new Blob([inflateRaw(new Uint8Array(raw))], {type});
+}
+function inflateRaw(src){
+  let pos = 0, bitBuf = 0, bitCnt = 0;
+  function fill(n){ while(bitCnt < n){ bitBuf |= (src[pos++] || 0) << bitCnt; bitCnt += 8; } }
+  function take(n){ if(n === 0) return 0; fill(n); const v = bitBuf & ((1 << n) - 1); bitBuf >>>= n; bitCnt -= n; return v; }
+  function align(){ const back = bitCnt >> 3; pos -= back; bitBuf = 0; bitCnt = 0; }
+  let out = new Uint8Array(1 << 20), olen = 0;
+  function put(n){
+    if(olen + n > out.length){
+      let cap = out.length * 2;
+      while(cap < olen + n) cap *= 2;
+      const nb = new Uint8Array(cap); nb.set(out.subarray(0, olen)); out = nb;
+    }
+  }
+  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
+        LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+        DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
+        DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  function huff(lengths, n){
+    const count = new Uint16Array(16), offs = new Uint16Array(16), sym = new Uint16Array(n);
+    for(let i = 0; i < n; i++) count[lengths[i]]++;
+    count[0] = 0;
+    let sum = 0;
+    for(let i = 1; i < 16; i++){ offs[i] = sum; sum += count[i]; }
+    for(let i = 0; i < n; i++) if(lengths[i]) sym[offs[lengths[i]]++] = i;
+    return {count, sym};
+  }
+  function dec(h){
+    let code = 0, first = 0, index = 0;
+    for(let len = 1; len < 16; len++){
+      code |= take(1);
+      const c = h.count[len];
+      if(code - first < c) return h.sym[index + (code - first)];
+      index += c; first = (first + c) << 1; code <<= 1;
+    }
+    throw new Error("压缩数据损坏");
+  }
+  let last = 0;
+  while(!last){
+    last = take(1);
+    const type = take(2);
+    if(type === 0){
+      align();
+      const len = src[pos] | (src[pos + 1] << 8);
+      pos += 4;
+      put(len); out.set(src.subarray(pos, pos + len), olen); olen += len; pos += len;
+      continue;
+    }
+    let lit, dist;
+    if(type === 1){
+      const l = new Uint8Array(288);
+      for(let i = 0; i < 144; i++) l[i] = 8;
+      for(let i = 144; i < 256; i++) l[i] = 9;
+      for(let i = 256; i < 280; i++) l[i] = 7;
+      for(let i = 280; i < 288; i++) l[i] = 8;
+      const d = new Uint8Array(30).fill(5);
+      lit = huff(l, 288); dist = huff(d, 30);
+    }else if(type === 2){
+      const hlit = take(5) + 257, hdist = take(5) + 1, hclen = take(4) + 4;
+      const ord = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+      const cl = new Uint8Array(19);
+      for(let i = 0; i < hclen; i++) cl[ord[i]] = take(3);
+      const ch = huff(cl, 19);
+      const lens = new Uint8Array(hlit + hdist);
+      let i = 0;
+      while(i < hlit + hdist){
+        const s = dec(ch);
+        if(s < 16){ lens[i++] = s; }
+        else if(s === 16){ const p = lens[i - 1], r = 3 + take(2); for(let k = 0; k < r; k++) lens[i++] = p; }
+        else if(s === 17){ const r = 3 + take(3); for(let k = 0; k < r; k++) lens[i++] = 0; }
+        else { const r = 11 + take(7); for(let k = 0; k < r; k++) lens[i++] = 0; }
+      }
+      lit = huff(lens.subarray(0, hlit), hlit);
+      dist = huff(lens.subarray(hlit), hdist);
+    }else throw new Error("压缩数据损坏");
+    for(;;){
+      const s = dec(lit);
+      if(s < 256){ put(1); out[olen++] = s; }
+      else if(s === 256) break;
+      else{
+        const li = s - 257;
+        if(li >= LB.length) throw new Error("压缩数据损坏");
+        const len = LB[li] + take(LE[li]);
+        const di = dec(dist);
+        const ds = DB[di] + take(DE[di]);
+        if(ds > olen) throw new Error("压缩数据损坏");
+        put(len);
+        for(let k = 0; k < len; k++){ out[olen] = out[olen - ds]; olen++; }
+      }
+    }
+  }
+  return out.subarray(0, olen);
+}
+async function importZip(file){
+  toast("正在读取压缩包…");
+  let ents;
+  try{ ents = await zipEntries(file); }
+  catch(e){ alert("打不开这个压缩包：" + e.message); return; }
+  const jsons = [], audios = [];
+  for(const e of ents){
+    const n = e.name.replace(/\\/g, "/");
+    if(n.endsWith("/")) continue;
+    if(/(^|\/)(__MACOSX|\.|~)/.test(n) && !/\.(mp3|m4a|wav|aac|ogg|flac|wma|json)$/i.test(n)) continue;
+    if(/\.json$/i.test(n) && e.rawSize < 16 * 1048576) jsons.push(e);
+    else if(AUDIO_EXT.test(n)) audios.push(e);
+  }
+  if(!jsons.length && !audios.length){ alert("压缩包里没有找到 json 题库或音频文件。\n支持 mp3 / m4a / wav / aac / ogg / flac 和 .json"); return; }
+  const totalMB = audios.reduce((s,e)=>s + (e.rawSize || e.compSize), 0) / 1048576;
+  if(totalMB > 400 && !confirm("这个包里有 " + audios.length + " 个音频，解压后约 " + Math.round(totalMB) +
+      " MB。\n一次存太多可能拖慢手机，建议分几个包（每个 10–20 套）。\n仍然继续？")) return;
+
+  /* 1. 题库 */
+  let added = 0, skipped = 0;
+  for(const e of jsons){
+    try{
+      const txt = await (await entryBlob(file, e)).text();
+      const r = await importJSON(txt, e.name.split("/").pop().replace(/\.json$/i, ""));
+      added += r.added; skipped += r.skipped;
+    }catch(err){ console.warn("json 失败", e.name, err); }
+  }
+  /* 2. 音频 */
+  const names = [];
+  let fail = 0;
+  for(let i = 0; i < audios.length; i++){
+    const e = audios[i];
+    const base = e.name.split("/").pop();
+    if(i % 3 === 0) toast("解压音频 " + (i + 1) + "/" + audios.length + "…");
+    try{
+      const blob = await entryBlob(file, e);
+      await F.set(base, blob);
+      names.push(base);
+    }catch(err){ fail++; console.warn("音频失败", e.name, err); }
+  }
+  const r = names.length ? await autoBind(names) : {hit:0, miss:0};
+  if(S.bankId) S.bank = await B.get(S.bankId);
+  await ensureAudio(true);
+  const parts = [];
+  if(added) parts.push("题库 +" + added);
+  if(skipped) parts.push("已有 " + skipped + " 个跳过");
+  if(names.length) parts.push("音频 " + names.length + " 个");
+  if(r.hit) parts.push("绑定 " + r.hit + " 套");
+  else if(names.length) parts.push("音频已存下，但没有对上题库（文件名不一致，可在面板里看缺哪个）");
+  if(fail) parts.push("失败 " + fail + " 个");
+  toast(parts.join(" · ") || "没有可导入的内容");
+  render();
+  if(document.getElementById("sheet").classList.contains("show")) await renderBankSheet();
+  if(fail) alert(fail + " 个音频解压失败（可能压缩方式不常见），可单独用「绑定音频」补。");
+}
+
+/* ---------- 导入 / 导出 ---------- */
+function bankIdOf(name){
+  return String(name||"bank").replace(/\.json$/i,"") + "|" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+}
+function parseAny(data, fallbackName){
+  if(Array.isArray(data)) return [{name:fallbackName||"题库", questions:data}];
+  if(data && Array.isArray(data.banks)){
+    return data.banks.map(b=>{
+      const x = Object.assign({}, b);
+      x.name = b.name || fallbackName || "题库";
+      if(!x.subject) x.subject = (b.meta && (b.meta.subject||b.meta.exam)) || data.name || "";
+      return x;
+    });
+  }
+  if(data && Array.isArray(data.questions)) return [data];
+  /* 兼容 {data:{questions}} / {list:[...]} */
+  if(data && data.data && Array.isArray(data.data.questions)) return [data.data];
+  if(data && Array.isArray(data.list)) return [{name:fallbackName||"题库", questions:data.list}];
+  throw new Error("没有找到 questions 数组");
+}
+async function importJSON(text, fallbackName){
+  let data;
+  try{ data = JSON.parse(text); }catch(e){ throw new Error("JSON 格式错误："+e.message); }
+  const banks = parseAny(data, fallbackName);
+  let added = 0, skipped = 0;
+  const existing = await loadBankList();
+  const sigs = new Set(existing.map(b=>b.sig).filter(Boolean));
+  for(const b of banks){
+    if(!b || !Array.isArray(b.questions) || !b.questions.length) continue;
+    const nb = normalizeBank(b);
+    const sig = (nb.meta && nb.meta.paper) ? String(nb.meta.paper) : nb.name;
+    if(sigs.has(sig)){ skipped++; continue; }
+    const id = bankIdOf(nb.name);
+    await B.set(id, nb);
+    sigs.add(sig); added++;
+  }
+  return {added, skipped};
+}
+/* importFiles 在 V4 引擎区（支持 xlsx/csv/txt/json） */
+function exportBank(){
+  if(!S.bank) return;
+  download(JSON.stringify(cleanBank(S.bank), null, 1), (S.bank.name||"题库")+".json");
+  toast("已导出当前题库");
+}
+async function exportAll(){
+  const list = await loadBankList();
+  const banks = [];
+  for(const item of list){ const raw = await B.get(item.id); if(raw) banks.push(cleanBank(raw)); }
+  if(!banks.length){ toast("没有题库"); return; }
+  download(JSON.stringify({name:"题库合集", banks}, null, 1), "题库合集.json");
+  toast("已导出 "+banks.length+" 个题库");
+}
+function cleanBank(bank){
+  const out = {};
+  for(const k in bank){ if(!k.startsWith("_")) out[k] = bank[k]; }
+  out.questions = (bank.questions||[]).map(q=>{
+    const o = {};
+    for(const k in q){ if(!k.startsWith("_")) o[k] = q[k]; }
+    return o;
+  });
+  return out;
+}
+function download(text, name){
+  const blob = new Blob([text], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = String(name).replace(/[\\/:*?"<>|]/g,"_");
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- 题库列表 / 面板 ---------- */
+async function loadBankList(){
+  const keys = await B.keys();
+  const out = [];
+  for(const k of keys){
+    const b = await B.get(k);
+    if(!b) continue;
+    const qs = b.questions || [];
+    out.push({
+      id:k, name:b.name||k, count:qs.length,
+      subject: b.subject || (b.meta && (b.meta.subject||b.meta.exam)) || "",
+      sig: (b.meta && b.meta.paper) ? String(b.meta.paper) : (b.name||k),
+      hasAudio: !!(b.audios && Object.keys(b.audios).length)
+    });
+  }
+  out.sort((a,b)=>(a.subject||"~").localeCompare(b.subject||"~") || a.name.localeCompare(b.name,"zh"));
+  return out;
+}
+async function useBank(id){
+  const raw = await B.get(id);
+  if(!raw){ toast("题库读取失败"); return; }
+  S.bankId = id; S.bank = normalizeBank(raw);
+  S.qi = 0; S.sel = {}; S.graded = {}; S.paperDone = false; S.tElapsed = 0;
+  const p = bankProg(id);
+  for(const qid in p){
+    const r = p[qid];
+    if(r.a) S.sel[qid] = r.a;
+    if(r.ok !== undefined || r.self !== undefined){ S.graded[qid] = true; }
+  }
+  if(S.filter.ch != null && !(S.filter.ch in S.bank.chapters)) S.filter.ch = null;
+  if(S.filter.type && !S.bank.questions.some(q => qLabel(q) === S.filter.type)) S.filter.type = null;
+  LS.set("tl_last", id);
+  await ensureAudio(true);
+  render(); paintHeader();
+}
+
+/* ---------- 面板 ---------- */
+function openBankSheet(){ document.getElementById("sheet").classList.add("show"); renderBankSheet(); }
+function closeSheet(){ document.getElementById("sheet").classList.remove("show"); }
+
+async function renderBankSheet(){
+  const list = await loadBankList();
+  const st = stats();
+  let h = `<h3>题库<span class="grow"></span>
+    <button class="mini" id="closeSheet">关闭</button></h3>
+    <div class="bar" style="margin-bottom:8px">
+      <button class="mini pri" id="impZip">导入 ZIP</button>
+      <button class="mini" id="impFile">导入文件</button>
+      <button class="mini" id="impPaste">粘贴导入</button>
+      <button class="mini" id="tplBtn">格式模板</button>
+      <button class="mini" id="bindAll">绑定音频</button>
+      <button class="mini" id="examBtn">组卷</button>
+    </div>
+    <div class="bar" style="margin-bottom:6px">
+      <button class="mini" id="expCur" ${S.bank?'':'disabled'}>导出当前</button>
+      <button class="mini" id="expAll">导出全部</button>
+      <span class="grow"></span>
+      <span class="filelist" style="margin:0">${list.length} 个题库</span>
+    </div>`;
+
+  if(S.bank){
+    const need = await audioName(S.bank);
+    h += `<div class="filelist">当前：<b>${esc(S.bank.name)}</b> · ${S.bank.questions.length} 题 ·
+      ${AE.ready? "音频已就绪" : (need? "缺音频 "+esc(need) : (S.bank.audios&&Object.keys(S.bank.audios).length? "未绑定音频" : "纯文字题"))} · 进度 ${st.done}/${st.total}</div>`;
+  }else{
+    h += `<div class="filelist">还没有载入题库。点「导入 JSON」，或先载入示例。</div>`;
+  }
+  const as = await audioStats();
+  if(as.ready || as.missing){
+    h += `<div class="filelist">音频：已就绪 <b>${as.ready}</b> 套 · 缺 <b>${as.missing}</b> 套${
+      as.missing? "（如 "+esc(as.want.join("、"))+"）" : ""}。点「绑定音频」一次可多选，按文件名自动分到各套。</div>`;
+  }
+
+  if(!list.length){
+    h += `<div class="empty" style="padding:26px 10px"><b>题库是空的</b>可以先载入一份示例看看效果。
+      <div class="acts" style="justify-content:center"><button class="btn pri" id="demoBtn">载入示例题库</button></div></div>`;
+  }else{
+    let grp = null;
+    for(const b of list){
+      const g = b.subject || "未分组";
+      if(g !== grp){ grp = g; h += `<div class="grp">${esc(g)}</div>`; }
+      h += `<div class="bank ${b.id===S.bankId?'cur':''}">
+        <div class="nm"><b>${esc(b.name)}</b><span>${b.count} 题${b.hasAudio?" · 含音频":""}</span></div>
+        <button class="mini ${b.id===S.bankId?'':'pri'}" data-use="${esc(b.id)}">${b.id===S.bankId?'当前':'打开'}</button>
+        <button class="mini" data-del="${esc(b.id)}">删</button>
+      </div>`;
+    }
+  }
+
+  h += `<div class="filelist" style="margin-top:14px;line-height:1.75">
+    支持：单选、多选、判断、填空、名词解释、简答、辨析、材料、论述。<br>
+    题库与音频只存在本机，不联网、不上传。换设备请用「导出全部」带走。
+  </div>`;
+
+  const box = document.getElementById("sheetBox");
+  box.innerHTML = h;
+
+  document.getElementById("closeSheet").onclick = closeSheet;
+  document.getElementById("impZip").onclick = ()=>{
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".zip,application/zip,application/x-zip-compressed";
+    inp.onchange = ()=>{ if(inp.files[0]) importZip(inp.files[0]); };
+    inp.click();
+  };
+  document.getElementById("impFile").onclick = ()=>{
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".json,.xlsx,.csv,.txt,application/json,text/csv,text/plain"; inp.multiple = true;
+    inp.onchange = ()=>importFiles([...inp.files]);
+    inp.click();
+  };
+  document.getElementById("impPaste").onclick = ()=>pasteDialog();
+  document.getElementById("tplBtn").onclick = ()=>showTemplate();
+  document.getElementById("bindAll").onclick = pickAudio;
+  document.getElementById("examBtn").onclick = ()=>{ closeSheet(); openExamSheet(); };
+  document.getElementById("expCur").onclick = exportBank;
+  document.getElementById("expAll").onclick = exportAll;
+  const demo = document.getElementById("demoBtn");
+  if(demo) demo.onclick = ()=>{ closeSheet(); loadDemo(); };
+
+  box.querySelectorAll("[data-use]").forEach(el=>{
+    el.onclick = async ()=>{ await useBank(el.dataset.use); closeSheet(); };
+  });
+  box.querySelectorAll("[data-del]").forEach(el=>{
+    el.onclick = async ()=>{
+      const id = el.dataset.del;
+      const b = await B.get(id);
+      if(!confirm("删除题库「"+(b&&b.name||id)+"」？进度也会清除。")) return;
+      await B.del(id); delete PROG[id]; saveProg();
+      if(S.bankId === id){ S.bankId = null; S.bank = null; render(); }
+      await renderBankSheet();
+      toast("已删除");
+    };
+  });
+}
+
+function pasteDialog(){
+  const box = document.getElementById("sheetBox");
+  box.innerHTML = `<h3>粘贴导入<span class="grow"></span><button class="mini" id="back">返回</button></h3>
+    <div class="filelist">把 AI 生成的题库 JSON 整段粘进来，或从微信复制过来。支持单个题库，也支持 <code>{"banks":[…​]}</code> 合集。</div>
+    <textarea id="pasteBox" placeholder='{"name":"示例题库","questions":[{"stem":"题干","options":["A","B"],"answer":"A"}]}'></textarea>
+    <div class="bar" style="margin-top:10px">
+      <button class="mini pri" id="doPaste">导入</button>
+      <button class="mini" id="tpl2">看格式模板</button>
+    </div>`;
+  document.getElementById("back").onclick = renderBankSheet;
+  document.getElementById("tpl2").onclick = showTemplate;
+  document.getElementById("doPaste").onclick = async ()=>{
+    const t = document.getElementById("pasteBox").value.trim();
+    if(!t){ toast("先粘贴内容"); return; }
+    try{
+      const r = await importJSON(t, "粘贴题库");
+      toast(r.added? "导入 "+r.added+" 个题库" : (r.skipped? "这些都已在题库里":"没有可导入的题目"));
+      const list = await loadBankList();
+      if(list.length && !S.bankId) await useBank(list[0].id);
+      await renderBankSheet();
+    }catch(e){ alert(e.message); }
+  };
+}
+
+function showTemplate(){
+  const box = document.getElementById("sheetBox");
+  box.innerHTML = `<h3>题库格式<span class="grow"></span><button class="mini" id="back">返回</button></h3>
+    <div class="filelist" style="margin-bottom:8px">六种题型各一例。把这段连同你的要求一起丢给 AI，让它按格式输出即可。</div>
+    <textarea id="tplText" style="min-height:60vh" readonly>${esc(TEMPLATE)}</textarea>
+    <div class="bar" style="margin-top:10px">
+      <button class="mini pri" id="copyTpl">复制模板</button>
+      <button class="mini" id="saveTpl">存为文件</button>
+    </div>
+    <div class="filelist" style="line-height:1.8;margin-top:10px">
+      <b>最少只要两个字段</b>：<code>stem</code>（题干）+ <code>answer</code>（答案）。<br>
+      判断题不写 options 也行，App 自动补「对 / 错」；<br>
+      多选题答案写 <code>"AC"</code> 或 <code>["A","C"]</code>；<br>
+      主观题答案给数组 = 每项一段；<br>
+      听力题加 <code>audios</code> 与每题 <code>audio</code> 时间轴（可后补）。
+    </div>`;
+  document.getElementById("back").onclick = renderBankSheet;
+  document.getElementById("copyTpl").onclick = async ()=>{
+    const t = document.getElementById("tplText").value;
+    try{ await navigator.clipboard.writeText(t); toast("已复制"); }
+    catch(e){
+      const ta = document.getElementById("tplText"); ta.select();
+      document.execCommand("copy"); toast("已复制");
+    }
+  };
+  document.getElementById("saveTpl").onclick = ()=>{
+    download(TEMPLATE, "题库模板.json"); toast("已保存");
+  };
+}
+
+/* ---------- 示例题库 ---------- */
+async function loadDemo(){
+  try{
+    const r = await importJSON(JSON.stringify(DEMO), "示例题库");
+    const list = await loadBankList();
+    const hit = list.find(x=>x.name === DEMO.name);
+    if(hit) await useBank(hit.id);
+    else if(list.length) await useBank(list[0].id);
+    toast(r.added? "已载入示例题库" : "示例已在题库里");
+  }catch(e){ alert("示例载入失败："+e.message); }
+}
+
+/* ================= V4 学习引擎 ================= */
+const DAYMS = 86400000;
+function todayKey(d){ const x = d || new Date(); return x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0"); }
+function rec(qid){ const p = bankProg(S.bankId); return p[qid] || {}; }
+function recW(qid){ const p = bankProg(S.bankId); return p[qid] || (p[qid] = {}); }
+function patchRec(qid, o){ const r = recW(qid); Object.assign(r, o); saveProg(); return r; }
+const isStar = qid => !!rec(qid).star;
+const isStu  = qid => !!rec(qid).stu;
+const TYPE_ALIAS = [[/多项选择|多选题?|不定项/, "多选"], [/单项选择|单选题?|选择题/, "单选"],
+  [/判断/, "判断"], [/名词/, "名词解释"], [/辨析/, "辨析"], [/材料|案例/, "材料分析"],
+  [/论述/, "论述"], [/简答|问答/, "简答"], [/填空/, "填空"]];
+function qLabel(q){
+  const s = q.type || TYPE_LABEL[q._t] || "主观";
+  for(const [re, v] of TYPE_ALIAS) if(re.test(s)) return v;
+  return s;
+}
+
+/* --- 打卡 / 连续天数 --- */
+function bumpDay(){
+  const d = LS.get("tl_days", {}) || {};
+  const k = todayKey();
+  d[k] = (d[k] || 0) + 1;
+  LS.set("tl_days", d);
+}
+function todayDone(){ const d = LS.get("tl_days", {}) || {}; return d[todayKey()] || 0; }
+function streak(){
+  const d = LS.get("tl_days", {}) || {};
+  let n = 0, cur = new Date();
+  for(let i = 0; i < 400; i++){
+    const k = todayKey(cur);
+    if(d[k]){ n++; cur = new Date(cur.getTime() - DAYMS); } else break;
+  }
+  return n;
+}
+
+/* --- SM-2 简化版：会=5 半=3 不会=1 --- */
+function srs(qid, quality){
+  const r = rec(qid);
+  let ease = r.ease || 2.5, ivl = r.ivl || 0;
+  if(quality >= 3){
+    if(!ivl) ivl = quality === 5 ? 2 : 1;
+    else if(quality === 5) ivl = Math.round(ivl * ease);
+    ease = Math.min(3.0, ease + (quality === 5 ? 0.08 : 0));
+  }else{
+    ivl = 1;
+    ease = Math.max(1.3, ease - 0.2);
+  }
+  ivl = Math.max(1, Math.min(180, ivl));
+  patchRec(qid, {ivl, ease, due: Date.now() + ivl * DAYMS, last: Date.now(), n: (r.n || 0) + 1});
+}
+function dueQs(){
+  if(!S.bank) return [];
+  const p = bankProg(S.bankId), now = Date.now();
+  return S.bank.questions.filter(q => { const r = p[q.id]; return r && r.due && r.due <= now; })
+    .sort((a,b) => (p[a.id].due || 0) - (p[b.id].due || 0));
+}
+function nextDue(){
+  const p = bankProg(S.bankId);
+  let min = Infinity;
+  if(S.bank) S.bank.questions.forEach(q => { const r = p[q.id]; if(r && r.due && r.due < min && r.due > Date.now()) min = r.due; });
+  return min === Infinity ? null : min;
+}
+
+/* --- 筛选（替代 curList） --- */
+function curList(){
+  if(!S.bank) return [];
+  const p = bankProg(S.bankId);
+  let arr = S.bank.questions.filter(q => {
+    const r = p[q.id] || {};
+    if(S.filter.stu) return !!r.stu;
+    if(r.stu) return false;                       // 默认屏蔽已斩
+    if(S.filter.ch != null && q.ch !== S.filter.ch) return false;
+    if(S.filter.type && qLabel(q) !== S.filter.type) return false;
+    if(S.filter.status === "undone") return r.ok === undefined || r.ok === null;
+    if(S.filter.status === "bad") return r.ok === false;
+    if(S.filter.status === "half") return r.ok === "half";
+    if(S.filter.status === "star") return !!r.star;
+    if(S.filter.status === "new") return !r.n;
+    return true;
+  });
+  if(S.filter.shuffle){
+    arr = arr.slice();
+    for(let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  }
+  return arr;
+}
+
+/* --- 题目操作条 --- */
+function opsHTML(q){
+  const r = rec(q.id);
+  return `<div class="mk" style="margin-top:11px;gap:7px">
+    <button class="mini ${r.star ? "pri" : ""}" id="starBtn">${r.star ? "★ 已收藏" : "☆ 收藏"}</button>
+    <button class="mini" id="stuBtn">${r.stu ? "取消斩题" : "斩题"}</button>
+    <button class="mini" id="noteBtn">笔记${r.note ? " ●" : ""}</button>
+    <span class="grow"></span>
+    ${r.n ? `<span style="font-size:11px;color:#9C8E7C">做过 ${r.n} 次${r.ivl ? " · 间隔 " + r.ivl + " 天" : ""}</span>` : ``}
+  </div>
+  ${r.note && S.noteOpen !== q.id ? `<div class="noteBox">${esc(r.note)}</div>` : ``}
+  ${S.noteOpen === q.id ? `<div class="noteWrap">
+      <textarea id="noteTa" placeholder="写点什么：易错点、口诀、老师的说法…">${esc(r.note || "")}</textarea>
+      <div class="acts" style="margin-top:6px"><button class="mini pri" id="noteSave">保存</button><button class="mini" id="noteCancel">取消</button></div>
+    </div>` : ``}`;
+}
+function bindOps(q){
+  const star = document.getElementById("starBtn");
+  if(star) star.onclick = ()=>{ patchRec(q.id, {star: !rec(q.id).star}); render(); toast(rec(q.id).star ? "已收藏" : "已取消收藏"); };
+  const stu = document.getElementById("stuBtn");
+  if(stu) stu.onclick = ()=>{
+    const v = !rec(q.id).stu;
+    patchRec(q.id, {stu: v});
+    const n = modeList().length;
+    if(S.qi >= n) S.qi = Math.max(0, n - 1);
+    stopAudioSoft(); render();
+    toast(v ? "已斩，之后不再出现在练习里" : "已恢复");
+  };
+  const nb = document.getElementById("noteBtn");
+  if(nb) nb.onclick = ()=>{ S.noteOpen = S.noteOpen === q.id ? null : q.id; render(); const t = document.getElementById("noteTa"); if(t) t.focus(); };
+  const save = document.getElementById("noteSave");
+  if(save) save.onclick = ()=>{ const t = document.getElementById("noteTa"); patchRec(q.id, {note: t.value.trim()}); S.noteOpen = null; render(); toast("笔记已保存"); };
+  const cancel = document.getElementById("noteCancel");
+  if(cancel) cancel.onclick = ()=>{ S.noteOpen = null; render(); };
+}
+
+/* --- 背题模式 --- */
+function renderRecite(){
+  const list = curList();
+  const nav = document.getElementById("nav");
+  if(!list.length){ document.getElementById("main").innerHTML = emptyFilterHTML(); nav.innerHTML = `<span class="pos">0 / 0</span>`; bindEmpty(); return; }
+  S.qi = Math.max(0, Math.min(S.qi, list.length - 1));
+  const q = list[S.qi];
+  const keys = keyOf(q);
+  let h = `<div class="bar">
+    <span class="pill ch">${esc(shortCh(S.bank.chapters[q.ch] || ""))}</span>
+    <span class="pill">第 ${q.num} 题</span>
+    <span class="pill">${esc(qLabel(q))}</span>
+    <span class="grow"></span>
+    ${fltBtnHTML()}
+    <span class="pill warn">背题 · 不计正确率</span>
+  </div>`;
+  if(q.audio) h += playerHTML();
+  h += `<div class="card">`;
+  if(q.material){
+    const mt = String(q.material).replace(/^\s*材料\s*[：:]\s*/, "");
+    h += `<div class="mat"><div class="ml">材料</div>${mt.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+  }
+  if(q.stem) h += `<div class="stem">${esc(q.stem)}</div>`;
+  else h += `<div class="stem blank">本题只印选项，问题在音频中读出</div>`;
+  if(q._t !== "text" && q.options.length){
+    h += `<div class="opts">` + q.options.map((o, i) => {
+      const on = keys.includes(LETTERS[i]);
+      return `<div class="opt ${on ? "right" : ""}"><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></div>`;
+    }).join("") + `</div>`;
+  }
+  h += `<div class="ans"><div class="lab">参考答案</div>`;
+  if(q._t !== "text" && keys) h += `<div class="key">${keys}${q._t === "judge" ? `（${keys === "A" ? "对" : "错"}）` : ""}</div>`;
+  else ansText(q).forEach(p => { h += `<p>${esc(p)}</p>`; });
+  if(q.explain) h += `<p style="color:#5A5044">${esc(q.explain)}</p>`;
+  if(q.transcript) h += `<div class="tp"><b>听力原文</b><br>${esc(q.transcript)}</div>`;
+  h += `<div class="self"><span class="lb">这一题：</span>
+    <button data-v="5">记住了</button><button data-v="3">有点糊</button><button data-v="1">没印象</button></div>`;
+  h += `</div>`;
+  h += opsHTML(q);
+  h += `</div>`;
+  h += `<div class="filters" style="margin-top:12px">${filterChipsHTML()}</div>`;
+  document.getElementById("main").innerHTML = h;
+  nav.innerHTML = `<button class="btn" id="prev">上一题</button>
+    <span class="pos">${S.qi + 1} / ${list.length}</span>
+    <button class="btn pri" id="next">下一题</button>
+    <span class="grow"></span>
+    <span class="pos">今日 ${todayDone()}</span>`;
+  document.getElementById("prev").onclick = () => go(-1);
+  document.getElementById("next").onclick = () => go(1);
+  document.querySelectorAll(".self button").forEach(el => {
+    el.onclick = () => { srs(q.id, Number(el.dataset.v)); go(1); toast("已安排下次复习"); };
+  });
+  const flt2 = document.getElementById("fltBtn");
+  if(flt2) flt2.onclick = openFilterSheet;
+  bindFilterChips();
+  bindOps(q);
+  bindPlayer(q);
+}
+
+/* --- 复习模式（SM-2 到期队列） --- */
+function renderReview(){
+  const qs = dueQs();
+  const nav = document.getElementById("nav");
+  if(!S.bank){ document.getElementById("main").innerHTML = `<div class="empty">先载入题库</div>`; return; }
+  if(!qs.length){
+    const nd = nextDue();
+    document.getElementById("main").innerHTML = `<div class="empty">
+      <b>今天没有到期要复习的题</b>
+      ${nd ? `下一批在 ${new Date(nd).toLocaleDateString("zh-CN")}（还有 ${Math.ceil((nd - Date.now()) / DAYMS)} 天）` : "多刷几题，系统会自动给你排复习计划"}
+      <div class="acts" style="justify-content:center;margin-top:16px">
+        <button class="btn pri" id="goPrac">去练习</button>
+        <button class="btn" id="seed20">拿 ${Math.min(20, curList().length)} 题建立复习计划</button>
+      </div></div>`;
+    nav.innerHTML = "";
+    document.getElementById("goPrac").onclick = () => { S.mode = "practice"; render(); };
+    document.getElementById("seed20").onclick = () => {
+      const arr = curList().slice(0, 20);
+      if(!arr.length){ toast("当前筛选下没有题，先清除筛选"); return; }
+      arr.forEach(q => srs(q.id, 1));
+      toast("已排入 " + arr.length + " 题，明天开始复习");
+      render();
+    };
+    return;
+  }
+  S.qi = Math.max(0, Math.min(S.qi, qs.length - 1));
+  const q = qs[S.qi];
+  const r = rec(q.id);
+  let h = `<div class="bar">
+    <span class="pill ch">${esc(shortCh(S.bank.chapters[q.ch] || ""))}</span>
+    <span class="pill">待复习 ${S.qi + 1} / ${qs.length}</span>
+    <span class="pill">${esc(qLabel(q))}</span>
+    <span class="grow"></span>
+    <span class="pill ${r.ivl ? "ok" : "warn"}">${r.ivl ? "间隔 " + r.ivl + " 天" : "新排入"}</span>
+  </div>`;
+  if(q.audio) h += playerHTML();
+  h += `<div class="card" id="revCard">
+    <div class="revHide" id="revFront">
+      <div class="stem">${esc(q.stem || "（听力题，先听音频）")}</div>
+      ${q._t !== "text" && q.options.length ? `<div class="opts">` + q.options.map((o, i) =>
+        `<div class="opt"><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></div>`).join("") + `</div>` : ``}
+      <div class="acts"><button class="btn pri" id="reveal">想好了，看答案</button></div>
+    </div>
+    <div id="revBack" style="display:none">
+      <div class="ans" style="margin-top:0;border-top:0;padding-top:0">
+        <div class="lab">参考答案</div>
+        ${q._t !== "text" && keyOf(q) ? `<div class="key">${keyOf(q)}</div>` : ansText(q).map(p => `<p>${esc(p)}</p>`).join("")}
+        ${q.explain ? `<p style="color:#5A5044">${esc(q.explain)}</p>` : ``}
+      </div>
+      <div class="self"><span class="lb">记得怎么样：</span>
+        <button data-v="1">忘了</button><button data-v="3">勉强</button><button data-v="5">很熟</button></div>
+      <div class="hint" style="text-align:left;margin-top:8px">按 SM-2 算法安排下次：忘了明天再来，勉强维持间隔，很熟按倍率拉长。</div>
+    </div>
+  </div>`;
+  h += opsHTML(q);
+  document.getElementById("main").innerHTML = h;
+  nav.innerHTML = `<span class="pos">今日到期 ${qs.length} 题 · 已打卡 ${streak()} 天</span><span class="grow"></span>
+    <button class="btn" id="skip">跳过</button>`;
+  document.getElementById("reveal").onclick = () => {
+    const front = document.getElementById("revFront");
+    const btn = front.querySelector("#reveal");
+    if(btn) btn.style.display = "none";
+    const keys = keyOf(q);
+    front.querySelectorAll(".opt").forEach((el, i) => { if(keys.includes(LETTERS[i])) el.classList.add("right"); });
+    document.getElementById("revBack").style.display = "block";
+  };
+  document.querySelectorAll(".self button").forEach(el => {
+    el.onclick = () => { srs(q.id, Number(el.dataset.v)); bumpDay(); go(1); toast("下次 " + (q && rec(q.id).ivl) + " 天后"); };
+  });
+  document.getElementById("skip").onclick = () => go(1);
+  bindOps(q);
+  bindPlayer(q);
+}
+
+/* --- 统计 --- */
+function renderStats(){
+  const qs = S.bank ? S.bank.questions : [];
+  const p = bankProg(S.bankId);
+  const row = (label, n, done, ok, half) => {
+    const rate = done ? (ok + half * 0.5) / done : 0;
+    return `<div class="brow"><span class="bl">${esc(label)}</span>
+      <span class="bt"><i style="width:${(rate * 100).toFixed(0)}%"></i></span>
+      <span class="bv">${done}/${n} · ${Math.round(rate * 100)}%</span></div>`;
+  };
+  let n = 0, done = 0, ok = 0, half = 0, bad = 0, stu = 0, star = 0, due = 0;
+  const byType = {}, byCh = {};
+  qs.forEach(q => {
+    n++;
+    const r = p[q.id] || {};
+    if(r.stu) stu++;
+    if(r.star) star++;
+    if(r.due && r.due <= Date.now()) due++;
+    const t = qLabel(q), c = S.bank.chapters[q.ch] || ("第" + q.ch + "章");
+    (byType[t] = byType[t] || {n:0,d:0,o:0,h:0});
+    (byCh[c] = byCh[c] || {n:0,d:0,o:0,h:0});
+    byType[t].n++; byCh[c].n++;
+    if(r.ok !== undefined && r.ok !== null){
+      done++;
+      byType[t].d++; byCh[c].d++;
+      if(r.ok === true){ ok++; byType[t].o++; byCh[c].o++; }
+      else if(r.ok === "half"){ half++; byType[t].h++; byCh[c].h++; }
+      else bad++;
+    }
+  });
+  const rate = done ? (ok + half * 0.5) / done : 0;
+  const days = LS.get("tl_days", {}) || {};
+  const last7 = [];
+  for(let i = 6; i >= 0; i--){
+    const d = new Date(Date.now() - i * DAYMS);
+    last7.push({k: d.getDate() + "日", v: days[todayKey(d)] || 0});
+  }
+  const max7 = Math.max(1, ...last7.map(x => x.v));
+  let h = `<div class="stats">
+    <div class="g"><b>${Math.round(rate * 100)}%</b><span>正确率</span></div>
+    <div><b>${done}</b><span>已做 / ${n}</span></div>
+    <div class="a"><b>${streak()}</b><span>连续天数</span></div>
+    <div class="r"><b>${due}</b><span>待复习</span></div>
+  </div>`;
+  h += `<div class="card" style="padding:13px">
+    <div class="sechead" style="margin-top:0">按题型</div>
+    ${Object.keys(byType).map(k => row(k, byType[k].n, byType[k].d, byType[k].o, byType[k].h)).join("") || `<div class="filelist">还没有数据</div>`}
+    <div class="sechead">按章节</div>
+    ${Object.keys(byCh).map(k => row(k, byCh[k].n, byCh[k].d, byCh[k].o, byCh[k].h)).join("")}
+  </div>`;
+  h += `<div class="card" style="padding:13px;margin-top:10px">
+    <div class="sechead" style="margin-top:0">最近 7 天</div>
+    <div class="bars7">${last7.map(x => `<div><i style="height:${Math.max(3, x.v / max7 * 54)}px"></i><span>${x.k}</span><em>${x.v}</em></div>`).join("")}</div>
+  </div>`;
+  h += `<div class="card" style="padding:13px;margin-top:10px">
+    <div class="sechead" style="margin-top:0">当前水平</div>
+    <div class="filelist">正确率 ${Math.round(rate*100)}% → 折算 <b>${Math.round(rate*100)}</b> 分（满分 100，按现有正确率线性折算，仅供参考）</div>
+    <div class="filelist">已斩 ${stu} 题 · 收藏 ${star} 题 · 今日已答 ${todayDone()} 题</div>
+  </div>`;
+  h += `<div class="acts" style="margin-top:12px">
+    <button class="btn" id="expReport">导出学习报告</button>
+  </div>`;
+  document.getElementById("main").innerHTML = h;
+  document.getElementById("nav").innerHTML = `<span class="pos">${esc(S.bank ? S.bank.name : "")}</span>`;
+  document.getElementById("expReport").onclick = () => {
+    const lines = [`# 学习报告 · ${S.bank.name}`, `生成时间：${new Date().toLocaleString("zh-CN")}`, "",
+      `- 总题量：${n}`, `- 已做：${done}`, `- 正确率：${Math.round(rate*100)}%`, `- 连续打卡：${streak()} 天`, `- 待复习：${due}`, ""];
+    Object.keys(byType).forEach(k => {
+      const b = byType[k];
+      lines.push(`## ${k}（${b.n} 题）`);
+      lines.push(`已做 ${b.d}，正确 ${b.o}，半对 ${b.h}，正确率 ${b.d ? Math.round((b.o + b.h * 0.5) / b.d * 100) : 0}%`);
+    });
+    lines.push("", "## 章节");
+    Object.keys(byCh).forEach(k => {
+      const b = byCh[k];
+      lines.push(`- ${k}：${b.d}/${b.n}，${b.d ? Math.round((b.o + b.h * 0.5) / b.d * 100) : 0}%`);
+    });
+    download(lines.join("\n"), (S.bank.name || "题库") + "-学习报告.md");
+    toast("报告已导出");
+  };
+}
+
+/* --- 筛选条（练习/背题/空态/筛选面板共用） --- */
+const ST_LABEL = {all:"", undone:"未做", bad:"错题", half:"半对", star:"收藏", new:"没复习过", stu:"已斩"};
+function filterChipsHTML(pfx){
+  const p = pfx || "";
+  const chs = S.bank.chapters || {};
+  const ORDER = ["单选", "多选", "判断", "填空", "名词解释", "辨析", "简答", "材料分析", "论述"];
+  const types = [...new Set(S.bank.questions.map(qLabel))]
+    .sort((a, b) => { const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+  const st = [["all","全部"],["undone","未做"],["bad","错题"],["half","半对"],["star","收藏"],["new","没复习过"],["stu","已斩"]];
+  return `<div class="chips" id="${p}chChips">
+    <button data-ch="all" class="${S.filter.ch == null ? "on" : ""}">全部章节</button>
+    ${Object.keys(chs).map(k => `<button data-ch="${k}" class="${String(S.filter.ch) === k ? "on" : ""}">${esc(shortCh(chs[k]))}</button>`).join("")}
+  </div>
+  <div class="chips" style="margin-top:6px" id="${p}tyChips">
+    <button data-ty="" class="${!S.filter.type ? "on" : ""}">全部题型</button>
+    ${types.map(t => `<button data-ty="${esc(t)}" class="${S.filter.type === t ? "on" : ""}">${esc(t)}</button>`).join("")}
+  </div>
+  <div class="chips" style="margin-top:6px" id="${p}stChips">
+    ${st.map(([k, lb]) => `<button data-st="${k}" class="${S.filter.status === k ? "on" : ""}">${lb}</button>`).join("")}
+    <button data-shuf="1" class="${S.filter.shuffle ? "on" : ""}">随机</button>
+  </div>`;
+}
+
+/* 当前生效的筛选条件文案 */
+function activeFilters(){
+  const f = S.filter, out = [];
+  if(f.ch != null) out.push((S.bank && S.bank.chapters && S.bank.chapters[f.ch]) || ("第" + f.ch + "章"));
+  if(f.type) out.push(f.type);
+  if(f.stu) out.push("已斩");
+  else if(f.status && f.status !== "all") out.push(ST_LABEL[f.status] || f.status);
+  return out;
+}
+function resetFilters(){
+  S.filter = {ch:null, type:null, status:"all", shuffle:false, stu:false};
+  S.qi = 0;
+}
+/* 改筛选 → 重绘主区（面板开着时同步重绘面板） */
+function applyFilter(mut){
+  mut();
+  S.qi = 0;
+  render();
+  paintHeader();
+  const sh = document.getElementById("sheet"), sb = document.getElementById("sheetBox");
+  if(sh.classList.contains("show") && sb.querySelector("[data-fsheet]")) renderFilterSheet();
+}
+function bindFilterChips(root){
+  const sc = root || document.getElementById("main") || document;
+  sc.querySelectorAll("[data-ch]").forEach(el => el.onclick = () => applyFilter(() => {
+    S.filter.ch = el.dataset.ch === "all" ? null : Number(el.dataset.ch);
+  }));
+  sc.querySelectorAll("[data-ty]").forEach(el => el.onclick = () => applyFilter(() => {
+    S.filter.type = el.dataset.ty || null;
+  }));
+  sc.querySelectorAll("[data-st]").forEach(el => el.onclick = () => applyFilter(() => {
+    S.filter.status = el.dataset.st;
+    S.filter.stu = el.dataset.st === "stu";
+  }));
+  sc.querySelectorAll("[data-shuf]").forEach(el => el.onclick = () => applyFilter(() => {
+    S.filter.shuffle = !S.filter.shuffle;
+  }));
+}
+
+/* 顶部「筛选」入口：任何模式下都能打开，改完即生效 */
+function fltBtnHTML(){
+  const n = activeFilters().length;
+  return `<button class="mini ${n ? "pri" : ""}" id="fltBtn" title="切换筛选">筛选${n ? " " + n : ""}</button>`;
+}
+function openFilterSheet(){
+  if(!S.bank){ toast("先载入题库"); return; }
+  renderFilterSheet();
+  document.getElementById("sheet").classList.add("show");
+}
+function renderFilterSheet(){
+  const box = document.getElementById("sheetBox");
+  const bits = activeFilters();
+  const p = bankProg(S.bankId);
+  const nAll = S.bank.questions.length;
+  box.innerHTML = `<h3>筛选<span class="grow"></span><button class="mini" id="closeF">关闭</button></h3>
+    <div data-fsheet="1">
+      <div class="hint" style="text-align:left;margin:0 0 10px;line-height:1.6">
+        ${bits.length ? `已筛选：<b style="color:var(--accent)">${esc(bits.join(" · "))}</b> · 剩 ${curList().length} / ${nAll} 题`
+                      : `当前没有筛选，全部 ${nAll} 题都在（已斩的不显示）`}
+      </div>
+      <div class="filters">${filterChipsHTML("f")}</div>
+      <div class="acts" style="margin-top:14px">
+        <button class="btn pri" id="clrF" ${bits.length ? "" : "disabled"}>清除全部筛选</button>
+        <button class="btn" id="doneF">看结果</button>
+      </div>
+      <div class="hint" style="text-align:left;margin-top:10px">点一下即时生效，再点「看结果」回到题目。筛选只影响练习和背题，不影响整卷和复习。</div>
+    </div>`;
+  document.getElementById("closeF").onclick = closeSheet;
+  document.getElementById("doneF").onclick = closeSheet;
+  document.getElementById("clrF").onclick = () => { resetFilters(); applyFilter(() => {}); toast("已清除筛选"); };
+  bindFilterChips(box);
+}
+
+/* 空结果页：带上筛选条和清除按钮，不再把用户困在这一屏 */
+function emptyFilterHTML(){
+  const bits = activeFilters();
+  const p = S.bank ? bankProg(S.bankId) : {};
+  const stuN = Object.keys(p).filter(k => p[k] && p[k].stu).length;
+  const hasOther = S.bank ? S.bank.questions.some(q => !(p[q.id] && p[q.id].stu)) : false;
+  return `<div class="empty" style="padding:26px 12px">
+      <b>这个筛选下没有题</b>
+      ${bits.length ? `当前筛选：<span style="color:var(--accent)">${esc(bits.join(" · "))}</span>` : "题库里暂时没有可练的题"}
+      <div class="acts" style="justify-content:center;margin-top:14px">
+        ${bits.length ? `<button class="btn pri" id="clrFilter">清除全部筛选</button>` : ``}
+        ${stuN && !S.filter.stu ? `<button class="btn" id="seeStu">看已斩的 ${stuN} 题</button>` : ``}
+        ${hasOther ? `<button class="btn" id="openFilter2">${bits.length ? "改筛选" : "筛选"}</button>` : ``}
+      </div>
+    </div>
+    <div class="filters">${filterChipsHTML()}</div>`;
+}
+function bindEmpty(){
+  const c = document.getElementById("clrFilter");
+  if(c) c.onclick = () => { resetFilters(); applyFilter(() => {}); toast("已清除筛选"); };
+  const s = document.getElementById("seeStu");
+  if(s) s.onclick = () => applyFilter(() => { S.filter.stu = true; S.filter.status = "stu"; });
+  const o = document.getElementById("openFilter2");
+  if(o) o.onclick = openFilterSheet;
+  bindFilterChips(document.getElementById("main"));
+}
+
+/* ================= 整卷 / 组卷 ================= */
+function paperQs(){
+  if(S.paper && S.paper.ids && S.paper.ids.length){
+    const map = {};
+    S.bank.questions.forEach(q => { map[q.id] = q; });
+    return S.paper.ids.map(id => map[id]).filter(Boolean);
+  }
+  return S.bank.questions;
+}
+function paperPts(){ return (S.paper && S.paper.pts) || {}; }
+
+function openExamSheet(){
+  if(!S.bank){ toast("先载入题库"); return; }
+  const types = [...new Set(S.bank.questions.map(qLabel))];
+  const cnt = t => S.bank.questions.filter(q => qLabel(q) === t && !rec(q.id).stu).length;
+  const def = t => ({ "单选": 2, "多选": 3, "判断": 1 }[t] || 5);
+  const defN = (t, c) => t === "单选" ? Math.min(20, c) : t === "多选" ? Math.min(5, c)
+                    : t === "判断" ? Math.min(5, c) : Math.min(3, c);
+  const cur = S.paper && S.paper.pick ? S.paper : null;
+  let rows = types.map(t => `<div class="erow">
+    <span class="et">${esc(t)}</span>
+    <span class="ec">可用 ${cnt(t)}</span>
+    <input class="ei" type="number" min="0" max="${cnt(t)}" value="${cur ? (cur.pick[t] || 0) : defN(t, cnt(t))}" data-t="${esc(t)}" data-k="n">
+    <span class="ex">题 ×</span>
+    <input class="ei" type="number" min="0" max="20" value="${cur ? (cur.pts[t] != null ? cur.pts[t] : def(t)) : def(t)}" data-t="${esc(t)}" data-k="p">
+    <span class="ex">分</span>
+  </div>`).join("");
+  document.getElementById("sheetBox").innerHTML = `<h3>组卷<span class="grow"></span><button class="mini" id="closeS">关闭</button></h3>
+    <div class="filelist">按题型配题量与分值，App 从当前题库随机抽题。已斩的题不会被抽中。</div>
+    ${rows}
+    <div class="erow" style="margin-top:10px">
+      <span class="et">时长</span>
+      <input class="ei" style="width:72px" type="number" id="examMin" min="1" max="300" value="${S.paper && S.paper.minutes ? S.paper.minutes : 45}">
+      <span class="ex">分钟（到点自动交卷）</span>
+    </div>
+    <div class="erow" style="margin-top:4px">
+      <span class="et">合计</span><span class="ex" id="examSum">—</span>
+    </div>
+    <div class="acts" style="margin-top:14px">
+      <button class="btn pri" id="examGo">开始考试</button>
+      <button class="btn" id="examAll">整套全考</button>
+    </div>`;
+  document.getElementById("sheet").classList.add("show");
+  const SUM_SUBJ = ["名词解释", "简答", "辨析", "材料分析", "论述", "填空"];
+  const sum = () => {
+    let n = 0, obj = 0, sn = 0;
+    document.querySelectorAll('.ei[data-k="n"]').forEach(el => {
+      const t = el.dataset.t, k = Number(el.value) || 0;
+      const pe = document.querySelector(`.ei[data-k="p"][data-t="${CSS.escape(t)}"]`);
+      const p = Number(pe && pe.value) || 0;
+      n += k;
+      if(SUM_SUBJ.includes(t)) sn += k; else obj += k * p;
+    });
+    document.getElementById("examSum").textContent =
+      `${n} 题 · 客观 ${obj} 分` + (sn ? ` · 主观 ${sn} 题（自评，不计自动分）` : "");
+  };
+  document.querySelectorAll(".ei").forEach(el => el.oninput = sum);
+  sum();
+  document.getElementById("closeS").onclick = closeSheet;
+  const collect = () => {
+    const pick = {}, pts = {};
+    document.querySelectorAll('.ei[data-k="n"]').forEach(el => {
+      const t = el.dataset.t;
+      pick[t] = Math.max(0, Math.min(999, Number(el.value) || 0));
+      const pe = document.querySelector(`.ei[data-k="p"][data-t="${CSS.escape(t)}"]`);
+      pts[t] = Math.max(0, Number(pe && pe.value) || 0);
+    });
+    return {pick, pts, minutes: Math.max(1, Number(document.getElementById("examMin").value) || 45)};
+  };
+  document.getElementById("examGo").onclick = () => { const c = collect(); startExam(c); closeSheet(); };
+  document.getElementById("examAll").onclick = () => {
+    const pick = {}, pts = {};
+    types.forEach(t => { pick[t] = cnt(t); pts[t] = def(t); });
+    startExam({pick, pts, minutes: 90});
+    closeSheet();
+  };
+}
+function shuffle(a){ for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startExam(cfg){
+  const ids = [];
+  Object.keys(cfg.pick).forEach(t => {
+    const pool = S.bank.questions.filter(q => qLabel(q) === t && !rec(q.id).stu);
+    shuffle(pool);
+    pool.slice(0, cfg.pick[t]).forEach(q => ids.push(q.id));
+  });
+  if(!ids.length){ toast("没抽到题，检查题量设置"); return; }
+  S.paper = {ids: ids, pts: cfg.pts, minutes: cfg.minutes, pick: cfg.pick, done: false};
+  S.mode = "paper"; S.paperDone = false; S.sel = {}; S.graded = {}; S.tElapsed = 0; S.qi = 0;
+  render(); window.scrollTo({top: 0});
+  toast(`开考：${ids.length} 题 · ${cfg.minutes} 分钟`);
+}
+function examResult(){
+  const qs = paperQs(), pts = paperPts();
+  let full = 0, got = 0, blank = 0, wrong = 0, subj = 0;
+  const byType = {};
+  qs.forEach(q => {
+    const t = qLabel(q), w = pts[t] != null ? pts[t] : (q._t === "text" ? 0 : 2);
+    const b = byType[t] || (byType[t] = {n: 0, ok: 0, blank: 0, w, score: 0});
+    b.n++;
+    if(q._t === "text"){ subj++; return; }
+    full += w;
+    const m = S.sel[q.id];
+    if(!m){ blank++; b.blank++; return; }
+    if(isRight(q, m)){ got += w; b.ok++; b.score += w; } else wrong++;
+  });
+  return {full, got, blank, wrong, subj, byType, n: qs.length};
+}
+function handinPaper(){
+  const qs = paperQs();
+  const answered = qs.filter(q => S.sel[q.id]).length;
+  if(!answered){ toast("还没作答"); return; }
+  if(!confirm(`交卷？已答 ${answered} / ${qs.length} 题。`)) return;
+  S.paperDone = true;
+  const p = bankProg(S.bankId);
+  qs.forEach(q => {
+    if(q._t === "text" || !S.sel[q.id]) return;
+    const ok = isRight(q, S.sel[q.id]);
+    const r = p[q.id] || {};
+    const n = (r.n || 0) + 1;
+    p[q.id] = Object.assign(r, {a: S.sel[q.id], ok, t: Date.now(), n, due: Date.now() + DAYMS,
+      ivl: 1, ease: r.ease || 2.5, last: Date.now()});
+    if(!ok) p[q.id].w = (r.w || 0) + 1; else p[q.id].r = (r.r || 0) + 1;
+  });
+  saveProg(); bumpDay(); stopTimer(); stopAudioSoft();
+  render(); window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function renderPaper(){
+  const qs = paperQs();
+  const res = examResult();
+  const answered = qs.filter(q => S.sel[q.id]).length;
+  let h = "";
+
+  if(S.paperDone){
+    const pct = res.full ? Math.round(res.got / res.full * 100) : 0;
+    h += `<div class="score">
+      <div class="big">${res.got}<span style="font-size:16px;color:#9C8E7C"> / ${res.full}</span></div>
+      <div class="sub">得分率 ${pct}% · 未答 ${res.blank} · 错 ${res.wrong} · 用时 ${fmt(S.tElapsed || 0)}</div>
+      <div class="rollist">${qs.map((q, i) => {
+        if(q._t === "text") return `<b class="half">${i + 1}</b>`;
+        const m = S.sel[q.id];
+        return `<b class="${!m ? "" : (isRight(q, m) ? "ok" : "bad")}">${i + 1}</b>`;
+      }).join("")}</div>
+      ${res.subj ? `<div class="sub" style="margin-top:8px">另有 ${res.subj} 道主观题不计入客观分，答案在下方，可去「练习」逐题自评</div>` : ``}
+      <div class="acts" style="justify-content:center;margin-top:12px">
+        <button class="btn" id="redo">重做</button>
+        <button class="btn" id="newPaper">重新组卷</button>
+      </div>
+    </div>`;
+    h += `<div class="card" style="padding:13px;margin-bottom:12px">
+      <div class="sechead" style="margin-top:0">分题型</div>
+      ${Object.keys(res.byType).map(t => {
+        const b = res.byType[t];
+        return `<div class="brow"><span class="bl">${esc(t)}</span>
+          <span class="bt"><i style="width:${b.n ? (b.ok / b.n * 100).toFixed(0) : 0}%"></i></span>
+          <span class="bv">${b.ok}/${b.n} · ${b.score} 分</span></div>`;
+      }).join("")}
+    </div>`;
+  }else{
+    h += `<div class="bar">
+      <span class="pill ch">${esc(S.bank.name)}</span>
+      <span class="pill">已答 <b id="dn">${answered}</b> / ${qs.length}</span>
+      <span class="pill">剩余 <span class="timer" id="cd">${S.paper && S.paper.minutes ? fmt(Math.max(0, S.paper.minutes * 60 - (S.tElapsed || 0))) : "--:--"}</span></span>
+      <span class="grow"></span>
+      <button class="mini" id="sheetToggle">答题卡</button>
+    </div>
+    <div class="agrid" id="agrid" style="display:none">${qs.map((q, i) => {
+      const m = S.sel[q.id];
+      return `<a href="#q-${q.id}" class="${m ? "done" : ""}" data-a="${q.id}">${i + 1}</a>`;
+    }).join("")}</div>`;
+  }
+
+  if(qs.some(q => q.audio)) h += playerHTML();
+  qs.forEach((q, idx) => {
+    const mine = S.sel[q.id] || "";
+    const show = S.paperDone;
+    const right = show && q._t !== "text" ? isRight(q, mine) : null;
+    h += `<div class="qcard" id="q-${q.id}"><div class="qh"><span class="no">${idx + 1}</span><span>${esc(qLabel(q))}</span>
+      <span class="grow"></span>${show && q._t !== "text" ? (right ? `<span class="pill ok">对</span>` : `<span class="pill bad">错</span>`) : ``}</div>`;
+    if(q.material){
+      const mt = String(q.material).replace(/^\s*材料\s*[：:]\s*/, "");
+      h += `<div class="mat" style="margin-bottom:8px"><div class="ml">材料</div>${mt.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+    }
+    if(q.stem) h += `<div class="stem" style="font-size:15px;font-weight:600;margin:0 0 6px">${esc(q.stem)}</div>`;
+    if(q._t !== "text" && q.options.length){
+      h += `<div class="opts" style="margin-top:7px">` + q.options.map((o, i) => {
+        const k = LETTERS[i];
+        let cls = "opt";
+        if(show){
+          const isAns = keyOf(q).includes(k), chosen = String(mine).includes(k);
+          if(isAns && chosen) cls += " right";
+          else if(isAns && q._t === "multi") cls += " right miss";
+          else if(isAns) cls += " right";
+          else if(chosen) cls += " wrong";
+        }else if(String(mine).includes(k)) cls += " sel";
+        return `<button class="${cls}" data-q="${q.id}" data-k="${k}" style="padding:7px 10px;font-size:14px"><span class="k">${k}</span><span>${esc(o)}</span></button>`;
+      }).join("") + `</div>`;
+    }
+    if(show && q._t === "text") h += `<div class="ans" style="margin-top:8px">${ansText(q).map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+    if(show && q.explain && q._t !== "text") h += `<p style="font-size:13px;color:#5A5044;margin:7px 0 0">${esc(q.explain)}</p>`;
+    h += `</div>`;
+  });
+
+  h += `<div class="hint">${AE.ready ? "空格 播放/暂停 · " : ""}A/B/C/D 选答</div>`;
+  document.getElementById("main").innerHTML = h;
+
+  const navEl = document.getElementById("nav");
+  if(S.paperDone){
+    navEl.innerHTML = `<span class="pos">客观 ${res.got}/${res.full} 分</span><span class="grow"></span>
+      <button class="btn" id="toPractice">去练习自评主观题</button>`;
+    document.getElementById("toPractice").onclick = () => { S.mode = "practice"; render(); };
+  }else{
+    navEl.innerHTML = `<span class="pos">共 ${qs.length} 题 · 已答 ${answered}</span><span class="grow"></span>
+      <button class="btn pri" id="handin2">交卷</button>`;
+    document.getElementById("handin2").onclick = () => handinPaper();
+  }
+
+  document.querySelectorAll(".opt[data-q]").forEach(el => {
+    el.onclick = () => {
+      if(S.paperDone) return;
+      const qid = el.dataset.q, q = qs.find(x => x.id === qid), k = el.dataset.k;
+      if(q._t === "single" || q._t === "judge") S.sel[qid] = k;
+      else {
+        let cur = S.sel[qid] || "";
+        cur = cur.includes(k) ? cur.replace(k, "") : (cur + k).split("").sort().join("");
+        S.sel[qid] = cur;
+      }
+      const p = bankProg(S.bankId); p[qid] = Object.assign(p[qid] || {}, {a: S.sel[qid]});
+      saveProg();
+      const dn = document.getElementById("dn");
+      if(dn) dn.textContent = qs.filter(x => S.sel[x.id]).length;
+      el.closest(".opts").querySelectorAll(".opt").forEach(x => x.classList.remove("sel"));
+      String(S.sel[qid]).split("").forEach(kk => {
+        const b = el.closest(".opts").querySelector(`.opt[data-k="${kk}"]`);
+        if(b) b.classList.add("sel");
+      });
+      const ag = document.querySelector(`.agrid a[data-a="${qid}"]`);
+      if(ag) ag.classList.toggle("done", !!S.sel[qid]);
+    };
+  });
+
+  const handin = document.getElementById("handin");
+  if(handin) handin.onclick = handinPaper;
+  const st = document.getElementById("sheetToggle");
+  if(st) st.onclick = () => {
+    const g = document.getElementById("agrid");
+    g.style.display = g.style.display === "none" ? "flex" : "none";
+  };
+  const redo = document.getElementById("redo");
+  if(redo) redo.onclick = () => {
+    S.sel = {}; S.graded = {}; S.paperDone = false; S.tElapsed = 0;
+    if(S.paper) S.paper.done = false;
+    const p = bankProg(S.bankId);
+    Object.keys(S.sel);
+    render();
+  };
+  const np = document.getElementById("newPaper");
+  if(np) np.onclick = openExamSheet;
+
+  if(!S.paperDone) startTimer();
+  if(qs.some(q => q.audio)) bindPlayer(qs[0]);
+}
+
+let timerId = null;
+function startTimer(){
+  if(timerId) return;
+  S.t0 = Date.now() - (S.tElapsed || 0) * 1000;
+  timerId = setInterval(() => {
+    S.tElapsed = Math.floor((Date.now() - S.t0) / 1000);
+    const el = document.getElementById("tm");
+    if(el) el.textContent = fmt(S.tElapsed);
+    const cd = document.getElementById("cd");
+    if(cd && S.paper && S.paper.minutes){
+      const left = S.paper.minutes * 60 - S.tElapsed;
+      cd.textContent = left > 0 ? fmt(left) : "00:00";
+      if(left <= 0 && !S.paperDone){ stopTimer(); handinPaper(); }
+    }
+  }, 1000);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+
+/* ================= V4 导入：XLSX / CSV / TXT ================= */
+function xmlUnesc(s){
+  return String(s == null ? "" : s)
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&#(\d+);/g, (m, d) => String.fromCharCode(+d))
+    .replace(/&#x([0-9a-f]+);/gi, (m, d) => String.fromCharCode(parseInt(d, 16)))
+    .replace(/&amp;/g, "&");
+}
+function chNum(v){
+  const t = String(v || "").trim();
+  if(!t) return 1;
+  const m = t.match(/\d+/);
+  if(m) return Math.max(1, +m[0]);
+  const cn = {一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10};
+  const c = t.match(/[一二三四五六七八九十]/);
+  return c ? cn[c[0]] : 1;
+}
+function colIdx(letters){
+  let n = 0;
+  for(const ch of letters.toUpperCase()) n = n * 26 + (ch.charCodeAt(0) - 64);
+  return n - 1;
+}
+async function parseXlsx(file){
+  const ents = await zipEntries(file);
+  const ssE = ents.find(e => /^xl\/sharedStrings\.xml$/i.test(e.name));
+  let shared = [];
+  if(ssE){
+    const xml = await (await entryBlob(file, ssE)).text();
+    shared = [...xml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m =>
+      xmlUnesc([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x => x[1]).join("")));
+  }
+  const sheet = ents.find(e => /^xl\/worksheets\/sheet1\.xml$/i.test(e.name))
+             || ents.find(e => /^xl\/worksheets\/sheet\d+\.xml$/i.test(e.name));
+  if(!sheet) throw new Error("xlsx 里没找到工作表");
+  const xml = await (await entryBlob(file, sheet)).text();
+  const rows = [];
+  for(const rm of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)){
+    const cells = [];
+    for(const cm of rm[1].matchAll(/<c([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+      const attrs = cm[1], body = cm[2] || "";
+      const ref = (attrs.match(/r="([A-Z]+)\d+"/) || [])[1];
+      if(!ref) continue;
+      const t = (attrs.match(/t="([^"]+)"/) || [])[1];
+      const v = (body.match(/<v[^>]*>([\s\S]*?)<\/v>/) || [])[1];
+      let val = "";
+      if(t === "s" && v != null) val = shared[+v] || "";
+      else if(t === "inlineStr") val = xmlUnesc((body.match(/<t[^>]*>([\s\S]*?)<\/t>/) || [])[1] || "");
+      else if(v != null) val = xmlUnesc(v);
+      cells[colIdx(ref)] = val;
+    }
+    rows.push(cells);
+  }
+  return rows;
+}
+function parseCSV(text){
+  const t = String(text).replace(/\r\n?/g, "\n");
+  const first = t.split("\n")[0] || "";
+  const delim = (first.split("\t").length > first.split(",").length) ? "\t" : ",";
+  const rows = []; let row = [], cur = "", q = false;
+  for(let i = 0; i < t.length; i++){
+    const c = t[i];
+    if(q){
+      if(c === '"'){ if(t[i + 1] === '"'){ cur += '"'; i++; } else q = false; }
+      else cur += c;
+    }else if(c === '"') q = true;
+    else if(c === delim){ row.push(cur); cur = ""; }
+    else if(c === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += c;
+  }
+  row.push(cur);
+  if(row.length > 1 || row[0]) rows.push(row);
+  return rows;
+}
+const TYPE_BY_TEXT = [
+  [/多选|多项|不定项/, "多项选择题"],
+  [/判断/, "判断题"],
+  [/填空/, "填空题"],
+  [/名词/, "名词解释"],
+  [/辨析/, "辨析题"],
+  [/材料|案例/, "材料分析题"],
+  [/论述/, "论述题"],
+  [/简答|问答/, "简答题"],
+  [/单选|单项|选择/, "单项选择题"]
+];
+function mapType(s, hasOpts, ans){
+  const t = String(s || "");
+  for(const [re, v] of TYPE_BY_TEXT) if(re.test(t)) return v;
+  if(!t && hasOpts) return String(ans).replace(/[^A-Ha-h]/g, "").length > 1 ? "多项选择题" : "单项选择题";
+  return "简答题";
+}
+/* 二维表 → 题库。表头顺序任意，按关键字识别列 */
+function rowsToBank(rows, name){
+  rows = (rows || []).filter(r => r && r.some(x => String(x || "").trim()));
+  if(!rows.length) throw new Error("表格是空的");
+  const KEY = [
+    [/^(题型|类型|题目类型)$/i, "type"],
+    [/^(题干|题目|问题|题目内容|试题)$/i, "stem"],
+    [/^(答案|正确答案|参考答案)$/i, "answer"],
+    [/^(解析|说明|依据|解释|答案解析)$/i, "explain"],
+    [/^(材料|案例|背景|材料内容)$/i, "material"],
+    [/^(章节|所属章节|章|分类)$/i, "ch"],
+    [/^(难度|等级|星级)$/i, "level"],
+    [/^(标签|考点|知识点|tag)$/i, "tag"]
+  ];
+  const findHeader = () => {
+    for(let i = 0; i < Math.min(rows.length, 8); i++){
+      const r = rows[i].map(x => String(x || "").trim());
+      const hasStem = r.some(x => /^(题干|题目|问题|题目内容|试题)$/.test(x));
+      const hasAns = r.some(x => /^(答案|正确答案|参考答案)$/.test(x));
+      if(hasStem && hasAns) return i;
+    }
+    return -1;
+  };
+  let hi = findHeader();
+  let cols = {}, start = 0;
+  if(hi >= 0){
+    rows[hi].forEach((h, i) => {
+      const s = String(h || "").trim();
+      if(!s) return;
+      for(const [re, f] of KEY) if(re.test(s)){ if(cols[f] == null) cols[f] = i; return; }
+      const om = s.match(/^(?:选项)?\s*([A-H])$/i);
+      if(om){ (cols.opts = cols.opts || {})[om[1].toUpperCase()] = i; }
+    });
+    start = hi + 1;
+  }else{
+    /* 无表头：题型,题干,A,B,C,D,答案,解析 */
+    cols = {type: 0, stem: 1, opts: {A: 2, B: 3, C: 4, D: 5}, answer: 6, explain: 7};
+    start = 0;
+  }
+  if(cols.stem == null) throw new Error("没有找到「题干」列");
+  const opts = cols.opts || {};
+  const qs = [], chapName = {};
+  for(let i = start; i < rows.length; i++){
+    const r = rows[i];
+    const stem = String(r[cols.stem] || "").trim();
+    const answer = String(r[cols.answer] != null ? r[cols.answer] : "").trim();
+    const optVals = Object.keys(opts).sort().map(k => [k, String(r[opts[k]] || "").trim()]).filter(x => x[1]);
+    if(!stem && !optVals.length) continue;
+    if(!stem && !answer) continue;
+    const type = mapType(r[cols.type], optVals.length > 0, answer);
+    const item = {
+      type, stem,
+      options: optVals.length ? optVals.map(x => x[1]) : undefined,
+      answer,
+      explain: String(r[cols.explain] || "").trim(),
+      material: String(r[cols.material] || "").trim(),
+      tag: String(r[cols.tag] || "").trim(),
+      level: Number(r[cols.level]) || 0,
+      ch: chNum(r[cols.ch])
+    };
+    /* 主观题答案用 | 或换行分隔多个要点 */
+    if(!item.options && typeof item.answer === "string" && /[|\n]/.test(item.answer)
+       && /名词|简答|问答|辨析|材料|案例|论述/.test(type)){
+      item.answer = item.answer.split(/[|\n]+/).map(x => x.trim()).filter(Boolean);
+    }
+    if(cols.ch != null && String(r[cols.ch] || "").trim()) chapName[item.ch] = String(r[cols.ch]).trim();
+    if(!item.options) delete item.options;
+    qs.push(item);
+  }
+  if(!qs.length) throw new Error("没有解析出题目");
+  new Set(qs.map(q => q.ch)).forEach(c => { if(!chapName[c]) chapName[c] = "第" + c + "章"; });
+  return normalizeBank({name: name || "表格题库", chapters: chapName, questions: qs});
+}
+function txtToBank(text, name){
+  const lines = String(text).replace(/\r/g, "").split("\n");
+  const qs = []; let cur = null, ch = 0; const chapName = {};
+  const push = () => { if(cur && (cur.stem || (cur.options && cur.options.length))) qs.push(cur); cur = null; };
+  for(const raw of lines){
+    let line = raw.trim();
+    if(!line) continue;
+    if(/^第[一二三四五六七八九十\d]+[章节部分]/.test(line) && line.length < 40 && !/答案|解析/.test(line)){
+      ch++; chapName[ch] = line; continue;
+    }
+    const qm = line.match(/^(\d{1,3})\s*[.、．)）]\s*(.+)$/);
+    if(qm){ push(); cur = {num: +qm[1], stem: qm[2], options: [], answer: "", explain: "", ch}; continue; }
+    if(!cur){ cur = {num: qs.length + 1, stem: line, options: [], answer: "", explain: "", ch}; continue; }
+    const om = line.match(/^([A-H])\s*[.、．)）:：]\s*(.*)$/);
+    if(om){ cur.options.push(om[2]); continue; }
+    const am = line.match(/^(?:答案|正确答案|参考答案)\s*[:：]?\s*(.*)$/);
+    if(am){ cur.answer = am[1].trim(); continue; }
+    const em = line.match(/^(?:解析|说明|分析)\s*[:：]?\s*(.*)$/);
+    if(em){ cur.explain = em[1].trim(); continue; }
+    if(cur.answer && !cur.explain) cur.explain += (cur.explain ? " " : "") + line;
+    else if(cur.options.length) cur.options[cur.options.length - 1] += line;
+    else cur.stem += line;
+  }
+  push();
+  if(!qs.length) throw new Error("没有识别出题目，检查是否每道题都以「1. 」开头");
+  const out = qs.map(q => {
+    const item = {type: mapType("", q.options.length > 0, q.answer), stem: q.stem, answer: q.answer, explain: q.explain, ch: q.ch};
+    if(q.options.length) item.options = q.options;
+    return item;
+  });
+  new Set(out.map(q => q.ch)).forEach(c => { if(!chapName[c]) chapName[c] = "第" + c + "章"; });
+  return normalizeBank({name: name || "文本题库", chapters: chapName, questions: out});
+}
+
+/* --- 导入预览 --- */
+function previewImport(banks, src, errs){
+  const total = banks.reduce((s, b) => s + b.questions.length, 0);
+  const types = {};
+  let noAns = 0;
+  banks.forEach(b => b.questions.forEach(q => {
+    const t = q.type || "未分类";
+    types[t] = (types[t] || 0) + 1;
+    if(!String(q.answer || "").trim() && q._t !== "text") noAns++;
+  }));
+  const sample = banks[0].questions.slice(0, 3);
+  document.getElementById("sheetBox").innerHTML = `<h3>导入预览<span class="grow"></span><button class="mini" id="closeS">关闭</button></h3>
+    <div class="stats" style="margin-bottom:10px">
+      <div><b>${banks.length}</b><span>个题库</span></div>
+      <div><b>${total}</b><span>道题</span></div>
+      <div class="${noAns ? "r" : "g"}"><b>${noAns}</b><span>客观题缺答案</span></div>
+    </div>
+    <div class="filelist">来源：${esc(src || "—")}</div>
+    <div class="filelist">题型：${Object.keys(types).map(k => `${esc(k)} ${types[k]}`).join(" · ")}</div>
+    ${errs && errs.length ? `<div class="filelist" style="color:#8C2F26">有 ${errs.length} 个文件没读成：${esc(errs[0])}</div>` : ``}
+    <div class="sechead">前 3 题长这样</div>
+    ${sample.map(q => `<div class="pv">
+      <div class="pvt">${esc(q.type || "题")}${q.options && q.options.length ? " · " + q.options.length + " 选项" : ""}</div>
+      <div class="pvs">${esc(String(q.stem || "").slice(0, 80))}</div>
+      <div class="pva">答案：${esc(String(q.answer || "（空）").slice(0, 40))}</div>
+    </div>`).join("")}
+    <div class="acts" style="margin-top:14px">
+      <button class="btn pri" id="pvGo">确认导入 ${total} 题</button>
+      <button class="btn" id="pvNo">取消</button>
+    </div>`;
+  document.getElementById("sheet").classList.add("show");
+  document.getElementById("closeS").onclick = closeSheet;
+  document.getElementById("pvNo").onclick = closeSheet;
+  document.getElementById("pvGo").onclick = async () => {
+    const r = await importBanks(banks);
+    closeSheet();
+    toast(`导入 ${r.added} 个题库${r.skipped ? "，跳过 " + r.skipped + " 个已存在" : ""}`);
+    const list = await loadBankList();
+    const hit = list.find(x => x.name === banks[0].name);
+    if(hit) await useBank(hit.id); else if(!S.bank && list.length) await useBank(list[0].id);
+    render();
+  };
+}
+async function importBanks(banks){
+  let added = 0, skipped = 0;
+  const existing = await loadBankList();
+  const sigs = new Set(existing.map(b => b.sig).filter(Boolean));
+  for(const raw of banks){
+    if(!raw || !Array.isArray(raw.questions) || !raw.questions.length) continue;
+    const nb = normalizeBank(raw);
+    const sig = (nb.meta && nb.meta.paper) ? String(nb.meta.paper) : nb.name + "|" + nb.questions.length;
+    if(sigs.has(sig)){ skipped++; continue; }
+    await B.set(bankIdOf(nb.name), nb);
+    sigs.add(sig); added++;
+  }
+  return {added, skipped};
+}
+async function importFiles(files){
+  const banks = [], errs = [];
+  for(const f of files){
+    const n = f.name.toLowerCase();
+    try{
+      if(/\.json$/.test(n)){
+        banks.push(...parseAny(JSON.parse(await f.text()), f.name.replace(/\.json$/i, "")));
+      }else if(/\.xlsx$/.test(n)){
+        banks.push(rowsToBank(await parseXlsx(f), f.name.replace(/\.xlsx$/i, "")));
+      }else if(/\.csv$/.test(n)){
+        banks.push(rowsToBank(parseCSV(await f.text()), f.name.replace(/\.csv$/i, "")));
+      }else if(/\.txt$/.test(n)){
+        banks.push(txtToBank(await f.text(), f.name.replace(/\.txt$/i, "")));
+      }else{
+        errs.push(f.name + "：不支持的格式（xlsx / csv / txt / json）");
+      }
+    }catch(e){ errs.push(f.name + "：" + e.message); }
+  }
+  if(!banks.length){ alert("没有解析出题库。\n" + (errs.join("\n") || "文件内容为空")); return; }
+  previewImport(banks, files.map(f => f.name).join("、"), errs);
+}
+
+/* ---------- 键盘 ---------- */
+document.addEventListener("keydown", (e)=>{
+  const tag = (e.target.tagName||"").toLowerCase();
+  if(tag === "input" || tag === "textarea") return;
+  if(S.mode !== "practice" || !S.bank) return;
+  const list = curList(); const q = list[S.qi];
+  if(!q) return;
+  const k = e.key.toUpperCase();
+  if("ABCDEFGH".includes(k) && k.length===1){
+    const i = LETTERS.indexOf(k);
+    if(i < q.options.length){
+      const el = document.querySelector(`.opt[data-k="${k}"]`);
+      if(el) el.click();
+    }
+    return;
+  }
+  if(e.key === " "){
+    e.preventDefault();
+    const pp = document.getElementById("pp");
+    if(pp) pp.click();
+  }
+  if(e.key === "ArrowLeft") go(-1);
+  if(e.key === "ArrowRight") go(1);
+  if(e.key === "Enter"){
+    const s = document.getElementById("submit");
+    if(s) s.click();
+  }
+});
+
+/* ---------- 启动 ---------- */
+(async function boot(){
+  idb = await openIDB();
+  document.querySelectorAll("#tabs button").forEach(b=>{
+    b.onclick = ()=>{
+      const m = b.dataset.m;
+      stopTimer();
+      if(m === "paper"){
+        if(!S.bank){ toast("先载入题库"); return; }
+        if(S.paper && S.paper.ids && S.paper.ids.length){ S.mode = "paper"; render(); }
+        else openExamSheet();
+        return;
+      }
+      if(m === "review" && !S.bank){ toast("先载入题库"); return; }
+      S.mode = m;
+      if(m === "review" || m === "practice" || m === "recite") S.qi = 0;
+      render();
+    };
+  });
+  document.getElementById("openBank").onclick = openBankSheet;
+  document.getElementById("sheet").onclick = (e)=>{ if(e.target.id==="sheet") closeSheet(); };
+
+  let list = await loadBankList();
+  /* 首次运行：把内置题库装进去，打开就有东西可刷 */
+  if(!list.length && !LS.get("tl_seeded", false)){
+    LS.set("tl_seeded", true);
+    try{ await importJSON(JSON.stringify(DEMO), "内置题库"); }catch(e){}
+    list = await loadBankList();
+  }
+  if(!list.length){ render(); return; }
+  const last = LS.get("tl_last", null);
+  const pick = list.find(x=>x.id===last) || list[0];
+  await useBank(pick.id);
+})();
+
+/* 安卓返回键：弹层开着先关弹层，别把 App 直接关掉 */
+window.__onBack = function(){
+  const sh = document.getElementById("sheet");
+  if(sh && sh.classList.contains("show")){ closeSheet(); return "handled"; }
+  return "pass";
+};
+
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+name: 题库投稿
+description: 分享一份自己整理的题库
+labels: ["question-bank"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        格式说明见仓库里的 `docs/题库格式.md`；`examples/题库模板.xlsx` 可直接下载填。公开投稿请确认题目不是受版权保护的教材原题。
+  - type: input
+    id: name
+    attributes:
+      label: 题库名
+      placeholder: 数据结构 期末复习 6 章
+    validations:
+      required: true
+
+  - type: input
+    id: count
+    attributes:
+      label: 题量 / 题型
+      placeholder: 240 题，单选 + 多选 + 简答
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: 内容来源
+      description: 自己整理的 / 课堂笔记 / 公开练习题。**请勿上传教材原题与付费题库**
+    validations:
+      required: true
+
+  - type: textarea
+    id: link
+    attributes:
+      label: 文件
+      description: 直接把 JSON 拖进来，或给网盘链接

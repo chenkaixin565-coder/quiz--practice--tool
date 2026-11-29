@@ -1,0 +1,74 @@
+name: 问题反馈
+description: 功能不正常、报错、导入失败
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢反馈。三件事能让定位快很多：**怎么复现**、**题库长什么样**、**报错原文**。
+
+        提之前可以先翻一眼仓库里的 `docs/使用说明.md`（五种模式、导入导出、音视频绑定）和 `docs/题库格式.md`（字段、表头、兼容映射）。
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 用的是哪个
+      options:
+        - 安卓 App（APK）
+        - 网页版（手机浏览器）
+        - 网页版（电脑浏览器）
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本号
+      description: App 里看「题库」面板底部，或 APK 文件名
+      placeholder: 4.1
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统
+      placeholder: 一加 9 / Android 13 / ColorOS 13
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开 App 开始，一步一步写
+      placeholder: |
+        1. 题库面板 → 导入 ZIP
+        2. 选 30 套听力压缩包
+        3. 提示「绑定 0 套」
+    validations:
+      required: true
+
+  - type: textarea
+    id: expect
+    attributes:
+      label: 期望结果 vs 实际结果
+      placeholder: |
+        期望：自动绑上 30 套
+        实际：提示绑定 0 套，进题显示「缺音频」
+
+  - type: textarea
+    id: error
+    attributes:
+      label: 报错原文 / 截图
+      description: 有报错就把原文粘进来，别只写「打不开」
+      render: text
+
+  - type: dropdown
+    id: bank
+    attributes:
+      label: 题库来源
+      options:
+        - 自己用 App 的格式模板做的
+        - Excel / CSV 导入
+        - 别的工具或 AI 生成的 JSON
+        - 内置示例题库
+        - 没有题库也能复现
