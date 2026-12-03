@@ -2,7 +2,7 @@
 
 [中文说明](README.md)
 
-A 125 KB single-file quiz app, shipped as a 77 KB Android APK. Five study modes, nine question types, audio practice with per-question time ranges, spaced repetition — and it asks for **zero permissions**, because it never touches the network.
+A 217 KB single-file quiz app, shipped as a 109 KB Android APK. Five study modes, nine question types, audio practice with per-question time ranges, spaced repetition — and it asks for **zero permissions**, because it never touches the network.
 
 Built for a specific problem: how to carry a whole course's question bank, listening audio and review schedule on a phone that may never be online, without an account, without a server that can shut down.
 
@@ -21,6 +21,8 @@ Nine question types: single choice, multiple choice, true/false, fill-in-the-bla
 ## Question banks
 
 JSON, XLSX, CSV, TXT, or a ZIP that carries both the bank and its mp3 files. Import shows a preview first (count, type distribution, missing answers, first three questions) before anything is written.
+
+Banks can be grouped (e.g. one group per course). Set the group in the import preview, write `分组：高等数学` as a line in the docx/txt, or tap 「组」 on any row afterwards. 「整理分组」 guesses groups from bank names and lets you correct them one by one; folders inside a ZIP become groups automatically.
 
 The importer also reads older field names (`typ`, `opts`, `ans`, `an`, `mat`), so banks produced by other tools or by an LLM usually load without editing.
 

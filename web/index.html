@@ -23,7 +23,7 @@ button{cursor:pointer}
 .hd{position:sticky;top:0;z-index:30;background:rgba(245,242,236,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd-in{max-width:860px;margin:0 auto;padding:9px 14px 8px;display:flex;align-items:center;gap:9px}
 .logo{font-weight:800;letter-spacing:.3px;color:var(--accent);font-size:15px;white-space:nowrap;display:flex;flex-direction:column;line-height:1.15}
-.logo em{font-style:normal;font-weight:500;color:var(--muted);font-size:10.5px;letter-spacing:.2px;max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo em{font-style:normal;font-weight:500;color:var(--muted);font-size:10.5px;letter-spacing:.2px;max-width:min(62vw,220px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hd-sp{flex:1}
 .mode{display:flex;background:#EBE5D9;border-radius:9px;padding:2px}
 .mode button{border:0;background:transparent;border-radius:7px;padding:4px 9px;font-size:12.5px;color:#5B5145;font-weight:600}
@@ -59,16 +59,19 @@ main{max-width:860px;margin:0 auto;padding:13px 14px calc(74px + env(safe-area-i
 .opt.right .k{background:var(--green);color:#fff}
 .opt.wrong{border-color:#B4553F;background:#FBEFEB}
 .opt.wrong .k{background:#B4553F;color:#fff}
+.opts.jd{gap:10px}
+.opts.jd .opt{padding:13px 14px;font-size:16px;font-weight:600;align-items:center}
+.opts.jd .opt .k{flex:0 0 30px;height:30px;font-size:15px;margin-top:0}
 .opt.miss{background:#FAFDFB;border-style:dashed;border-color:#BFD8C8}
 .opt.miss .k{background:#CFE3D6;color:#2C6E4E}
 .opt.miss:after{content:"漏选";margin-left:auto;font-size:10px;color:#2C6E4E;border:1px solid #BFD8C8;border-radius:4px;padding:0 4px;align-self:center}
 .player{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:11px;box-shadow:var(--shadow)}
 .pp{width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding-left:2px}
 .pp.ghost{background:#EFE8DB;color:#6A5B45;padding-left:0;font-size:11px;font-weight:700}
-.track{position:relative;flex:1;height:26px;display:flex;align-items:center;cursor:pointer;min-width:50px}
+.track{position:relative;flex:1;height:26px;display:flex;align-items:center;cursor:pointer;min-width:50px;touch-action:none;user-select:none;-webkit-user-select:none}
 .track .rail{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:#E8E1D3}
 .track .fill{position:absolute;left:0;height:4px;border-radius:2px;background:var(--accent)}
-.track .knob{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-left:-5px;box-shadow:0 0 0 3px #fff}
+.track .knob{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-left:-6px;box-shadow:0 0 0 3px #fff}
 .tm{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .spd{border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 7px;font-size:11.5px;color:#4B4237;font-weight:700;white-space:nowrap}
 .acts{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
@@ -91,6 +94,34 @@ main{max-width:860px;margin:0 auto;padding:13px 14px calc(74px + env(safe-area-i
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(245,242,236,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 .nav-in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:7px}
 .pos{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.posbtn{font-size:12.5px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-variant-numeric:tabular-nums;cursor:pointer}
+.posbtn:active{background:#F0EBE1}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin-top:4px}
+.qcell{position:relative;height:44px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
+.qcell i{position:absolute;top:1px;right:4px;font-size:10px;font-style:normal;color:var(--gold)}
+.qcell.ok{background:#E8F1EA;border-color:#B9D3C2;color:#2F6B47}
+.qcell.bad{background:#FAE6E2;border-color:#E8BDB4;color:var(--accent)}
+.qcell.half{background:#FBF0DC;border-color:#E6D2AC;color:var(--amber)}
+.qcell.seen{background:#F3EFE7;color:#8A7B66}
+.qcell.stu{opacity:.45;text-decoration:line-through}
+.qcell.cur{outline:2px solid var(--accent);outline-offset:1px}
+.glegend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:0 0 12px}
+.glegend span{display:inline-flex;align-items:center;gap:4px}
+.gdot{width:9px;height:9px;border-radius:3px;background:#fff;border:1px solid var(--line);display:inline-block}
+.gdot.ok{background:#E8F1EA;border-color:#B9D3C2}
+.gdot.bad{background:#FAE6E2;border-color:#E8BDB4}
+.gdot.half{background:#FBF0DC;border-color:#E6D2AC}
+.gdot.seen{background:#F3EFE7}
+.draftWrap{margin:13px 0 2px}
+.draftWrap textarea{width:100%;min-height:112px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;font-family:inherit;font-size:14.5px;line-height:1.65;color:var(--ink);resize:vertical;box-sizing:border-box}
+.draftWrap textarea:focus{outline:2px solid rgba(140,47,38,.22);border-color:var(--accent)}
+.draftLab{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.draftShow{white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;color:#4A4237}
+.lnk{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.dtip{background:var(--accent-soft);border:1px solid #EED9D2;border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.75;color:#5A3A33}
+.dtpl{margin:10px 0 4px}
+.dtpl-h{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.dtpl pre{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:12px;line-height:1.75;color:#3E362C;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace}
 .hint{font-size:11.5px;color:var(--muted);text-align:center;margin:12px 0 4px}
 .empty{text-align:center;color:var(--muted);padding:44px 12px;font-size:14px}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
@@ -131,6 +162,12 @@ main{max-width:860px;margin:0 auto;padding:13px 14px calc(74px + env(safe-area-i
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:12px;color:#5B5145;white-space:nowrap}
 .chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.inp{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;font-size:13.5px;color:var(--ink);box-sizing:border-box}
+.inp:focus{outline:2px solid rgba(140,47,38,.18);border-color:var(--accent)}
+.growrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.growrow .g1{flex:1;min-width:0;font-size:12.5px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.growrow .inp{flex:0 0 124px;width:124px;padding:6px 8px;font-size:12px}
+.grp b{color:var(--ink);font-weight:800;margin-left:3px}
 .stats{display:flex;gap:0;border:1px solid var(--line);border-radius:11px;background:var(--card);overflow:hidden;margin-bottom:10px}
 .stats div{flex:1;text-align:center;padding:7px 4px;border-right:1px solid var(--line)}
 .stats div:last-child{border:0}
@@ -172,9 +209,37 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .ec{flex:0 0 54px;color:var(--muted);font-size:11.5px}
 .ei{width:58px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;background:#fff;text-align:center}
 .ex{color:var(--muted);font-size:12px}
+.blankWrap{margin:12px 0 2px}
+.blankRow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.blankRow .bn{flex:0 0 22px;color:var(--muted);font-size:12px;text-align:center}
+.blankIn{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:15px;background:#fff;font-family:inherit;color:var(--ink);box-sizing:border-box}
+.blankIn:focus{outline:2px solid rgba(140,47,38,.22);border-color:var(--accent)}
+.blankIn.right{border-color:#3E7A4E;background:#F3FAF5}
+.blankIn.wrong{border-color:#8C2F26;background:#FDF4F3}
+.blankIn.half{border-color:#B8862F;background:#FDF9EF}
+.blankMark{flex:0 0 16px;font-size:14px;text-align:center}
+.blankTip{font-size:12px;color:var(--muted);line-height:1.65;margin-top:4px}
+.blankTip b{color:var(--ink)}
+.blk{display:inline-block;min-width:56px;height:1.05em;border-bottom:2px solid #C9B99B;margin:0 3px;vertical-align:-0.12em}
 .noteBox{background:#FBF7EF;border-left:3px solid #D9C6A6;border-radius:0 8px 8px 0;padding:8px 10px;margin-top:8px;font-size:13.5px;line-height:1.7;white-space:pre-wrap}
 .noteWrap{margin-top:8px}
-.noteWrap textarea{min-height:80px}
+.noteWrap textarea{min-height:130px}
+.noteWrap textarea:focus{outline:2px solid rgba(140,47,38,.22);border-color:var(--accent)}
+.noteMeta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* 题目图片（公式截图 / 手写推导 / 图表） */
+.qimgs{display:flex;flex-direction:column;gap:8px;margin:10px 0 2px}
+.qimgs img{width:100%;max-height:46vh;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;display:block;cursor:zoom-in}
+.qimgs.thumb{flex-direction:row;flex-wrap:wrap;gap:6px}
+.qimgs.thumb img{width:74px;height:74px;max-height:none;object-fit:cover;border-radius:8px}
+.imgEmpty{border:1px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer;background:#FDFBF7}
+.imgBar{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.imgTip{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:8px}
+#viewer{position:fixed;inset:0;background:rgba(20,16,12,.94);z-index:120;display:none;align-items:center;justify-content:center;padding:12px}
+#viewer.show{display:flex}
+#viewer img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:6px}
+#viewer .vclose{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1}
+.imgKey{font-size:11px;color:var(--muted);margin:0 0 -4px 2px}
 .pv{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:6px;background:#fff}
 .pvt{font-size:10.5px;color:var(--muted)}
 .pvs{font-size:13px;margin:2px 0;line-height:1.55}
@@ -212,7 +277,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <div class="toast" id="toast"></div>
 <script>
 const DEMO = {"name":"示例题库","banks":[{"name":"示例 · 中国近现代史","subject":"中国近现代史纲要","chapters":{"1":"第一章 进入近代后中华民族的磨难与抗争","2":"第二章 对国家出路的早期探索","3":"第三章 辛亥革命与君主专制制度的终结","4":"第四章 中国共产党成立和中国革命新局面"},"questions":[{"id":"d-01","ch":1,"type":"单选题","lvl":1,"tag":"分期","stem":"中国近代史通常以哪一事件作为开端？","options":["鸦片战争","甲午中日战争","戊戌变法","辛亥革命"],"answer":"A","explain":"1840 年鸦片战争后中国开始沦为半殖民地半封建社会，一般以此作为中国近代史的开端。"},{"id":"d-02","ch":1,"type":"单选题","lvl":1,"tag":"不平等条约","stem":"《马关条约》签订于哪一年？","options":["1842 年","1858 年","1895 年","1901 年"],"answer":"C","explain":"1895 年 4 月，清政府与日本签订《马关条约》，割台湾、赔款二亿两，允许在华设厂。"},{"id":"d-03","ch":1,"type":"单选题","lvl":2,"tag":"条约内容","stem":"下列条约中，赔款数额最高的是：","options":["《南京条约》","《北京条约》","《马关条约》","《辛丑条约》"],"answer":"D","explain":"《辛丑条约》赔款 4.5 亿两，分 39 年还清，本息合计约 9.8 亿两，为近代赔款之最。"},{"id":"d-04","ch":3,"type":"单选题","lvl":1,"tag":"辛亥革命","stem":"辛亥革命爆发（武昌起义）的时间是：","options":["1911 年 10 月 10 日","1912 年 1 月 1 日","1919 年 5 月 4 日","1921 年 7 月 1 日"],"answer":"A","explain":"1911 年 10 月 10 日武昌起义爆发；1912 年 1 月 1 日中华民国临时政府成立。"},{"id":"d-05","ch":1,"type":"多选题","lvl":2,"tag":"不平等条约","stem":"下列属于中国近代史上不平等条约的有：","options":["《南京条约》","《马关条约》","《辛丑条约》","《天津条约》"],"answer":"ABCD","explain":"四项均为近代清政府被迫签订的不平等条约。"},{"id":"d-06","ch":2,"type":"多选题","lvl":2,"tag":"洋务运动","stem":"洋务运动的主要内容有：","options":["创办近代军事工业","创办近代民用工业","建立新式海军","派遣留学生出国学习"],"answer":"ABCD","explain":"洋务运动以「自强」「求富」为口号，涵盖军工、民用、海防、教育四个方面。"},{"id":"d-07","ch":3,"type":"判断题","lvl":1,"tag":"辛亥革命","stem":"辛亥革命推翻了统治中国两千多年的君主专制制度。","answer":"对","explain":"辛亥革命结束帝制、建立共和，这是其最大历史功绩。"},{"id":"d-08","ch":4,"type":"判断题","lvl":1,"tag":"五四运动","stem":"五四运动是由中国共产党发起和领导的。","answer":"错","explain":"五四运动爆发于 1919 年，中国共产党成立于 1921 年，时间上不可能由党领导。"},{"id":"d-09","ch":1,"type":"名词解释","lvl":2,"core":true,"tag":"不平等条约","stem":"《辛丑条约》","answer":["1901 年 9 月，清政府与英、美、俄、德、日、法、意、奥等十一国签订的不平等条约。","主要内容：赔款白银 4.5 亿两，分 39 年还清；划定北京东交民巷为使馆界，允许各国驻兵；拆毁大沽炮台，允许列强在京津沿线驻兵；禁止中国人民反帝斗争。","影响：使中国完全沦为半殖民地半封建社会，清政府成为「洋人的朝廷」。"]},{"id":"d-10","ch":3,"type":"简答题","lvl":2,"core":true,"tag":"辛亥革命","stem":"简述辛亥革命的历史意义。","answer":["推翻了清王朝的统治，结束了延续两千多年的君主专制制度，建立了中华民国。","使民主共和的观念深入人心，任何复辟帝制的尝试都遭到失败。","促进了民族资本主义的发展和工人阶级的成长，为新民主主义革命准备了条件。","局限性：没有改变中国半殖民地半封建的社会性质，没有完成反帝反封建的任务。"]},{"id":"d-11","ch":2,"type":"辨析题","lvl":3,"tag":"洋务运动","stem":"洋务运动失败的根本原因是技术落后、设备依赖外国。","answer":["这一说法不准确。技术落后是重要原因，但不是根本原因。","洋务运动只引进西方器物，不触动封建专制制度，试图用「中体西用」维护旧制度，这是其失败的根本原因。","甲午战争的失败证明，不改变封建制度，单纯引进技术无法使中国走上富强之路。"]},{"id":"d-12","ch":4,"type":"材料分析题","lvl":3,"tag":"五四运动","stem":"结合材料，说明五四运动为什么是中国新民主主义革命的开端。","material":"材料：五四运动是彻底地不妥协地反对帝国主义和封建主义的爱国运动。在运动中，中国工人阶级开始以独立的姿态登上政治舞台，一批具有初步共产主义思想的知识分子成为运动的骨干。","answer":["领导力量不同：五四运动由具有初步共产主义思想的知识分子推动，工人阶级开始独立登上政治舞台，此后中国革命由无产阶级领导。","指导思想不同：马克思主义在中国广泛传播，成为革命的理论武器。","革命前途不同：五四运动发生在十月革命之后，属于世界无产阶级革命的一部分，前途是社会主义。","群众基础不同：工人、学生、商人广泛参与，形成了彻底反帝反封建的群众运动。"]}]}]};
-const TEMPLATE = "{\n  \"name\": \"示例：某门课的题库\",\n  \"subject\": \"课程名（用于题库分组，可省略）\",\n  \"chapters\": {\n    \"1\": \"第一章\",\n    \"2\": \"第二章\"\n  },\n  \"questions\": [\n    {\n      \"id\": \"1-01\",\n      \"num\": 1,\n      \"ch\": 1,\n      \"type\": \"单项选择题\",\n      \"stem\": \"中国近代史的起点是\",\n      \"options\": [\n        \"1839 年虎门销烟\",\n        \"1840 年鸦片战争\",\n        \"1842 年《南京条约》签订\",\n        \"1856 年第二次鸦片战争\"\n      ],\n      \"answer\": \"B\",\n      \"explain\": \"鸦片战争后社会性质、主要矛盾、革命任务都发生根本变化。\",\n      \"level\": 1,\n      \"core\": true,\n      \"tag\": \"历史分期\"\n    },\n    {\n      \"id\": \"1-02\",\n      \"num\": 2,\n      \"ch\": 1,\n      \"type\": \"多项选择题\",\n      \"stem\": \"资本—帝国主义侵略中国的主要方式包括\",\n      \"options\": [\n        \"军事侵略\",\n        \"政治控制\",\n        \"经济掠夺\",\n        \"文化渗透\"\n      ],\n      \"answer\": \"ABCD\",\n      \"explain\": \"四种方式相互配合。\"\n    },\n    {\n      \"id\": \"1-03\",\n      \"num\": 3,\n      \"ch\": 1,\n      \"type\": \"判断题\",\n      \"stem\": \"列强对中国的侵略，首先和主要的是进行政治控制。\",\n      \"answer\": \"错\",\n      \"explain\": \"首先和主要的是军事侵略。\"\n    },\n    {\n      \"id\": \"1-04\",\n      \"num\": 4,\n      \"ch\": 1,\n      \"type\": \"名词解释\",\n      \"stem\": \"《南京条约》\",\n      \"answer\": [\n        \"1842 年 8 月清政府被迫签订的中国近代史上第一个不平等条约。\",\n        \"主要内容：割香港岛；赔款 2100 万银元；开放五口通商；协定关税。\",\n        \"标志中国开始沦为半殖民地半封建社会。\"\n      ]\n    },\n    {\n      \"id\": \"1-05\",\n      \"num\": 5,\n      \"ch\": 2,\n      \"type\": \"材料分析题\",\n      \"material\": \"材料：“一切别的东西都试过了，都失败了。”——毛泽东《论人民民主专政》（1949）\",\n      \"stem\": \"结合材料说明近代中国面临的两大历史任务及其关系。\",\n      \"answer\": [\n        \"（1）两大任务：争取民族独立、人民解放；实现国家富强、人民幸福。\",\n        \"（2）关系：前者是后者的前提，后者是前者的目的和归宿。\"\n      ]\n    },\n    {\n      \"id\": \"2-01\",\n      \"num\": 6,\n      \"ch\": 2,\n      \"type\": \"单项选择题\",\n      \"stem\": \"What is the speaker mainly talking about?\",\n      \"options\": [\n        \"A weather warning\",\n        \"A traffic accident\",\n        \"A school policy\",\n        \"A sports event\"\n      ],\n      \"answer\": \"A\",\n      \"audios\": {\n        \"a1\": {\n          \"file\": \"listening-01.mp3\"\n        }\n      },\n      \"audio\": {\n        \"src\": \"a1\",\n        \"start\": 0,\n        \"end\": 62.5\n      }\n    }\n  ]\n}";
+const TEMPLATE = "{\n  \"name\": \"示例：某门课的题库\",\n  \"subject\": \"课程名（用于题库分组，可省略）\",\n  \"chapters\": {\n    \"1\": \"第一章\",\n    \"2\": \"第二章\"\n  },\n  \"questions\": [\n    {\n      \"id\": \"1-01\",\n      \"num\": 1,\n      \"ch\": 1,\n      \"type\": \"单项选择题\",\n      \"stem\": \"中国近代史的起点是\",\n      \"options\": [\n        \"1839 年虎门销烟\",\n        \"1840 年鸦片战争\",\n        \"1842 年《南京条约》签订\",\n        \"1856 年第二次鸦片战争\"\n      ],\n      \"answer\": \"B\",\n      \"explain\": \"鸦片战争后社会性质、主要矛盾、革命任务都发生根本变化。\",\n      \"level\": 1,\n      \"core\": true,\n      \"tag\": \"历史分期\"\n    },\n    {\n      \"id\": \"1-02\",\n      \"num\": 2,\n      \"ch\": 1,\n      \"type\": \"多项选择题\",\n      \"stem\": \"资本—帝国主义侵略中国的主要方式包括\",\n      \"options\": [\n        \"军事侵略\",\n        \"政治控制\",\n        \"经济掠夺\",\n        \"文化渗透\"\n      ],\n      \"answer\": \"ABCD\",\n      \"explain\": \"四种方式相互配合。\"\n    },\n    {\n      \"id\": \"1-03\",\n      \"num\": 3,\n      \"ch\": 1,\n      \"type\": \"判断题\",\n      \"stem\": \"列强对中国的侵略，首先和主要的是进行政治控制。\",\n      \"answer\": \"错\",\n      \"explain\": \"首先和主要的是军事侵略。\"\n    },\n    {\n      \"id\": \"1-04\",\n      \"num\": 4,\n      \"ch\": 1,\n      \"type\": \"名词解释\",\n      \"stem\": \"《南京条约》\",\n      \"answer\": [\n        \"1842 年 8 月清政府被迫签订的中国近代史上第一个不平等条约。\",\n        \"主要内容：割香港岛；赔款 2100 万银元；开放五口通商；协定关税。\",\n        \"标志中国开始沦为半殖民地半封建社会。\"\n      ]\n    },\n    {\n      \"id\": \"1-05\",\n      \"num\": 5,\n      \"ch\": 2,\n      \"type\": \"材料分析题\",\n      \"material\": \"材料：“一切别的东西都试过了，都失败了。”——毛泽东《论人民民主专政》（1949）\",\n      \"stem\": \"结合材料说明近代中国面临的两大历史任务及其关系。\",\n      \"answer\": [\n        \"（1）两大任务：争取民族独立、人民解放；实现国家富强、人民幸福。\",\n        \"（2）关系：前者是后者的前提，后者是前者的目的和归宿。\"\n      ]\n    },\n    {\n      \"id\": \"2-01\",\n      \"num\": 6,\n      \"ch\": 2,\n      \"type\": \"单项选择题\",\n      \"stem\": \"What is the speaker mainly talking about?\",\n      \"options\": [\n        \"A weather warning\",\n        \"A traffic accident\",\n        \"A school policy\",\n        \"A sports event\"\n      ],\n      \"answer\": \"A\",\n      \"audios\": {\n        \"a1\": {\n          \"file\": \"listening-01.mp3\"\n        }\n      },\n      \"audio\": {\n        \"src\": \"a1\",\n        \"start\": 0,\n        \"end\": 62.5\n      }\n    },\n    {\n      \"id\": \"1-06\",\n      \"num\": 7,\n      \"ch\": 1,\n      \"type\": \"填空题\",\n      \"stem\": \"近代中国第一个不平等条约是《____》。\",\n      \"answer\": \"南京条约|《南京条约》\",\n      \"accept\": [\"南京条约\", \"南京条约（1842）\", \"中英南京条约\"],\n      \"explain\": \"1842 年 8 月签订。answer 里用竖线分开的写法，写哪个都判对；accept 可以再放宽。\"\n    }\n  ]\n}";
 "use strict";
 /* =====================================================================
    通用刷题器 · 单文件内核
@@ -228,11 +293,13 @@ function openIDB(){
   return new Promise((res)=>{
     if(!window.indexedDB) return res(null);
     let req;
-    try{ req = indexedDB.open("tl_quiz_db", 1); }catch(e){ return res(null); }
+    try{ req = indexedDB.open("tl_quiz_db", 2); }catch(e){ return res(null); }
     req.onupgradeneeded = ()=>{
       const db = req.result;
       if(!db.objectStoreNames.contains("banks")) db.createObjectStore("banks");
       if(!db.objectStoreNames.contains("files")) db.createObjectStore("files");
+      /* v2：题目配图 / 笔记插图。存 dataURL 字符串，key 为 img_xxx */
+      if(!db.objectStoreNames.contains("imgs")) db.createObjectStore("imgs");
     };
     req.onsuccess = ()=>res(req.result);
     req.onerror = ()=>res(null);
@@ -306,13 +373,220 @@ const F = {
   async del(name){ mem.delete("f:"+name); return idb ? idbDel("files",name) : true; }
 };
 
+/* ---------- 图片：题目配图 / 笔记插图 ----------
+   图存 IndexedDB 的 imgs（dataURL），题库和笔记里只留 img_xxx 引用。
+   好处：题库 JSON 不被撑大，笔记也就不会把 localStorage 的 5 MB 撑爆。
+   导出时把引用换回 dataURL 一起带走，导入时再拆开存回去。
+*/
+const IMGC = new Map();          // id → dataURL 的内存缓存，避免反复读库
+let IMG_SEQ = 0;
+const IMG_MAX = 1500;            // 长边上限，再大就缩，公式字不会糊
+const IMG_Q = 0.9;               // webp 质量：0.9 对公式/手写够清晰
+let IMG_NO_IDB = false;
+
+function newImgId(){
+  return "img_" + Date.now().toString(36) + (++IMG_SEQ).toString(36) + Math.random().toString(36).slice(2, 5);
+}
+function isInlineImg(s){ return /^data:image\//.test(String(s || "")); }
+
+const IMGS = {
+  async get(id){
+    if(!id) return null;
+    if(isInlineImg(id)) return String(id);              // 老数据 / 内联写法，直接用
+    if(IMGC.has(id)) return IMGC.get(id);
+    const v = idb ? await idbGet("imgs", id) : null;
+    if(v){ IMGC.set(id, v); return v; }
+    return null;
+  },
+  async put(dataUrl){
+    const id = newImgId();
+    if(idb && await idbSet("imgs", id, dataUrl)){ IMGC.set(id, dataUrl); return id; }
+    IMG_NO_IDB = true;                                   // 本机不支持 IndexedDB
+    IMGC.set(id, dataUrl);                               // 先保证这次能用
+    return id;
+  },
+  async del(id){
+    if(!id || isInlineImg(id)) return true;
+    IMGC.delete(id);
+    return idb ? idbDel("imgs", id) : true;
+  },
+  async count(){
+    return idb ? (await idbKeys("imgs")).length : IMGC.size;
+  }
+};
+
+/* 选图 → 等比缩小 → 转 webp（不支持就 jpeg）→ 存库 */
+function fileToImgEl(file){
+  return new Promise((res, rej)=>{
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = ()=>{ URL.revokeObjectURL(url); res(im); };
+    im.onerror = ()=>{ URL.revokeObjectURL(url); rej(new Error("这张图读不出来（HEIC 请先转成 JPG）")); };
+    im.src = url;
+  });
+}
+async function compressImage(file){
+  const im = await fileToImgEl(file);
+  let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+  if(!w || !h) throw new Error("图片尺寸异常");
+  const k = Math.min(1, IMG_MAX / Math.max(w, h));
+  w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);     // 透明 PNG 转白底，深色模式也看得清
+  ctx.drawImage(im, 0, 0, w, h);
+  let out = "";
+  try{ out = cv.toDataURL("image/webp", IMG_Q); }catch(e){}
+  if(!/^data:image\/webp/.test(out)) out = cv.toDataURL("image/jpeg", IMG_Q);
+  return out;
+}
+/* 调系统选图（相册 + 拍照）。选完回调拿到 id 数组 */
+function pickImages(onDone){
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = "image/*"; inp.multiple = true;
+  inp.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0";
+  document.body.appendChild(inp);
+  inp.onchange = async ()=>{
+    const files = Array.from(inp.files || []);
+    if(inp.parentNode) inp.parentNode.removeChild(inp);
+    if(!files.length) return;
+    toast("正在处理图片…", 12000);
+    const ids = [];
+    let bad = 0;
+    for(const f of files){
+      try{
+        if(!/^image\//.test(f.type) && !/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name)){ bad++; continue; }
+        ids.push(await IMGS.put(await compressImage(f)));
+      }catch(e){ bad++; }
+    }
+    if(IMG_NO_IDB) toast("这台设备存不了图（浏览器存储被禁），换 APK 版", 4000);
+    else if(!ids.length) toast(bad ? "这些图片读不出来，试试 JPG / PNG" : "没选中图片", 3000);
+    else toast("已加 " + ids.length + " 张" + (bad ? "，" + bad + " 张读不出" : ""), 2200);
+    if(ids.length && typeof onDone === "function") onDone(ids);
+  };
+  inp.click();
+}
+
+/* 文本里写 ![](图片地址) 也能出图；连续下划线画成填空横线 */
+function rich(text){
+  let out = esc(String(text == null ? "" : text));
+  out = out.replace(/!\[[^\]]*\]\(([^)\s]+)\)/g, (m, u)=>
+    `<img class="qimg" src="${u.replace(/&amp;/g, "&")}" alt="">`);
+  out = out.replace(/_{2,}/g, `<span class="blk"></span>`);
+  return out;
+}
+function imgsHTML(list, opt){
+  const arr = (Array.isArray(list) ? list : []).filter(Boolean);
+  if(!arr.length) return "";
+  const thumb = opt && opt.thumb;
+  return `<div class="qimgs${thumb ? " thumb" : ""}">` + arr.map(id=>{
+    if(isInlineImg(id)) return `<img class="qimg" src="${esc(id)}" data-live="1" alt="">`;
+    return `<img class="qimg" data-iid="${esc(id)}" alt="" style="min-height:64px;background:#F7F3EB">`;
+  }).join("") + `</div>`;
+}
+/* 渲染完再异步把 dataURL 填进 <img>，这样 render 还是同步的 */
+async function hydrateImgs(root){
+  const box = root || document.getElementById("main");
+  if(!box) return;
+  const pend = [...box.querySelectorAll("img[data-iid]")];
+  for(const el of pend){
+    if(el.dataset.done) continue;
+    el.dataset.done = "1";
+    const d = await IMGS.get(el.dataset.iid);
+    if(d){
+      el.src = d;
+      el.style.minHeight = "0";
+    }else{
+      const ph = document.createElement("div");
+      ph.className = "imgEmpty";
+      ph.textContent = "这张图丢了（换过设备或清过数据），重新加一次吧";
+      el.replaceWith(ph);
+    }
+  }
+  box.querySelectorAll("img.qimg").forEach(el=>{
+    if(el.dataset.zoom) return;
+    el.dataset.zoom = "1";
+    el.onclick = ()=>{ if(el.src) openViewer(el.src); };
+  });
+}
+function openViewer(src){
+  let v = document.getElementById("viewer");
+  if(!v){
+    v = document.createElement("div");
+    v.id = "viewer";
+    v.innerHTML = `<button class="vclose" aria-label="关闭">✕</button><img alt="">`;
+    document.body.appendChild(v);
+    v.addEventListener("click", (e)=>{
+      if(e.target === v || e.target.classList.contains("vclose")) v.classList.remove("show");
+    });
+  }
+  v.querySelector("img").src = src;
+  v.classList.add("show");
+}
+
+/* 题目的配图管理面板 */
+function openImgSheet(q){
+  if(!S.bank){ toast("先载入题库"); return; }
+  draw();
+  document.getElementById("sheet").classList.add("show");
+  setTimeout(()=>hydrateImgs(document.getElementById("sheetBox")), 0);
+
+  function draw(){
+    const box = document.getElementById("sheetBox");
+    const list = Array.isArray(q.imgs) ? q.imgs : [];
+    box.innerHTML = `<h3>题目配图<span class="grow"></span><button class="mini" id="back">返回</button></h3>
+      <div class="filelist">公式、图表、手写推导，拍下来放这里就行。<br>
+        图片只存在这台手机上，导出题库时会一起打包带走。</div>
+      ${list.length
+        ? `<div class="qimgs" id="imgList">` + list.map((id, i)=>`
+            <div style="position:relative">
+              <img class="qimg" ${isInlineImg(id) ? `src="${esc(id)}"` : `data-iid="${esc(id)}"`} alt="" style="min-height:80px">
+              <button class="mini" data-del="${i}" style="position:absolute;top:8px;right:8px;background:rgba(140,47,38,.92);color:#fff;border:0">删除</button>
+            </div>`).join("") + `</div>`
+        : `<div class="imgEmpty" id="addImg0">点这里选图 / 拍照</div>`}
+      <div class="imgBar">
+        <button class="mini pri" id="addImg">＋ 添加图片</button>
+        ${list.length ? `<span style="font-size:11.5px;color:#9C8E7C;align-self:center">共 ${list.length} 张</span>` : ``}
+      </div>
+      <div class="imgTip">长边超过 ${IMG_MAX}px 会自动缩小；HEIC（iPhone 原图）请先在相册里转成 JPG。</div>`;
+
+    document.getElementById("back").onclick = ()=>{ closeSheet(); render(); };
+    const add = ()=>{
+      pickImages(async (ids)=>{
+        q.imgs = (Array.isArray(q.imgs) ? q.imgs : []).concat(ids);
+        await B.set(S.bankId, S.bank);
+        draw();
+        setTimeout(()=>hydrateImgs(document.getElementById("sheetBox")), 0);
+        toast("已加到这道题", 1800);
+      });
+    };
+    const a1 = document.getElementById("addImg"); if(a1) a1.onclick = add;
+    const a0 = document.getElementById("addImg0"); if(a0) a0.onclick = add;
+    box.querySelectorAll("[data-del]").forEach(el=>{
+      el.onclick = async ()=>{
+        const i = Number(el.dataset.del);
+        const id = (q.imgs || [])[i];
+        q.imgs.splice(i, 1);
+        if(!q.imgs.length) delete q.imgs;
+        await B.set(S.bankId, S.bank);
+        await IMGS.del(id);
+        draw();
+        setTimeout(()=>hydrateImgs(document.getElementById("sheetBox")), 0);
+        toast("已删除");
+      };
+    });
+  }
+}
+
 /* ---------- 状态 ---------- */
 const S = {
   bankId:null, bank:null, mode:"practice", qi:0,
   sel:{}, graded:{}, self:{},
   paperDone:false, t0:0, tElapsed:0,
-  speed:1, autoNext:false, noteOpen:null,
+  speed:1, autoNext:false, noteOpen:null, noteDraft:null,
   paper:null,
+  list:null, peek:{},                 // list = 当前锁定的题号快照；peek = 本次看过答案
   filter:{ch:null, type:null, status:"all", shuffle:false, stu:false}
 };
 let PROG = LS.get("tl_prog",{});
@@ -323,11 +597,11 @@ function esc(s){
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 let toastTimer;
-function toast(m){
+function toast(m, ms){
   const el = document.getElementById("toast");
   el.textContent = m; el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove("show"), 1900);
+  toastTimer = setTimeout(()=>el.classList.remove("show"), ms || 1900);
 }
 function fmt(t){
   t = Math.max(0, Math.floor(t||0));
@@ -345,17 +619,26 @@ function typeOf(q){
   const t = String(q.type || "").toLowerCase();
   if(/多选|多项|不定项/.test(t)) return "multi";
   if(/判断/.test(t)) return "judge";
+  /* 填空：没给选项才是真填空；给了选项（选词填空）按单选走。
+     答案太长或压根没答案的，还是按主观题自评，不然必判错。 */
+  if(/填空|默写|补全|填表/.test(t)){
+    if(Array.isArray(q.options) && q.options.length > 1) return "single";
+    const a = q.answer;
+    const longest = Array.isArray(a) ? Math.max(0, ...a.map(x => String(x == null ? "" : x).length)) : String(a == null ? "" : a).length;
+    if(!longest || longest > 30) return "text";
+    return "blank";
+  }
   if(/单选|单项|选择/.test(t)) return "single";
-  return "text";                       // 名词/简答/辨析/材料/论述/填空
+  return "text";                       // 名词/简答/辨析/材料/论述
 }
-const TYPE_LABEL = {single:"单选", multi:"多选", judge:"判断", text:"主观"};
+const TYPE_LABEL = {single:"单选", multi:"多选", judge:"判断", blank:"填空", text:"主观"};
 const TEXT_TYPES = "名词解释|简答题|论述题|材料分析题|辨析题|填空题|分析题|问答题|简答|论述|名词";
 
 /* 答案 → 选项键集合；主观题返回 "" */
 function keyOf(q){
   if(q._k !== undefined) return q._k;
   const t = q._t || typeOf(q);
-  if(t === "text"){ q._k = ""; return ""; }
+  if(t === "text" || t === "blank"){ q._k = ""; return ""; }
   let a = q.answer;
   let out = "";
   if(Array.isArray(a)){
@@ -382,9 +665,75 @@ function ansText(q){
   const s = String(q.answer==null?"":q.answer);
   return s ? [s] : [];
 }
+
+/* ---------- 填空题：白名单判分 ----------
+   三种写法，导入时都认：
+   1) answer: "鸦片战争"                    一个答案
+   2) answer: "鸦片战争|第一次鸦片战争"      多个可接受写法，写哪个都算对
+   3) answer: ["1840","《南京条约》"]        两个空，各判各的
+   想单独给白名单就用 accept（不影响答案显示）：
+      accept: ["鸦片战争","鸦片战争（1840）"]
+   判定前统一归一化：去空格、去标点、全角转半角、英文小写。
+   所以「鸦片 战争。」「鸦 片战争」「YAPIAN」这类大小写/标点差异都不算错。
+*/
+function normBlank(s){
+  return String(s == null ? "" : s)
+    .replace(/[\uFF01-\uFF5E]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/\u3000/g, " ")
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/[，。、；：！？“”‘’（）《》〈〉【】「」『』…—－·．,.;:!?"'()\[\]<>\/\\|_+=*&#@~`^%$￥-]/g, "");
+}
+function blankSlots(q){
+  const a = q.answer;
+  if(Array.isArray(a) && a.length > 1) return a.map(x => (x == null ? "" : String(x)));
+  return [Array.isArray(a) ? (a[0] == null ? "" : String(a[0])) : (a == null ? "" : String(a))];
+}
+function blankWhite(slot, q, i){
+  let src = null;
+  if(q.accept != null){
+    if(Array.isArray(q.accept)){
+      if(q.accept.length === 1) src = q.accept[0];
+      else if(blankSlots(q).length === 1) src = q.accept;        // 单空：整个数组就是白名单
+      else src = q.accept[i] != null ? q.accept[i] : null;       // 多空：一个空一份
+    }else src = q.accept;
+  }
+  if(src == null) src = slot;
+  const arr = Array.isArray(src) ? src : String(src).split(/[|｜]/);
+  return arr.map(x => normBlank(x)).filter(Boolean);
+}
+/* 返回 {state: right|half|wrong, cells:[{v}], slots} */
+function blankJudge(q, input){
+  const slots = blankSlots(q);
+  const arr = Array.isArray(input) ? input : [input];
+  const cells = [];
+  let hit = 0, near = 0;
+  for(let i = 0; i < slots.length; i++){
+    const v = normBlank(arr[i] || "");
+    const wl = blankWhite(slots[i], q, i);
+    if(!v){ cells.push({v: "empty"}); continue; }
+    if(wl.includes(v)){ cells.push({v: "right"}); hit++; continue; }
+    const n = wl.find(a => a.includes(v) || v.includes(a));
+    if(n){ cells.push({v: "half", near: n}); near++; continue; }
+    cells.push({v: "wrong"});
+  }
+  let state = "wrong";
+  if(hit === slots.length) state = "right";
+  else if(hit || near) state = "half";
+  return {state, cells, slots};
+}
+/* 有没有作答：字符串看非空，填空的数组看有没有一个空填了 */
+function ansFilled(v){
+  if(Array.isArray(v)) return v.some(x => String(x == null ? "" : x).trim());
+  return !!String(v == null ? "" : v).trim();
+}
 function isRight(q, mine){
   const t = q._t || typeOf(q);
   if(t === "text") return null;
+  if(t === "blank"){
+    const r = blankJudge(q, mine);
+    return r.state === "right" ? true : (r.state === "half" ? "half" : false);
+  }
   if(!mine) return false;
   if(t === "judge" && /^(对|错|正确|错误|√|×|✓|✗|T|F)$/i.test(mine)) mine = normJudge(mine);
   const a = keyOf(q), b = String(mine).toUpperCase().replace(/[^A-H]/g,"").split("").sort().join("");
@@ -428,12 +777,14 @@ function normalizeBank(raw){
     const item = {
       id: q.id || ("q"+(i+1)),
       num: q.num || (i+1),
-      ch: Number(q.ch || q.chapter || 1),
+      ch: (q.ch !== undefined && q.ch !== null && q.ch !== "") ? Number(q.ch)
+        : ((q.chapter !== undefined && q.chapter !== null && q.chapter !== "") ? Number(q.chapter) : 1),
       type: type,
       stem: q.stem || q.title || "",
       material: q.material || q.mat || "",
       options, answer: answer == null ? "" : answer,
       explain, transcript: q.transcript || "",
+      imgs: Array.isArray(q.imgs) ? q.imgs.filter(Boolean) : (q.img ? [q.img] : []),
       audio: q.audio || null,
       level: q.level || q.lvl || 0,
       core: !!q.core, tag: q.tag || ""
@@ -443,6 +794,7 @@ function normalizeBank(raw){
     return item;
   });
   if(!Object.keys(b.chapters).length){
+    b._autoChap = true;                    // 原文没写分章，先补个占位；导入体检会据此报错
     [...new Set(b.questions.map(q=>q.ch))].forEach(c=>{ b.chapters[c] = "第"+c+"部分"; });
   }
   return b;
@@ -450,7 +802,15 @@ function normalizeBank(raw){
 
 /* ---------- 进度 ---------- */
 function bankProg(id){ return PROG[id] || (PROG[id] = {}); }
-function saveProg(){ LS.set("tl_prog", PROG); }
+let PROG_WARNED = false;
+function saveProg(){
+  if(LS.set("tl_prog", PROG)) return true;
+  if(!PROG_WARNED){
+    PROG_WARNED = true;
+    toast("本机存储满了，这条可能没存上。先把题库导出备份，再删掉几套不用的", 6000);
+  }
+  return false;
+}
 function stats(){
   const p = bankProg(S.bankId);
   let ok=0, half=0, bad=0, obj=0, subj=0;
@@ -470,9 +830,10 @@ function stats(){
 /* ---------- 列表 / 筛选（V4 版在引擎区） ---------- */
 
 /* ---------- 音频 ---------- */
-const AE = {el:new Audio(), ready:false, url:null, seg:null, file:""};
+const AE = {el:new Audio(), ready:false, url:null, seg:null, file:"", segDoneAt:0};   // segDoneAt：片段刚播完的时刻，用来判断"接着听"
 AE.el.preload = "metadata";
 let audioErrShown = false;
+let TRACK_DRAG = false;          // 拖着进度条时，timeupdate 不要判片段终点
 
 /* 题面指纹：用来识别"同一场考试的多套卷其实是同一份内容" */
 function bankSig(b){
@@ -519,20 +880,22 @@ async function ensureAudio(force){
   AE.el.load();
   const own = ((S.bank.audios || {}).a1 || {}).file || "";
   AE.shared = (own && name && own !== name) ? own : "";
-  AE.file = name; AE.ready = true; AE.seg = null;
+  AE.file = name; AE.ready = true; AE.seg = null; AE.segDoneAt = 0;
   AE.el.onerror = ()=>{ if(!audioErrShown){ audioErrShown=true; toast("音频无法播放，可能是格式不支持"); } };
   return true;
 }
 function playSeg(start, end){
   if(!AE.ready) return;
+  AE.manual = false; AE.segDoneAt = 0;
   AE.el.currentTime = Math.max(0, start||0);
   AE.seg = (end != null) ? {start:start||0, end} : null;
   AE.el.playbackRate = S.speed;
   AE.el.play().catch(()=>{});
 }
 AE.el.addEventListener("timeupdate", ()=>{
+  if(TRACK_DRAG){ paintPlayer(); return; }
   if(AE.seg && AE.el.currentTime >= AE.seg.end - 0.05){
-    AE.el.pause(); AE.seg = null;
+    AE.el.pause(); AE.seg = null; KEEP_PLAY = 0; AE.segDoneAt = Date.now();
     paintPlayer();
     if(S.autoNext && S.mode === "practice"){ setTimeout(()=>go(1), 220); }
     return;
@@ -567,30 +930,74 @@ function paintPlayer(){
 function bindPlayer(q){
   const pp = document.getElementById("pp");
   if(!pp) return;
+  AE.manual = false;          // 换了题（或重绘），回到该题的片段规则
   pp.onclick = async ()=>{
     if(!AE.ready){
       const ok = await ensureAudio();
       if(!ok){ toast("这套题还没有音频，先绑定"); pickAudio(); return; }
       render(); return;
     }
-    if(!AE.el.paused){ AE.el.pause(); return; }
+    if(!AE.el.paused){ KEEP_PLAY = 0; AE.segDoneAt = 0; AE.el.pause(); return; }   // 自己按的暂停，切题后也别自己响
     if(S.mode === "practice" && q && q.audio){
       const s = q.audio.start != null ? q.audio.start : 0;
       const e = q.audio.end != null ? q.audio.end : null;
       const t = AE.el.currentTime;
-      if(e != null && (t < s-0.2 || t > e-0.2)) playSeg(s,e);
-      else { AE.seg = e!=null? {start:s,end:e}:null; AE.el.playbackRate=S.speed; AE.el.play().catch(()=>{}); }
+      if(!AE.manual && e != null && (t < s-0.2 || t > e-0.2)) playSeg(s,e);
+      else { AE.seg = (AE.manual || e == null) ? null : {start:s, end:e}; AE.el.playbackRate=S.speed; AE.el.play().catch(()=>{}); }
     }else{
       AE.seg = null; AE.el.playbackRate=S.speed; AE.el.play().catch(()=>{});
     }
   };
   const track = document.getElementById("track");
-  if(track) track.onclick = (ev)=>{
-    if(!AE.ready || !AE.el.duration) return;
-    const r = track.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (ev.clientX-r.left)/r.width));
-    AE.el.currentTime = p*AE.el.duration; paintPlayer();
-  };
+  if(track && !track.dataset.bound){
+    track.dataset.bound = "1";
+    let drag = false, wasPlaying = false;
+    const seekTo = (ev)=>{
+      if(!AE.ready || !AE.el.duration || !isFinite(AE.el.duration)) return;
+      const r = track.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
+      AE.el.currentTime = p * AE.el.duration;
+      AE.manual = true;                      // 手动拖过：播放键就从这里放，别弹回片段起点
+      AE.segDoneAt = 0;                      // 拖到哪儿是哪儿，别再当成"刚播完接着听"
+      paintPlayer();
+    };
+    track.addEventListener("pointerdown", (ev)=>{
+      if(!AE.ready || !AE.el.duration) return;
+      ev.preventDefault();
+      drag = true; TRACK_DRAG = true;
+      wasPlaying = !AE.el.paused;
+      if(wasPlaying) AE.el.pause();          // 拖的时候先停，松手再接着放
+      try{ track.setPointerCapture(ev.pointerId); }catch(e){}
+      seekTo(ev);
+    });
+    track.addEventListener("pointermove", (ev)=>{
+      if(!drag) return;
+      ev.preventDefault();
+      seekTo(ev);
+    }, {passive:false});
+    const endDrag = (ev)=>{
+      if(!drag) return;
+      drag = false; TRACK_DRAG = false;
+      try{ track.releasePointerCapture(ev.pointerId); }catch(e){}
+      /* 拖回片段内保留终点；拖到片段外就放开限制，可以接着听整段 */
+      if(AE.seg){
+        const t = AE.el.currentTime;
+        if(t < AE.seg.start - 0.2 || t > AE.seg.end - 0.2) AE.seg = null;
+      }
+      if(wasPlaying){ AE.el.play().catch(()=>{}); wasPlaying = false; }
+      paintPlayer();
+    };
+    track.addEventListener("pointerup", endDrag);
+    track.addEventListener("pointercancel", endDrag);
+    /* 老 WebView 不认 Pointer Events 时退回鼠标 / 触摸 */
+    if(!window.PointerEvent){
+      track.addEventListener("mousedown", (ev)=>{
+        drag = true; TRACK_DRAG = true; wasPlaying = !AE.el.paused; seekTo(ev);
+        document.addEventListener("mouseup", endDrag, {once:true});
+      });
+      track.addEventListener("mousemove", (ev)=>{ if(drag) seekTo(ev); });
+    }
+  }
   const spd = document.getElementById("spd");
   if(spd) spd.onclick = ()=>{
     const seq = [1,1.25,1.5,0.75,0.9];
@@ -608,8 +1015,8 @@ function paintHeader(){
   document.getElementById("bar").style.width = st.total ? (st.done/st.total*100).toFixed(1)+"%" : "0%";
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", S.mode===b.dataset.m));
   const nm = document.getElementById("subName");
-  nm.textContent = S.bank ? (S.bank.subject || S.bank.name) : "未载入题库";
-  nm.title = S.bank ? S.bank.name : "";
+  nm.textContent = S.bank ? S.bank.name : "未载入题库";
+  nm.title = S.bank ? (S.bank.subject ? S.bank.subject + " · " + S.bank.name : S.bank.name) : "";
   const dn = document.getElementById("dueN");
   if(dn){
     const n = S.bank ? dueQs().length : 0;
@@ -625,6 +1032,7 @@ function render(){
   else if(S.mode === "review") renderReview();
   else if(S.mode === "stats") renderStats();
   else renderPractice();
+  setTimeout(()=>hydrateImgs(document.getElementById("main")), 0);
 }
 function renderEmpty(){
   document.getElementById("main").innerHTML = `
@@ -657,6 +1065,7 @@ function renderPractice(){
   const q = list[S.qi];
   const pr = bankProg(S.bankId)[q.id] || {};
   const graded = !!S.graded[q.id];
+  const revealed = graded || !!S.peek[q.id] || !!pr.seen;   // 看过答案 ≠ 做过
   const mine = S.sel[q.id] || "";
   const chName = S.bank.chapters[q.ch] || "";
   const hasAudio = !!(q.audio && (q.audio.src || q.audio.start != null));
@@ -666,7 +1075,7 @@ function renderPractice(){
     <span class="pill ch" title="${esc(chName)}">${esc(shortCh(chName))}</span>
     <span class="pill">第 ${q.num} 题</span>
     <span class="pill">${esc(typeLabel)}</span>
-    ${graded ? (pr.ok===true? `<span class="pill ok">对</span>` : pr.ok==="half"? `<span class="pill half">半对</span>` : pr.ok===false? `<span class="pill bad">错</span>` : `<span class="pill warn">待自评</span>`) : ``}
+    ${graded ? (pr.ok===true? `<span class="pill ok">对</span>` : pr.ok==="half"? `<span class="pill half">半对</span>` : pr.ok===false? `<span class="pill bad">错</span>` : `<span class="pill warn">待自评</span>`) : (revealed ? `<span class="pill warn">看过答案</span>` : ``)}
     <span class="grow"></span>
     ${fltBtnHTML()}
     ${hasAudio ? `<span class="pill ${q.audio.start!=null?'':'warn'}">${q.audio.start!=null?"已切题":"整段"}</span>`:``}
@@ -687,12 +1096,13 @@ function renderPractice(){
     const mt = String(q.material).replace(/^\s*材料\s*[：:]\s*/,"");
     h += `<div class="mat"><div class="ml">材料</div>${mt.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
   }
-  if(q.stem) h += `<div class="stem">${esc(q.stem)}</div>`;
+  if(q.stem) h += `<div class="stem">${rich(q.stem)}</div>`;
   else h += `<div class="stem blank">本题只印选项，问题在音频中读出</div>`;
+  h += imgsHTML(q.imgs);
 
   /* 选项区 */
   if(q._t !== "text" && q.options.length){
-    h += `<div class="opts">` + q.options.map((o,i)=>{
+    h += `<div class="opts${q._t === "judge" ? " jd" : ""}">` + q.options.map((o,i)=>{
       const k = LETTERS[i];
       let cls = "opt";
       if(graded){
@@ -701,32 +1111,74 @@ function renderPractice(){
         else if(isAns && q._t === "multi") cls += " right miss";
         else if(isAns) cls += " right";
         else if(chosen) cls += " wrong";
+      }else if(revealed && keyOf(q).includes(k)){
+        cls += " right";                              // 只是看了答案，标出正确项
+        if(String(mine).includes(k)) cls += " sel";
       }else if(String(mine).includes(k)) cls += " sel";
-      return `<button class="${cls}" data-k="${k}"><span class="k">${k}</span><span>${esc(o)}</span></button>`;
+      const kk = q._t === "judge" ? (k === "A" ? "✓" : "✗") : k;
+      return `<button class="${cls}" data-k="${k}"><span class="k">${kk}</span><span>${esc(o)}</span></button>`;
     }).join("") + `</div>`;
   }
 
-  /* 主观题：未评分时给“看答案” */
-  if(q._t === "text" && !graded){
-    h += `<div class="acts"><button class="btn pri" id="showAns">显示参考答案</button></div>`;
+  /* 填空题：白名单判分，不必一字不差 */
+  if(q._t === "blank"){
+    const slots = blankSlots(q);
+    const raw = S.sel[q.id] != null ? S.sel[q.id] : pr.a;
+    const cur = Array.isArray(raw) ? raw : (raw == null || raw === "" ? [] : [String(raw)]);
+    const jr = graded ? blankJudge(q, cur) : null;
+    h += `<div class="blankWrap">` + slots.map((s, i)=>{
+      const v = cur[i] == null ? "" : cur[i];
+      let cls = "", mark = "";
+      if(jr && jr.cells[i]){
+        const st = jr.cells[i].v;
+        cls = st === "right" ? "right" : (st === "half" ? "half" : (st === "empty" ? "" : "wrong"));
+        mark = st === "right" ? "✓" : (st === "half" ? "~" : (st === "empty" ? "" : "✗"));
+      }
+      return `<div class="blankRow">
+        ${slots.length > 1 ? `<span class="bn">${i+1}</span>` : ``}
+        <input class="blankIn ${cls}" data-b="${i}" value="${esc(v)}" ${graded ? "disabled" : ""}
+          placeholder="${slots.length > 1 ? "第 " + (i+1) + " 空" : "填在这里"}" autocomplete="off" autocorrect="off">
+        <span class="blankMark">${mark}</span>
+      </div>`;
+    }).join("") + `</div>`;
+    if(!graded && !revealed) h += `<div class="blankTip">填完点下面「提交答案」。大小写、空格、标点、全半角都不计较；白名单里任意一种写法都算对。</div>`;
+    if(graded && jr && jr.state === "half"){
+      const hit = jr.cells.map((c,i)=> c.v === "half" ? `第 ${i+1} 空「${esc(cur[i] || "")}」接近「${esc(blankSlots(q)[i] || "")}」` : "").filter(Boolean);
+      if(hit.length) h += `<div class="blankTip">差一点：${hit.join("；")}。点「算我对」也可以。</div>`;
+    }
   }
 
-  /* 答案区 */
-  if(graded){
+  /* 主观题：先写，再对答案 */
+  if(q._t === "text" && !revealed){
+    h += `<div class="draftWrap">
+      <textarea id="draft" placeholder="先自己写一遍：步骤、公式、要点…（只存在本机）">${esc(pr.draft || "")}</textarea>
+    </div>`;
+  }
+  if(q._t === "text" && revealed && String(pr.draft || "").trim()){
+    h += `<div class="draftWrap"><div class="draftLab">我写的</div>
+      <div class="draftShow">${esc(pr.draft).replace(/\n/g, "<br>")}</div></div>`;
+  }
+
+  /* 答案区：做过 或 看过，都展开 */
+  if(revealed){
     const keys = keyOf(q);
     h += `<div class="ans"><div class="lab">参考答案</div>`;
     if(q._t !== "text" && keys){
-      h += `<div class="key">正确答案：${keys}${q._t==="judge"? `（${keys==="A"?"对":"错"}）`:""}</div>`;
+      const kLab = q._t === "judge" ? (keys === "A" ? "对" : "错") : keys;
+      h += `<div class="key">正确答案：${kLab}</div>`;
       if(mine){
         const okNow = isRight(q, mine);
-        h += `<div style="font-size:13px;margin-top:3px;color:${okNow?'var(--green)':'var(--accent)'}">你的作答：${esc(String(mine).toUpperCase())}${okNow?"":" ✗"}</div>`;
+        const mLab = q._t === "judge" ? (String(mine) === "A" ? "对" : "错") : esc(String(mine).toUpperCase());
+        h += `<div style="font-size:13px;margin-top:3px;color:${okNow?'var(--green)':'var(--accent)'}">你的作答：${mLab}${okNow?"":" ✗"}</div>`;
+      }else if(!graded){
+        h += `<div style="font-size:12.5px;margin-top:3px;color:#9C8E7C">你还没作答，这次不计分——想练就在上面选一个再提交。</div>`;
       }
     }
     if(q._t === "text" || !keys) ansText(q).forEach(p=>{ h += `<p>${esc(p)}</p>`; });
     if(q.explain && !ansText(q).join("").includes(q.explain.slice(0,10))) h += `<p style="color:#5A5044">${esc(q.explain)}</p>`;
     if(q.transcript) h += `<div class="tp"><b>听力原文</b><br>${esc(q.transcript)}</div>`;
     if(q._t === "text"){
-      h += `<div class="self"><span class="lb">自评：</span>
+      h += `<div class="self"><span class="lb">自评此题：</span>
         <button data-v="1" class="${pr.ok===true?'on':''}">会</button>
         <button data-v="2" class="${pr.ok==='half'?'on':''}">半</button>
         <button data-v="0" class="${pr.ok===false?'on':''}">不会</button></div>`;
@@ -737,9 +1189,17 @@ function renderPractice(){
   /* 动作 */
   h += `<div class="acts">`;
   if(!graded){
-    if(q._t !== "text") h += `<button class="btn pri" id="submit">${q._t==="multi"?"提交答案":"确认选择"}</button>`;
+    if(q._t === "judge"){
+      if(!revealed) h += `<button class="btn gh" id="peek">看答案</button>`;
+    }else if(q._t !== "text"){
+      h += `<button class="btn pri" id="submit">${q._t==="single"?"确认选择":"提交答案"}</button>`;
+      if(!revealed) h += `<button class="btn gh" id="peek">看答案</button>`;
+    }else if(!revealed){
+      h += `<button class="btn pri" id="showAns">对答案（自己评分）</button>`;
+    }
     if(!AE.ready && hasAudio) h += `<button class="btn gh" id="bindAudio">绑定音频</button>`;
   }else{
+    if(q._t === "blank" && pr.ok === "half") h += `<button class="btn" id="passIt">算我对</button>`;
     h += `<button class="btn" id="again">再做一次</button>`;
   }
   h += `</div>`;
@@ -764,13 +1224,10 @@ function renderPractice(){
   h += opsHTML(q);
   h += `</div>`;
 
-  /* 筛选条 */
-  h += `<div style="margin-top:12px">${filterChipsHTML()}</div>`;
-
   document.getElementById("main").innerHTML = h;
   const st = stats();
   nav.innerHTML = `<button class="btn" id="prev">上一题</button>
-    <span class="pos">${S.qi+1} / ${list.length}</span>
+    <button class="posbtn" id="gridBtn" title="题目总览">${S.qi+1} / ${list.length}</button>
     <button class="btn" id="next">下一题</button>
     <span class="grow"></span>
     <span class="pos" style="margin-right:2px">对 ${st.ok} · 错 ${st.bad}</span>`;
@@ -780,7 +1237,18 @@ function renderPractice(){
     el.onclick = ()=>{
       if(S.graded[q.id]) return;
       const k = el.dataset.k;
-      if(q._t === "single" || q._t === "judge"){
+      /* 判断题只有两个选项，点一下直接判，省掉「确认选择」 */
+      if(q._t === "judge"){
+        S.sel[q.id] = k;
+        const ok = isRight(q, k);
+        S.graded[q.id] = true;
+        const p = bankProg(S.bankId);
+        p[q.id] = Object.assign(p[q.id]||{}, {a:k, ok:ok, self:null, t:Date.now()});
+        saveProg(); renderPractice(); paintHeader();
+        toast(ok ? "对了" : "错了，看下解析");
+        return;
+      }
+      if(q._t === "single"){
         S.sel[q.id] = k;
       }else{
         let cur = S.sel[q.id] || "";
@@ -794,27 +1262,70 @@ function renderPractice(){
 
   const sub = document.getElementById("submit");
   if(sub) sub.onclick = ()=>{
+    if(q._t === "blank"){
+      const slots = blankSlots(q);
+      const arr = [];
+      document.querySelectorAll(".blankIn").forEach(el => { arr[Number(el.dataset.b)] = el.value.trim(); });
+      if(!arr.some(x => String(x || "").trim())){ toast("先填一个空"); const el = document.querySelector(".blankIn"); if(el) el.focus(); return; }
+      const jr = blankJudge(q, arr);
+      const ok = jr.state === "right" ? true : (jr.state === "half" ? "half" : false);
+      S.sel[q.id] = arr;
+      S.graded[q.id] = true;
+      const p = bankProg(S.bankId);
+      p[q.id] = Object.assign(p[q.id]||{}, {a:arr, ok:ok, self:null, t:Date.now()});
+      saveProg(); renderPractice(); paintHeader();
+      toast(ok === true ? "答对了" : (ok === "half" ? "接近了，看下正确答案" : "答错了，看下正确答案"));
+      return;
+    }
     if(!S.sel[q.id]){ toast(q._t==="multi"?"至少选一项":"先选一项"); return; }
     const ok = isRight(q, S.sel[q.id]);
     S.graded[q.id] = true;
     const p = bankProg(S.bankId);
-    p[q.id] = {a:S.sel[q.id], ok:ok, self:null, t:Date.now()};
+    p[q.id] = Object.assign(p[q.id]||{}, {a:S.sel[q.id], ok:ok, self:null, t:Date.now()});
     saveProg(); renderPractice(); paintHeader();
     toast(ok? "答对了" : "答错了，看下解析");
   };
+  /* 填空题：边打边存内存，切题不丢；回车直接提交 */
+  document.querySelectorAll(".blankIn").forEach(el=>{
+    el.oninput = ()=>{
+      const arr = Array.isArray(S.sel[q.id]) ? S.sel[q.id].slice() : [];
+      arr[Number(el.dataset.b)] = el.value;
+      S.sel[q.id] = arr;
+    };
+    el.onkeydown = (e)=>{ if(e.key === "Enter"){ e.preventDefault(); const b = document.getElementById("submit"); if(b) b.click(); } };
+  });
 
+  /* 客观题「看答案」：只展开答案，不写入 ok，仍留在「未做」里 */
+  const peek = document.getElementById("peek");
+  if(peek) peek.onclick = ()=>{
+    S.peek[q.id] = true;
+    const p = bankProg(S.bankId);
+    p[q.id] = Object.assign(p[q.id]||{}, {seen:true});
+    saveProg(); renderPractice(); paintHeader();
+  };
+
+  /* 主观题「对答案」：带走草稿，展开参考答案与自评 */
   const showAns = document.getElementById("showAns");
   if(showAns) showAns.onclick = ()=>{
-    S.graded[q.id] = true;
+    S.peek[q.id] = true;
+    const ta = document.getElementById("draft");
     const p = bankProg(S.bankId);
-    if(!p[q.id]) p[q.id] = {a:"", ok:null, self:null, t:Date.now()};
+    p[q.id] = Object.assign(p[q.id]||{}, {seen:true, draft: ta ? ta.value : ((p[q.id]||{}).draft || "")});
     saveProg(); renderPractice(); paintHeader();
+  };
+  const draft = document.getElementById("draft");
+  if(draft) draft.oninput = ()=>{
+    const p = bankProg(S.bankId);
+    p[q.id] = Object.assign(p[q.id]||{}, {draft: draft.value});
+    clearTimeout(draft._t);
+    draft._t = setTimeout(saveProg, 400);
   };
 
   document.querySelectorAll(".self button").forEach(el=>{
     el.onclick = ()=>{
       const v = Number(el.dataset.v);
       const ok = v===1 ? true : (v===2 ? "half" : false);
+      S.graded[q.id] = true;
       const p = bankProg(S.bankId);
       p[q.id] = Object.assign(p[q.id]||{a:""}, {ok, self:v, t:Date.now()});
       saveProg(); renderPractice(); paintHeader();
@@ -824,9 +1335,17 @@ function renderPractice(){
 
   const again = document.getElementById("again");
   if(again) again.onclick = ()=>{
-    S.graded[q.id] = false;
+    S.graded[q.id] = false; delete S.peek[q.id];
     const p = bankProg(S.bankId); delete p[q.id];
+    delete S.sel[q.id];
     saveProg(); renderPractice(); paintHeader();
+  };
+  const passIt = document.getElementById("passIt");
+  if(passIt) passIt.onclick = ()=>{
+    patchRec(q.id, {ok: true});
+    S.graded[q.id] = true;
+    renderPractice(); paintHeader();
+    toast("已记为答对");
   };
 
   const bind = document.getElementById("bindAudio");
@@ -843,6 +1362,8 @@ function renderPractice(){
 
   document.getElementById("prev").onclick = ()=>go(-1);
   document.getElementById("next").onclick = ()=>go(1);
+  const gb = document.getElementById("gridBtn");
+  if(gb) gb.onclick = openGrid;
   const flt1 = document.getElementById("fltBtn");
   if(flt1) flt1.onclick = openFilterSheet;
   bindFilterChips();
@@ -860,9 +1381,31 @@ function go(d){
   const n = S.qi + d;
   if(n < 0){ toast("已经是第一题"); return; }
   if(n >= list.length){ toast("已经是最后一题"); return; }
-  S.qi = n; stopAudioSoft(); render(); window.scrollTo({top:0});
+  S.qi = n; handoffAudio(list[n]); render(); window.scrollTo({top:0});
 }
-function stopAudioSoft(){ try{ AE.el.pause(); }catch(e){} AE.seg = null; }
+function stopAudioSoft(keep){ try{ AE.el.pause(); }catch(e){} AE.seg = null; if(!keep){ KEEP_PLAY = 0; AE.segDoneAt = 0; } }
+/* 切题时把音频交接到下一题：原来在播就接着播，不打断；
+   上一题刚播完（4 秒内）切题，就当它是接着往下听，自动放新的一段 */
+let KEEP_PLAY = 0;      // 切题前正在播的时刻；中途路过无音频题也记着，下一题再续上
+function handoffAudio(nextQ){
+  AE.manual = false;
+  if(AE.ready && !AE.el.paused) KEEP_PLAY = Date.now();
+  const now = Date.now();
+  const want = AE.ready && ((KEEP_PLAY && now - KEEP_PLAY < 1600) || (AE.segDoneAt && now - AE.segDoneAt < 4000));
+  if(!nextQ || !nextQ.audio){ stopAudioSoft(true); return; }   // 新题没音频：先静音，意图留着
+  if(!want){ AE.seg = null; return; }                          // 本来就没播，切题别突然出声
+  const a = nextQ.audio;
+  const s = a.start != null ? a.start : null;
+  const e = a.end != null ? a.end : null;
+  const t = AE.el.currentTime;
+  /* 不动播放位置：翻页只是翻页，声音照放。
+     只有当前还在新题范围之前、或正好在范围内，才挂上这题的终点；已经放过去了就不限制。 */
+  if(s == null || (e != null && t >= e - 0.2)) AE.seg = null;
+  else AE.seg = {start:s, end:e};
+  AE.el.playbackRate = S.speed;
+  AE.el.play().catch(()=>{});
+  KEEP_PLAY = 0; AE.segDoneAt = 0;
+}
 
 /* ---------- 整卷 / 组卷（V4 版在引擎区） ---------- */
 
@@ -1148,13 +1691,16 @@ async function importZip(file){
       " MB。\n一次存太多可能拖慢手机，建议分几个包（每个 10–20 套）。\n仍然继续？")) return;
 
   /* 1. 题库 */
-  let added = 0, skipped = 0;
+  let added = 0, skipped = 0, jfail = 0;
   for(const e of jsons){
     try{
       const txt = await (await entryBlob(file, e)).text();
-      const r = await importJSON(txt, e.name.split("/").pop().replace(/\.json$/i, ""));
+      const p = e.name.replace(/\\/g, "/");
+      const dir = (p.match(/^([^\/]+)\//) || [])[1] || "";
+      const grp = /^(__MACOSX|\.)/i.test(dir) ? "" : dir.slice(0, 40);
+      const r = await importJSON(txt, e.name.split("/").pop().replace(/\.json$/i, ""), grp);
       added += r.added; skipped += r.skipped;
-    }catch(err){ console.warn("json 失败", e.name, err); }
+    }catch(err){ jfail++; console.warn("json 失败", e.name, err); }
   }
   /* 2. 音频 */
   const names = [];
@@ -1179,6 +1725,7 @@ async function importZip(file){
   if(r.hit) parts.push("绑定 " + r.hit + " 套");
   else if(names.length) parts.push("音频已存下，但没有对上题库（文件名不一致，可在面板里看缺哪个）");
   if(fail) parts.push("失败 " + fail + " 个");
+  if(jfail) parts.push(jfail + " 个题库读不出（格式问题，用「导入文件」单个试）");
   toast(parts.join(" · ") || "没有可导入的内容");
   render();
   if(document.getElementById("sheet").classList.contains("show")) await renderBankSheet();
@@ -1205,10 +1752,12 @@ function parseAny(data, fallbackName){
   if(data && Array.isArray(data.list)) return [{name:fallbackName||"题库", questions:data.list}];
   throw new Error("没有找到 questions 数组");
 }
-async function importJSON(text, fallbackName){
+async function importJSON(text, fallbackName, group){
   let data;
   try{ data = JSON.parse(text); }catch(e){ throw new Error("JSON 格式错误："+e.message); }
   const banks = parseAny(data, fallbackName);
+  /* ZIP 里按文件夹分层时，文件夹名当分组；JSON 自带 subject 的优先 */
+  if(group) banks.forEach(b => { if(b && !b.subject) b.subject = group; });
   let added = 0, skipped = 0;
   const existing = await loadBankList();
   const sigs = new Set(existing.map(b=>b.sig).filter(Boolean));
@@ -1217,25 +1766,53 @@ async function importJSON(text, fallbackName){
     const nb = normalizeBank(b);
     const sig = (nb.meta && nb.meta.paper) ? String(nb.meta.paper) : nb.name;
     if(sigs.has(sig)){ skipped++; continue; }
+    await unwindImgs(nb);              // dataURL 拆回 IndexedDB，题库里只留引用
     const id = bankIdOf(nb.name);
     await B.set(id, nb);
     sigs.add(sig); added++;
   }
   return {added, skipped};
 }
+/* 导出：把图片引用换回 dataURL，别的设备导进去才有图 */
+async function inlineImgs(bank){
+  const out = JSON.parse(JSON.stringify(bank));
+  for(const q of out.questions || []){
+    if(!Array.isArray(q.imgs) || !q.imgs.length) continue;
+    const arr = [];
+    for(const id of q.imgs){ const d = await IMGS.get(id); if(d) arr.push(d); }
+    if(arr.length) q.imgs = arr; else delete q.imgs;
+  }
+  return out;
+}
+/* 导入：dataURL 存进 imgs，题库里换成 img_xxx 引用 */
+async function unwindImgs(bank){
+  for(const q of bank.questions || []){
+    if(!Array.isArray(q.imgs) || !q.imgs.length){ if(q.imgs) delete q.imgs; continue; }
+    const arr = [];
+    for(const v of q.imgs){
+      if(typeof v !== "string" || !v) continue;
+      if(isInlineImg(v)){ const id = await IMGS.put(v); if(id) arr.push(id); }
+      else arr.push(v);               // 已经是 img_xxx，原样保留
+    }
+    if(arr.length) q.imgs = arr; else delete q.imgs;
+  }
+}
 /* importFiles 在 V4 引擎区（支持 xlsx/csv/txt/json） */
-function exportBank(){
+async function exportBank(){
   if(!S.bank) return;
-  download(JSON.stringify(cleanBank(S.bank), null, 1), (S.bank.name||"题库")+".json");
-  toast("已导出当前题库");
+  const nb = await inlineImgs(cleanBank(S.bank));
+  await saveText(JSON.stringify(nb, null, 1),
+    (S.bank.name||"题库")+".json", "application/json");
 }
 async function exportAll(){
   const list = await loadBankList();
   const banks = [];
-  for(const item of list){ const raw = await B.get(item.id); if(raw) banks.push(cleanBank(raw)); }
+  for(const item of list){
+    const raw = await B.get(item.id);
+    if(raw) banks.push(await inlineImgs(cleanBank(raw)));
+  }
   if(!banks.length){ toast("没有题库"); return; }
-  download(JSON.stringify({name:"题库合集", banks}, null, 1), "题库合集.json");
-  toast("已导出 "+banks.length+" 个题库");
+  await saveText(JSON.stringify({name:"题库合集", banks}, null, 1), "题库合集.json", "application/json");
 }
 function cleanBank(bank){
   const out = {};
@@ -1247,13 +1824,284 @@ function cleanBank(bank){
   });
   return out;
 }
-function download(text, name){
-  const blob = new Blob([text], {type:"application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = String(name).replace(/[\\/:*?"<>|]/g,"_");
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+/* ---------- 存文件：安卓原生桥优先，浏览器下载兜底 ---------- */
+/* WebView 不认 <a download>，所以在 APK 里必须交给 Java 写 MediaStore。
+   Java 侧保存完会回调 window.__saved(ok, msg)。 */
+function nativeSave(){ return (window.QuizNative && typeof window.QuizNative.saveFile === "function") ? window.QuizNative : null; }
+let SAVE_CB = null;
+window.__saved = function(ok, msg){
+  const f = SAVE_CB; SAVE_CB = null;
+  if(f) f(!!ok, msg || "");
+};
+function blobToBase64(blob){
+  return new Promise((res, rej)=>{
+    const fr = new FileReader();
+    fr.onload = ()=>{ const s = String(fr.result || ""); res(s.slice(s.indexOf(",")+1)); };
+    fr.onerror = ()=>rej(fr.error || new Error("读取文件失败"));
+    fr.readAsDataURL(blob);
+  });
+}
+let SAVING = false;
+function safeName(name){
+  return String(name || "导出文件").replace(/[\\/:*?"<>|]/g, "_").slice(0, 96);
+}
+async function saveBlob(blob, name){
+  name = safeName(name);
+  if(SAVING){ toast("上一份还在保存，稍等一下"); return {ok:false, msg:"busy"}; }
+  SAVING = true;
+  try{ return await saveBlob0(blob, name); }
+  finally{ SAVING = false; }
+}
+async function saveBlob0(blob, name){
+  const nat = nativeSave();
+  if(nat){
+    try{
+      const b64 = await blobToBase64(blob);
+      const r = await new Promise(resolve=>{
+        const timer = setTimeout(()=>{ SAVE_CB = null; resolve({ok:false, msg:"写入超时"}); }, 20000);
+        SAVE_CB = (ok, msg)=>{ clearTimeout(timer); resolve({ok, msg}); };
+        try{ nat.saveFile(name, b64, blob.type || "application/octet-stream"); }
+        catch(e){ clearTimeout(timer); SAVE_CB = null; resolve({ok:false, msg:e.message || "调用失败"}); }
+      });
+      return r;
+    }catch(e){
+      return {ok:false, msg:e.message || "保存失败"};
+    }
+  }
+  /* 浏览器：插进 DOM 再点，Firefox / 部分国产浏览器才认 */
+  const ua = navigator.userAgent || "";
+  if(/MicroMessenger|QQ\/[0-9]|Weibo/i.test(ua)){
+    return {ok:false, msg:"微信/QQ 里不能存文件，点右上角「···」→ 用浏览器打开"};
+  }
+  try{
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name; a.rel = "noopener";
+    a.style.cssText = "position:fixed;left:-9999px;top:0";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 4000);
+    return {ok:true, msg:"browser"};
+  }catch(e){
+    return {ok:false, msg:e.message || "浏览器不支持"};
+  }
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  }catch(e2){ return false; }
+}
+async function saveText(text, name, type){
+  const blob = new Blob([text], {type: type || "text/plain;charset=utf-8"});
+  const r = await saveBlob(blob, name);
+  if(r.ok){
+    if(nativeSave()) toast("已保存到 " + r.msg, 3200);
+    else toast("已保存：" + safeName(name));
+  }else{
+    if(r.msg && r.msg.indexOf("浏览器打开") >= 0){ toast(r.msg, 3600); return r; }
+    const copied = await copyText(text);
+    toast(copied ? "存不了文件，内容已复制到剪贴板" : ("存不了文件：" + (r.msg || "未知原因")), 3200);
+  }
+  return r;
+}
+/* 旧调用点兼容 */
+function download(text, name){ return saveText(text, name); }
+function downloadBlob(blob, name){ return saveBlob(blob, name); }
+
+/* ---------- 生成 .docx：给用户一份照填就能导入的模板 ---------- */
+const CRC_T = (() => {
+  const t = new Uint32Array(256);
+  for(let n = 0; n < 256; n++){
+    let c = n;
+    for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(u8){
+  let c = 0xFFFFFFFF;
+  for(let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+/* 只用 store（不压缩）打包，docx 允许，省掉压缩器 */
+function zipStore(files){
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let off = 0;
+  for(const f of files){
+    const name = enc.encode(f.name);
+    const data = typeof f.data === "string" ? enc.encode(f.data) : f.data;
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + name.length);
+    const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, data.length, true);
+    dv.setUint32(22, data.length, true);
+    dv.setUint16(26, name.length, true);
+    lh.set(name, 30);
+    parts.push(lh, data);
+
+    const ch = new Uint8Array(46 + name.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true);
+    cv.setUint32(42, off, true);
+    ch.set(name, 46);
+    central.push(ch);
+    off += lh.length + data.length;
+  }
+  const cdSize = central.reduce((a, b) => a + b.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, off, true);
+  return new Blob(parts.concat(central, [eocd]), {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function docxBlob(paras){
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const body = paras.map(t => {
+    if(t === "") return "<w:p/>";
+    const bold = t.startsWith("!");
+    const note = t.startsWith("#");
+    const txt = bold ? t.slice(1) : t;              // # 要留着，导入时靠它认注释
+    let rpr = "";
+    if(bold) rpr = `<w:rPr><w:b/><w:sz w:val="28"/></w:rPr>`;
+    else if(note) rpr = `<w:rPr><w:color w:val="999999"/><w:sz w:val="18"/></w:rPr>`;
+    return `<w:p><w:r>${rpr}<w:t xml:space="preserve">${x(txt)}</w:t></w:r></w:p>`;
+  }).join("");
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>`;
+  const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+  const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+  const drels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:eastAsia="宋体" w:hAnsi="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault>
+<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+</w:styles>`;
+  return zipStore([
+    {name:"[Content_Types].xml", data:ct},
+    {name:"_rels/.rels", data:rels},
+    {name:"word/_rels/document.xml.rels", data:drels},
+    {name:"word/document.xml", data:doc},
+    {name:"word/styles.xml", data:styles}
+  ]);
+}
+const DOCX_SAMPLE = [
+  "# 题库模板 —— 照这个填，导入不会失败",
+  "# 灰色小字是说明，以 # 开头，导入时自动忽略，你不用删。",
+  "# 每条内容单独一段（按一次回车）。段落中间不要换行，否则会被拼错。",
+  "# 正文从下面的「第一章」开始，把每道题换成你自己的内容即可。",
+  "# 分组：写一行「分组：高等数学」，导入后自动放进这个组；不写就进「未分组」。",
+  "分组：高等数学",
+  "# 图片：用「插入 → 图片」放 png / jpg，导入时自动挂到对应题目下（Word 公式对象不行，改用截图）。",
+  "",
+  "!第一章 函数与极限",
+  "# 章节标题写「第X章 章名」，单独一行，后面的题自动归到这一章。",
+  "",
+  "一、单项选择题",
+  "1. 当 x→0 时，sin x 与 x 的关系是",
+  "A. 高阶无穷小",
+  "B. 低阶无穷小",
+  "C. 等价无穷小",
+  "D. 同阶但不等价",
+  "答案：C",
+  "解析：lim(sin x / x) = 1，故为等价无穷小。",
+  "",
+  "2. 下列函数在 x=0 处连续的有（多选）",
+  "A. sin x",
+  "B. 1/x",
+  "C. x²",
+  "D. tan x",
+  "答案：AC",
+  "解析：1/x 与 tan x 在 0 处无定义。",
+  "",
+  "二、判断题",
+  "# 判断题不写选项，只写题干和答案；答案可写 对/错 或 √/×。",
+  "3. 无穷小是一个非常小的数。",
+  "答案：错",
+  "解析：无穷小是极限为 0 的变量，不是数的大小概念。",
+  "",
+  "4. 闭区间上连续函数必有最大值。",
+  "答案：√",
+  "",
+  "三、填空题",
+  "# 填空：答案想认多种写法，就用竖线分开，如 答案：1/2|0.5|二分之一，填哪个都算对。",
+  "5. lim(x→0) (1-cos x)/x² = ＿＿＿。",
+  "答案：1/2|0.5|二分之一",
+  "",
+  "四、计算题",
+  "# 计算题、简答题不用写选项，答案写参考答案，解析写步骤。",
+  "6. 求极限 lim(x→2) (x²-4)/(x²-5x+6)。",
+  "答案：-4",
+  "解析：因式分解约去 (x-2)，得 (x+2)/(x-3) = 4/(-1) = -4。",
+  "",
+  "!第二章 导数与微分",
+  "7. 求 f(x)=1/x 在 x=2 处的导数。",
+  "答案：-1/4",
+  "解析：f'(x) = -1/x²，代入 x=2 得 -1/4。",
+  "",
+  "# ---- 写完之后 ----",
+  "# 1) 另存为 .docx（不是 .doc）",
+  "# 2) 回到 App：题库 → 导入文件 → 选这份文件",
+  "# 3) 看预览里的题量、题型、缺答案数，数字对了再点「确认导入」"
+];
+async function saveDocxTemplate(){
+  let blob;
+  try{ blob = docxBlob(DOCX_SAMPLE); }
+  catch(e){ toast("生成模板失败，改用「复制模板文字」"); return; }
+  const r = await saveBlob(blob, "题库模板.docx");
+  if(r.ok){
+    toast(nativeSave() ? "已存到 手机「下载/刷题器/题库模板.docx」" : "模板已保存，照着填即可");
+  }else{
+    toast("存不了文件，改用「复制模板文字」");
+  }
+}
+/* 手机浏览器 / 安卓 WebView 里存 docx 未必成功，给一份能粘的纯文本 */
+function docxTemplateText(){
+  return DOCX_SAMPLE.map(l => l.startsWith("!") ? l.slice(1) : l).join("\n");
+}
+async function copyDocxTemplate(){
+  const t = docxTemplateText();
+  try{ await navigator.clipboard.writeText(t); toast("已复制，粘到 Word 里另存为 .docx"); return; }
+  catch(e){}
+  const ta = document.createElement("textarea");
+  ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); toast("已复制，粘到 Word 里另存为 .docx"); }
+  catch(e2){ alert("复制失败，请手动长按选择"); }
+  ta.remove();
 }
 
 /* ---------- 题库列表 / 面板 ---------- */
@@ -1271,7 +2119,8 @@ async function loadBankList(){
       hasAudio: !!(b.audios && Object.keys(b.audios).length)
     });
   }
-  out.sort((a,b)=>(a.subject||"~").localeCompare(b.subject||"~") || a.name.localeCompare(b.name,"zh"));
+  /* 已分组的排前面，未分组沉底（"\uffff" 在 zh 排序里最后） */
+  out.sort((a,b)=>(a.subject||"\uffff").localeCompare(b.subject||"\uffff","zh") || a.name.localeCompare(b.name,"zh"));
   return out;
 }
 async function useBank(id){
@@ -1279,6 +2128,7 @@ async function useBank(id){
   if(!raw){ toast("题库读取失败"); return; }
   S.bankId = id; S.bank = normalizeBank(raw);
   S.qi = 0; S.sel = {}; S.graded = {}; S.paperDone = false; S.tElapsed = 0;
+  S.list = null; S.peek = {};
   const p = bankProg(id);
   for(const qid in p){
     const r = p[qid];
@@ -1295,6 +2145,15 @@ async function useBank(id){
 /* ---------- 面板 ---------- */
 function openBankSheet(){ document.getElementById("sheet").classList.add("show"); renderBankSheet(); }
 function closeSheet(){ document.getElementById("sheet").classList.remove("show"); }
+function pickFile(){
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = ".json,.xlsx,.csv,.txt,.docx,.doc,application/json,text/csv,text/plain,"
+    + "application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword";
+  inp.multiple = true;
+  inp.onchange = ()=>importFiles([...inp.files]);
+  inp.click();
+}
 
 async function renderBankSheet(){
   const list = await loadBankList();
@@ -1305,13 +2164,14 @@ async function renderBankSheet(){
       <button class="mini pri" id="impZip">导入 ZIP</button>
       <button class="mini" id="impFile">导入文件</button>
       <button class="mini" id="impPaste">粘贴导入</button>
-      <button class="mini" id="tplBtn">格式模板</button>
+      <button class="mini" id="tplBtn">格式说明</button>
       <button class="mini" id="bindAll">绑定音频</button>
       <button class="mini" id="examBtn">组卷</button>
     </div>
     <div class="bar" style="margin-bottom:6px">
       <button class="mini" id="expCur" ${S.bank?'':'disabled'}>导出当前</button>
       <button class="mini" id="expAll">导出全部</button>
+      <button class="mini" id="grpBtn">整理分组</button>
       <span class="grow"></span>
       <span class="filelist" style="margin:0">${list.length} 个题库</span>
     </div>`;
@@ -1334,20 +2194,30 @@ async function renderBankSheet(){
       <div class="acts" style="justify-content:center"><button class="btn pri" id="demoBtn">载入示例题库</button></div></div>`;
   }else{
     let grp = null;
+    const gcnt = {};
+    list.forEach(b => { const g = b.subject || ""; gcnt[g] = (gcnt[g] || 0) + 1; });
     for(const b of list){
       const g = b.subject || "未分组";
-      if(g !== grp){ grp = g; h += `<div class="grp">${esc(g)}</div>`; }
+      if(g !== grp){
+        grp = g;
+        h += `<div class="grp">${esc(g)}<b> · ${gcnt[b.subject || ""]} 套</b></div>`;
+      }
       h += `<div class="bank ${b.id===S.bankId?'cur':''}">
         <div class="nm"><b>${esc(b.name)}</b><span>${b.count} 题${b.hasAudio?" · 含音频":""}</span></div>
         <button class="mini ${b.id===S.bankId?'':'pri'}" data-use="${esc(b.id)}">${b.id===S.bankId?'当前':'打开'}</button>
+        <button class="mini" data-grp="${esc(b.id)}">组</button>
         <button class="mini" data-del="${esc(b.id)}">删</button>
       </div>`;
     }
   }
 
   h += `<div class="filelist" style="margin-top:14px;line-height:1.75">
-    支持：单选、多选、判断、填空、名词解释、简答、辨析、材料、论述。<br>
-    题库与音频只存在本机，不联网、不上传。换设备请用「导出全部」带走。
+    Word（.docx）可以直接导入，但<b>必须按格式写</b>：<button class="lnk" id="docxHelp">格式要求 / 下载模板</button><br>
+    其余格式：xlsx / csv / txt / json，也可以整个 ZIP 一起导入（题目 + 音频）。<br>
+    题型：单选、多选、判断、填空、名词解释、简答、辨析、材料、论述。<br>
+    <b>公式 / 图表</b>：题目卡上点「配图」，选图或拍照即可，导出时图片一起带走。<br>
+    题库与音频只存在本机，不联网、不上传。换设备请用「导出全部」带走。<br>
+    ${nativeSave() ? '导出位置：手机「文件管理」→ 内部存储 → <b>Download/刷题器</b>。' : '导出的文件在浏览器默认下载目录。'}
   </div>`;
 
   const box = document.getElementById("sheetBox");
@@ -1360,23 +2230,24 @@ async function renderBankSheet(){
     inp.onchange = ()=>{ if(inp.files[0]) importZip(inp.files[0]); };
     inp.click();
   };
-  document.getElementById("impFile").onclick = ()=>{
-    const inp = document.createElement("input");
-    inp.type = "file"; inp.accept = ".json,.xlsx,.csv,.txt,application/json,text/csv,text/plain"; inp.multiple = true;
-    inp.onchange = ()=>importFiles([...inp.files]);
-    inp.click();
-  };
+  document.getElementById("impFile").onclick = pickFile;
   document.getElementById("impPaste").onclick = ()=>pasteDialog();
   document.getElementById("tplBtn").onclick = ()=>showTemplate();
+  const dh = document.getElementById("docxHelp");
+  if(dh) dh.onclick = openDocxHelp;
   document.getElementById("bindAll").onclick = pickAudio;
   document.getElementById("examBtn").onclick = ()=>{ closeSheet(); openExamSheet(); };
   document.getElementById("expCur").onclick = exportBank;
   document.getElementById("expAll").onclick = exportAll;
+  document.getElementById("grpBtn").onclick = openGroupSheet;
   const demo = document.getElementById("demoBtn");
   if(demo) demo.onclick = ()=>{ closeSheet(); loadDemo(); };
 
   box.querySelectorAll("[data-use]").forEach(el=>{
     el.onclick = async ()=>{ await useBank(el.dataset.use); closeSheet(); };
+  });
+  box.querySelectorAll("[data-grp]").forEach(el=>{
+    el.onclick = ()=>editGroup(el.dataset.grp);
   });
   box.querySelectorAll("[data-del]").forEach(el=>{
     el.onclick = async ()=>{
@@ -1391,27 +2262,284 @@ async function renderBankSheet(){
   });
 }
 
+/* ---------- 分组 ----------
+   subject 就是分组名，只当标签用：不搬题、不删题，列表里同组的排在一起。
+   来源三条：题库自带 subject / 文档里写「分组：xxx」/ 导入时或导入后手动指定。
+*/
+const GROUP_RULES = [
+  [/(无机.{0,6}分析化学|分析化学)/, "无机及分析化学"],
+  [/有机化学/, "有机化学"],
+  [/物理化学/, "物理化学"],
+  [/大学化学|普通化学|化学原理/, "大学化学"],
+  [/高等数学|高数/, "高等数学"],
+  [/线性代数/, "线性代数"],
+  [/概率论|概率统计/, "概率论与数理统计"],
+  [/大学物理|普通物理/, "大学物理"],
+  [/CET[\s-]*4|英语四级|四级真题/i, "大学英语四级"],
+  [/CET[\s-]*6|英语六级|六级真题/i, "大学英语六级"],
+  [/马克思|马原/, "马克思主义基本原理"],
+  [/毛泽东|毛概|毛中特/, "毛泽东思想概论"],
+  [/近现代史|史纲/, "中国近现代史纲要"],
+  [/思想道德|思修/, "思想道德与法治"],
+  [/习近平|新时代/, "习近平新时代中国特色社会主义思想概论"],
+  [/C语言|C\s*语言/, "C 语言程序设计"],
+  [/python/i, "Python 程序设计"],
+  [/数据结构/, "数据结构"],
+  [/电路|电工/, "电路与电子技术"],
+  [/工程制图|机械制图/, "工程制图"],
+  [/生物化学|生化/, "生物化学"]
+];
+function suggestGroup(name){
+  const s = String(name || "");
+  for(const [re, g] of GROUP_RULES){ if(re.test(s)) return g; }
+  const t = s.replace(/\.(docx?|pdf|txt|json|xlsx?|csv|zip)$/i, "")
+    .replace(/[（(\[【][^）)\]】]*[）)\]】]/g, " ")
+    .replace(/第[一二三四五六七八九十百\d]+[章节套卷部篇][^\s]*/g, " ")
+    .replace(/\d+\s*[题道]/g, " ")
+    .replace(/[_\-—–·|｜]+/g, " ")
+    .replace(/(题库|试题|真题|试卷|练习册?|习题|作业|复习|期末|期中|冲刺|重点|强化|精讲|解析|答案|分章版?|完整版?|电子版?|大一|上册?|下册?)/g, " ")
+    .replace(/\s+/g, " ").trim();
+  const first = (t.split(" ").filter(Boolean)[0] || "").replace(/^\d+/, "").trim();
+  return first.length >= 2 ? first.slice(0, 12) : "";
+}
+/* 猜出来的组名先跟已有组对一下，避免「大学英语四级」和「大学英语四级 · 听力」裂成两个 */
+function bestGroup(name, groups){
+  const s = suggestGroup(name);
+  if(!s) return "";
+  const hit = (groups || []).find(g => g === s || g.indexOf(s) >= 0 || s.indexOf(g) >= 0);
+  return hit || s;
+}
+const GROUP_LINE = /^(?:分组|科目|课程|学科|归类|分册)\s*[:：]\s*(.{1,40})$/;
+/* docx / txt 头部写「分组：高等数学」，取出来并删掉这一行，免得被当成题干 */
+function pickGroupLine(lines){
+  const n = Math.min(lines.length, 30);
+  for(let i = 0; i < n; i++){
+    const m = String(lines[i] == null ? "" : lines[i]).trim().match(GROUP_LINE);
+    if(m){ lines.splice(i, 1); return m[1].trim(); }
+  }
+  return "";
+}
+async function allGroups(){
+  const list = await loadBankList();
+  return [...new Set(list.map(b => b.subject).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh"));
+}
+async function editGroup(id){
+  const b = await B.get(id);
+  if(!b){ toast("题库读取失败"); return; }
+  const gs = await allGroups();
+  const box = document.getElementById("sheetBox");
+  box.innerHTML = `<h3>归组<span class="grow"></span><button class="mini" id="gBack">返回</button></h3>
+    <div class="filelist">${esc(b.name || "题库")} · ${(b.questions || []).length} 题</div>
+    <div class="sechead">放到哪一组</div>
+    <input class="inp" id="gInp" value="${esc(b.subject || "")}" placeholder="留空 = 未分组" maxlength="40">
+    <div class="chips" style="margin-top:9px;flex-wrap:wrap;max-height:110px;overflow:auto">
+      ${gs.map(g => `<button data-g="${esc(g)}">${esc(g)}</button>`).join("")}
+      <button data-g="">未分组</button>
+    </div>
+    <div class="filelist">组只是一层标签，不搬题也不删题；同组的题库在列表里排在一起。</div>
+    <div class="acts" style="margin-top:14px">
+      <button class="btn pri" id="gOk">保存</button>
+      <button class="btn" id="gNo">取消</button>
+    </div>`;
+  document.getElementById("gBack").onclick = renderBankSheet;
+  document.getElementById("gNo").onclick = renderBankSheet;
+  box.querySelectorAll("[data-g]").forEach(el => {
+    el.onclick = ()=>{ document.getElementById("gInp").value = el.dataset.g; };
+  });
+  document.getElementById("gOk").onclick = async ()=>{
+    const v = document.getElementById("gInp").value.trim().slice(0, 40);
+    const raw = await B.get(id);
+    if(!raw){ toast("题库读取失败"); return; }
+    raw.subject = v;
+    await B.set(id, raw);
+    if(S.bankId === id){ S.bank.subject = v; paintHeader(); }
+    await renderBankSheet();
+    toast(v ? "已归到「" + v + "」" : "已移出分组");
+  };
+}
+async function openGroupSheet(){
+  const list = await loadBankList();
+  const gs = [...new Set(list.map(b => b.subject).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh"));
+  const todo = list.filter(b => !b.subject);
+  const box = document.getElementById("sheetBox");
+  if(!todo.length){
+    box.innerHTML = `<h3>整理分组<span class="grow"></span><button class="mini" id="gBack">返回</button></h3>
+      <div class="filelist">${list.length} 个题库都已经归组了。<br>要改某一个，点列表里那行的「组」。</div>`;
+    document.getElementById("gBack").onclick = renderBankSheet;
+    return;
+  }
+  const rows = todo.map(b => `<div class="growrow">
+      <div class="g1">${esc(b.name)}</div>
+      <input class="inp" data-gg="${esc(b.id)}" value="${esc(bestGroup(b.name, gs))}" placeholder="留空" maxlength="40">
+    </div>`).join("");
+  box.innerHTML = `<h3>整理分组<span class="grow"></span><button class="mini" id="gBack">返回</button></h3>
+    <div class="filelist">有 <b>${todo.length}</b> 个题库还没归组。下面是按题库名猜的，<b>改完再保存</b>；留空就不分组。已经分好的 ${list.length - todo.length} 个不动。</div>
+    <div class="sechead">猜的分组（可改）</div>
+    ${rows}
+    ${gs.length ? `<div class="filelist">已有的组：${gs.map(esc).join(" · ")}</div>` : ""}
+    <div class="acts" style="margin-top:14px">
+      <button class="btn pri" id="gAll">保存这 ${todo.length} 个</button>
+      <button class="btn" id="gNo">取消</button>
+    </div>`;
+  document.getElementById("gBack").onclick = renderBankSheet;
+  document.getElementById("gNo").onclick = renderBankSheet;
+  document.getElementById("gAll").onclick = async ()=>{
+    const els = [...box.querySelectorAll("[data-gg]")];
+    let n = 0;
+    for(const el of els){
+      const v = el.value.trim().slice(0, 40);
+      if(!v) continue;
+      const raw = await B.get(el.dataset.gg);
+      if(!raw) continue;
+      raw.subject = v;
+      await B.set(el.dataset.gg, raw);
+      if(S.bankId === el.dataset.gg){ S.bank.subject = v; paintHeader(); }
+      n++;
+    }
+    await renderBankSheet();
+    toast(n ? "已归组 " + n + " 个" : "没有填分组");
+  };
+}
+
 function pasteDialog(){
   const box = document.getElementById("sheetBox");
   box.innerHTML = `<h3>粘贴导入<span class="grow"></span><button class="mini" id="back">返回</button></h3>
-    <div class="filelist">把 AI 生成的题库 JSON 整段粘进来，或从微信复制过来。支持单个题库，也支持 <code>{"banks":[…​]}</code> 合集。</div>
-    <textarea id="pasteBox" placeholder='{"name":"示例题库","questions":[{"stem":"题干","options":["A","B"],"answer":"A"}]}'></textarea>
+    <div class="filelist">整段粘进来就行，<b>不限字数</b>，粘多少导多少。<br>
+      两种都认：① JSON 题库（含 <code>{"banks":[…]}</code> 合集）；② 纯文本题目（<code>1. 题干 / A. 选项 / 答案：B</code>）。</div>
+    <textarea id="pasteBox" style="min-height:46vh;font-size:13px" placeholder='{"name":"示例题库","questions":[{"stem":"题干","options":["A","B"],"answer":"A"}]}
+—— 或者直接粘题目文本 ——
+1. 中国近代史的起点是
+A. 虎门销烟
+B. 鸦片战争
+答案：B'></textarea>
+    <div class="noteMeta"><span id="pasteCnt">0 字 · 0 行</span><span style="flex:1"></span><span>会自动判断是 JSON 还是纯文本</span></div>
     <div class="bar" style="margin-top:10px">
       <button class="mini pri" id="doPaste">导入</button>
+      <button class="mini" id="pasteClip">读剪贴板</button>
       <button class="mini" id="tpl2">看格式模板</button>
     </div>`;
   document.getElementById("back").onclick = renderBankSheet;
   document.getElementById("tpl2").onclick = showTemplate;
-  document.getElementById("doPaste").onclick = async ()=>{
-    const t = document.getElementById("pasteBox").value.trim();
-    if(!t){ toast("先粘贴内容"); return; }
+  const pa = document.getElementById("pasteBox");
+  const cnt = ()=>{
+    const v = pa.value;
+    const el = document.getElementById("pasteCnt");
+    if(el) el.textContent = v.length.toLocaleString() + " 字 · " + (v ? v.split("\n").length : 0) + " 行";
+  };
+  pa.oninput = cnt;
+  pa.onpaste = ()=>setTimeout(cnt, 0);
+  cnt();
+  document.getElementById("pasteClip").onclick = async ()=>{
     try{
-      const r = await importJSON(t, "粘贴题库");
-      toast(r.added? "导入 "+r.added+" 个题库" : (r.skipped? "这些都已在题库里":"没有可导入的题目"));
+      const t = await navigator.clipboard.readText();
+      if(!t){ toast("剪贴板是空的"); return; }
+      pa.value = t; cnt(); toast("已读入 " + t.length.toLocaleString() + " 字");
+    }catch(e){ toast("读不了剪贴板，长按输入框选「粘贴」", 3200); pa.focus(); }
+  };
+  document.getElementById("doPaste").onclick = async ()=>{
+    const t = pa.value.trim();
+    if(!t){ toast("先粘贴内容"); return; }
+    const isJson = /^[\[{]/.test(t);
+    try{
+      toast("正在解析 " + t.length.toLocaleString() + " 字…", 12000);
+      if(isJson){
+        const r = await importJSON(t, "粘贴题库");
+        toast(r.added? "导入 "+r.added+" 个题库" : (r.skipped? "这些都已在题库里":"没有可导入的题目"));
+      }else{
+        const bank = txtToBank(t, "粘贴题库");
+        await B.set(bankIdOf(bank.name), bank);
+        toast("导入 " + bank.questions.length + " 题");
+      }
       const list = await loadBankList();
       if(list.length && !S.bankId) await useBank(list[0].id);
       await renderBankSheet();
     }catch(e){ alert(e.message); }
+  };
+}
+
+/* ---------- 给 AI 的填题契约 ----------
+   AI 最容易犯的三个错：改 chapters、ch 凭感觉写、把章节标题当题。
+   所以这里不是"参考模板"，是"只能填、不能改"的骨架。
+*/
+function aiContract(){
+  const chs = (S.bank && S.bank.chapters) ? S.bank.chapters : null;
+  let shell, chNote;
+  if(chs && Object.keys(chs).length){
+    const keys = Object.keys(chs);
+    const obj = {name: S.bank.name || "题库名", chapters: {}};
+    keys.forEach(k => { obj.chapters[k] = chs[k]; });
+    obj.questions = [{
+      num: 1, ch: Number(keys[0]) || 1, type: "单项选择题",
+      stem: "", options: ["", "", "", ""], answer: "", explain: ""
+    }];
+    shell = JSON.stringify(obj, null, 2);
+    chNote = "上面这份骨架的 chapters 一共 " + keys.length + " 章，是最终要用的分章方案，不要增删、不要合并。";
+  }else{
+    shell = JSON.stringify({
+      name: "题库名",
+      chapters: {"1": "第一章 章名", "2": "第二章 章名"},
+      questions: [{
+        num: 1, ch: 1, type: "单项选择题",
+        stem: "", options: ["", "", "", ""], answer: "", explain: ""
+      }]
+    }, null, 2);
+    chNote = "先确定分章方案，把每一章的名字写进 chapters，再按章填题。不要等填完再补 chapters。";
+  }
+  return `【任务】把题目填进下面这份 JSON。只输出完整 JSON，不要解释、不要 markdown 代码围栏。
+
+【不能动的部分】
+1. chapters 的键和值一个字都不能改——它是这份题库的章节目录。
+2. 每道题的 ch 必须是 chapters 里已有的键，不能写 0，不能自己另编号。
+3. 章节标题（"一、"、"第X章 XXX"）不是题目，不要给它编号，也不要为它新建一条 question。
+${chNote}
+
+【字段】
+必填：num  ch  type  stem  answer
+选填：id  options  explain  level  core  tag  material  audios  audio
+
+type 只能取这九个之一：
+单项选择题 / 多项选择题 / 判断题 / 填空题 / 名词解释 / 简答题 / 辨析题 / 材料分析题 / 论述题
+
+【取值规则】
+· num：整数，从 1 开始连续，不跳号、不重号
+· options：只写选项内容，不要带 "A." "B." 前缀；单选、多选必须有
+· answer：单选写一个字母 "B"；多选连写 "ACD"；判断写 "对" 或 "错"
+· 主观题（名词解释/简答/辨析/材料/论述）：answer 给数组，一项一段
+· 填空题：多种写法用竖线隔开，如 "鸦片战争|第一次鸦片战争"；多个空用数组，一空一项
+· explain：解析单独写，不要塞进 answer
+
+【输出前自检，四条都要过】
+1. chapters 的键数量 = 实际章数，每章至少一道题
+2. 所有题的 ch 都在 chapters 里
+3. num 从 1 到 N 连续无重复
+4. 每道题都有非空 answer
+
+任何一条不满足，先修好再输出。
+
+【骨架】
+${shell}`;
+}
+function showAiContract(){
+  const box = document.getElementById("sheetBox");
+  box.innerHTML = `<h3>让 AI 填题<span class="grow"></span><button class="mini" id="back">返回</button></h3>
+    <div class="filelist" style="margin-bottom:8px">
+      这段说明 + 当前题库的 chapters 一起发给 AI。它要是改了 chapters、把 ch 写错、或把章节标题当成题，导入时会被当场指出来。
+    </div>
+    <textarea id="aiText" style="min-height:52vh;font-size:12px">${esc(aiContract())}</textarea>
+    <div class="bar" style="margin-top:10px">
+      <button class="mini pri" id="copyAi">复制全部</button>
+      <button class="mini" id="saveAi">存为 txt</button>
+    </div>
+    <div class="filelist" style="line-height:1.7;margin-top:10px;color:#5A5044">
+      骨架里的 chapters 是从你当前打开的题库取的，章名、章数都是现成的。AI 只管往 questions 里填。
+    </div>`;
+  document.getElementById("back").onclick = showTemplate;
+  document.getElementById("copyAi").onclick = async ()=>{
+    if(await copyText(aiContract())) toast("已复制，粘给 AI 就行");
+    else toast("复制失败，长按输入框手动全选");
+  };
+  document.getElementById("saveAi").onclick = async ()=>{
+    await saveText(aiContract(), "给AI的填题说明.txt");
   };
 }
 
@@ -1421,8 +2549,10 @@ function showTemplate(){
     <div class="filelist" style="margin-bottom:8px">六种题型各一例。把这段连同你的要求一起丢给 AI，让它按格式输出即可。</div>
     <textarea id="tplText" style="min-height:60vh" readonly>${esc(TEMPLATE)}</textarea>
     <div class="bar" style="margin-top:10px">
-      <button class="mini pri" id="copyTpl">复制模板</button>
+      <button class="mini pri" id="toAi">交给 AI 填</button>
+      <button class="mini" id="copyTpl">复制模板</button>
       <button class="mini" id="saveTpl">存为文件</button>
+      <button class="mini" id="toDocx">Word 怎么填</button>
     </div>
     <div class="filelist" style="line-height:1.8;margin-top:10px">
       <b>最少只要两个字段</b>：<code>stem</code>（题干）+ <code>answer</code>（答案）。<br>
@@ -1430,8 +2560,31 @@ function showTemplate(){
       多选题答案写 <code>"AC"</code> 或 <code>["A","C"]</code>；<br>
       主观题答案给数组 = 每项一段；<br>
       听力题加 <code>audios</code> 与每题 <code>audio</code> 时间轴（可后补）。
+    </div>
+    <div class="filelist" style="line-height:1.8;margin-top:8px">
+      <b>填空题：一句话多个答案都算对</b><br>
+      <code>"type":"填空题", "answer":"鸦片战争|第一次鸦片战争"</code> —— 用竖线分开，写哪个都判对。<br>
+      多个空：<code>"answer":["民族独立","人民解放"]</code>，一空一项，空格从左到右排。<br>
+      还想再放宽（比如允许写「五个」）：<code>"accept":["5","五","五个"]</code>，答案显示不变，判分更宽。<br>
+      <span style="color:#5A5044">判分前会统一去掉空格、标点，全角转半角，英文不分大小写。</span>
+    </div>
+    <div class="filelist" style="line-height:1.8;margin-top:8px">
+      <b>公式 / 图表怎么放</b><br>
+      数学公式、几何图、手写推导这类，别硬塞进 JSON（base64 一长串，AI 也写不对）。<br>
+      导入后打开那道题，点操作条上的 <b>「配图」</b> → 从相册选或直接拍照，App 自动压缩存好；<br>
+      导出题库时图片会跟着一起打包，换设备导进去还在。<br>
+      也可以在题干里写 <code>![](...)</code> 内联图片，但只建议放网络图片地址。<br>
+      <span style="color:#3E6B4F">Word 里用「插入 → 图片」放的 png / jpg，导入时会自动抽出来挂到对应题目下</span>，不用再手动加。<br>
+      只有 EMF / WMF 矢量（老式公式对象）读不出，那几张用上面的「配图」补。
+    </div>
+    <div class="filelist" style="line-height:1.8;margin-top:8px;border-left:3px solid #B9A98D;padding-left:10px">
+      <b>分章是硬要求，不是装饰</b><br>
+      <code>chapters</code> 是这份题库的章节目录，每道题的 <code>ch</code> 必须落在里面。<br>
+      少了它，整本书会挤成「第 1 部分」，刷题时就没有章节可筛。<br>
+      让 AI 补题时，点上面的 <b>「交给 AI 填」</b>，把现成的 chapters + 自检清单一起发给它——章节名它改不了。
     </div>`;
   document.getElementById("back").onclick = renderBankSheet;
+  document.getElementById("toDocx").onclick = openDocxHelp;
   document.getElementById("copyTpl").onclick = async ()=>{
     const t = document.getElementById("tplText").value;
     try{ await navigator.clipboard.writeText(t); toast("已复制"); }
@@ -1441,8 +2594,99 @@ function showTemplate(){
     }
   };
   document.getElementById("saveTpl").onclick = ()=>{
-    download(TEMPLATE, "题库模板.json"); toast("已保存");
+    saveText(TEMPLATE, "题库模板.json", "application/json");
   };
+  const toAi = document.getElementById("toAi");
+  if(toAi) toAi.onclick = showAiContract;
+}
+
+/* Word 导入的格式要求：与其猜，不如给一份能直接填的 docx */
+function openDocxHelp(){
+  const box = document.getElementById("sheetBox");
+  box.innerHTML = `<h3>Word 导入格式<span class="grow"></span><button class="mini" id="backD">返回</button></h3>
+    <div class="dtip">
+      <b>一句话：Word 导入只能认「有规律的文本」。</b>
+      排版再漂亮，只要段落没有规律，就读不出题。最稳的办法是下载模板，把内容填进去。
+    </div>
+    <div class="acts" style="margin:12px 0">
+      <button class="btn pri" id="dlTpl">下载题库模板.docx</button>
+      <button class="btn" id="cpTpl">复制模板文字</button>
+    </div>
+    <div class="hint" style="text-align:left;margin:0 0 6px">手机上下载失败就点「复制模板文字」，粘到 WPS / Word 里，另存为 .docx。</div>
+
+    <div class="sechead">能读的两种写法</div>
+
+    <div class="dtpl">
+      <div class="dtpl-h">① 普通题目（每段一行，题号 + 选项 + 答案）</div>
+      <pre>第一章 函数与极限
+
+一、单项选择题
+1. 当 x→0 时，sin x 与 x 的关系是
+A. 高阶无穷小
+B. 低阶无穷小
+C. 等价无穷小
+D. 同阶但不等价
+答案：C
+解析：lim(sin x / x) = 1。
+
+2. 下列函数在 x=0 处连续的有（多选）
+A. sin x
+B. 1/x
+C. x²
+答案：AC</pre>
+    </div>
+
+    <div class="dtpl">
+      <div class="dtpl-h">② 讲义型（题号 + 星级，答案集中写在后面一节）</div>
+      <pre>1.7 自测题
+C1  ★  求极限 lim(x→2) (x²-4)/(x²-5x+6)。　期末必考
+K1  ★  无穷小是一个非常小的数。
+
+1.8 答案与详细解析
+C1　答案　-4
+解析　因式分解约去 (x-2)。
+K1　答案　×
+解析　无穷小是极限为 0 的变量。</pre>
+    </div>
+
+    <div class="sechead">三条铁律</div>
+    <div class="filelist" style="line-height:1.85">
+      1. <b>一行一件事</b>。题干、每个选项、答案、解析各占一段；段落中间不要用回车断行，否则会被拼错。<br>
+      2. <b>答案必须单独成行</b>，写成 <code>答案：A</code> / <code>答案：对</code> / <code>答案：-4</code>。写在题干里的答案读不出来。<br>
+      3. <b>题号必须连续</b>，用 <code>1.</code> <code>2.</code> 或 <code>C1</code> <code>K1</code>。没有题号的行会被当成上一题的续行。
+    </div>
+
+    <div class="sechead">填空题：写成白名单，多种写法都算对</div>
+    <div class="filelist" style="line-height:1.85">
+      答案行用竖线把所有可接受写法分开：<br>
+      <code>答案：鸦片战争|第一次鸦片战争</code> —— 学生写哪个都判对。<br>
+      空格、标点、全角半角、英文大小写，判分时都会自动抹平，不用再补「1840 」这种带空格的写法。<br>
+      <b>多个空</b>建议改用 JSON（一个空一项），Word 里一行答案分不清第几空。
+    </div>
+
+    <div class="sechead">读不出来的情况</div>
+    <div class="filelist" style="line-height:1.8">
+      · <b>.doc 旧格式</b>：用 Word / WPS「另存为」.docx<br>
+      · <b>整份是图片 / 扫描件</b>：读不出文字，需要先 OCR<br>
+      · <b>Word 公式编辑器对象（OMML）</b>：那不是图片，是数学标记，读出来会丢。想要公式留形，用截图贴进 Word<br>
+      · <b>插入的 png / jpg 图片</b>：<b style="color:#3E6B4F">能自动读出来</b>，挂到所在那道题下面<br>
+      · <b>EMF / WMF 矢量图</b>（老版公式 3.0 对象）：浏览器解不了，这几张导入后点「配图」补<br>
+      · <b>用表格排版</b>：单元格能读，但会拼成一行，容易错位<br>
+      · <b>答案写在括号里</b>，如 <code>（C）</code>：认不出，请改成单独一行
+    </div>
+
+    <div class="acts" style="margin-top:14px">
+      <button class="btn" id="dlTpl2">下载模板</button>
+      <button class="btn" id="cpTpl2">复制模板文字</button>
+      <button class="btn pri" id="goImp">直接导入我的文档</button>
+    </div>
+    <div class="hint" style="text-align:left;margin-top:8px">导入后会先出预览，显示题量、题型分布和「缺答案」数量。数字不对就说明格式没对上，别急着点确认。</div>`;
+  document.getElementById("backD").onclick = renderBankSheet;
+  document.getElementById("dlTpl").onclick = saveDocxTemplate;
+  document.getElementById("dlTpl2").onclick = saveDocxTemplate;
+  document.getElementById("cpTpl").onclick = copyDocxTemplate;
+  document.getElementById("cpTpl2").onclick = copyDocxTemplate;
+  document.getElementById("goImp").onclick = () => { renderBankSheet(); setTimeout(pickFile, 60); };
 }
 
 /* ---------- 示例题库 ---------- */
@@ -1520,8 +2764,12 @@ function nextDue(){
   return min === Infinity ? null : min;
 }
 
-/* --- 筛选（替代 curList） --- */
-function curList(){
+/* --- 筛选 ---
+   两层：matchList() 按筛选实时算；curList() 返回「进入本次列表时锁定的快照」。
+   快照的作用：做题过程中答对/看答案，题目不会突然从列表里消失、页码不会错位。
+   只有改筛选、换题库、点「按筛选重排」才重建。
+*/
+function matchList(){
   if(!S.bank) return [];
   const p = bankProg(S.bankId);
   let arr = S.bank.questions.filter(q => {
@@ -1534,6 +2782,7 @@ function curList(){
     if(S.filter.status === "bad") return r.ok === false;
     if(S.filter.status === "half") return r.ok === "half";
     if(S.filter.status === "star") return !!r.star;
+    if(S.filter.status === "note") return noteHas(r);
     if(S.filter.status === "new") return !r.n;
     return true;
   });
@@ -1543,20 +2792,63 @@ function curList(){
   }
   return arr;
 }
+function curList(){
+  if(!S.bank) return [];
+  if(!S.list){
+    S.list = matchList().map(q => q.id);
+  }
+  const map = {};
+  S.bank.questions.forEach(q => { map[q.id] = q; });
+  let arr = S.list.map(id => map[id]).filter(Boolean);
+  // 快照失效（换题库、题目被删）→ 重建
+  if(!arr.length && S.bank.questions.length){
+    S.list = matchList().map(q => q.id);
+    arr = S.list.map(id => map[id]).filter(Boolean);
+  }
+  return arr;
+}
+/* 重建快照，尽量停在原来那道题上 */
+function rebuildList(keepId){
+  const cur = keepId || (S.list && S.list[S.qi]) || null;
+  S.list = matchList().map(q => q.id);
+  const i = cur ? S.list.indexOf(cur) : -1;
+  S.qi = i >= 0 ? i : Math.min(S.qi, Math.max(0, S.list.length - 1));
+}
 
 /* --- 题目操作条 --- */
+function noteHas(r){ return !!(r.note && String(r.note).trim()) || !!(r.noteImgs && r.noteImgs.length); }
+/* 可删的缩略图条（笔记图用） */
+function thumbBar(list, delAttr){
+  const arr = (Array.isArray(list) ? list : []).filter(Boolean);
+  if(!arr.length) return "";
+  return `<div class="qimgs thumb">` + arr.map((id, i)=>`<div style="position:relative">
+      <img class="qimg" ${isInlineImg(id) ? `src="${esc(id)}"` : `data-iid="${esc(id)}"`} alt="">
+      <button class="mini" data-${delAttr}="${i}" title="删除这张"
+        style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;padding:0;border-radius:50%;background:rgba(140,47,38,.92);color:#fff;border:0;font-size:12px;line-height:1">×</button>
+    </div>`).join("") + `</div>`;
+}
 function opsHTML(q){
   const r = rec(q.id);
+  const nImg = (q.imgs || []).length;
+  const nNoteImg = (r.noteImgs || []).length;
   return `<div class="mk" style="margin-top:11px;gap:7px">
     <button class="mini ${r.star ? "pri" : ""}" id="starBtn">${r.star ? "★ 已收藏" : "☆ 收藏"}</button>
     <button class="mini" id="stuBtn">${r.stu ? "取消斩题" : "斩题"}</button>
-    <button class="mini" id="noteBtn">笔记${r.note ? " ●" : ""}</button>
+    <button class="mini ${noteHas(r) ? "pri" : ""}" id="noteBtn">笔记${noteHas(r) ? " ●" : ""}</button>
+    <button class="mini" id="imgBtn">配图${nImg ? " " + nImg : ""}</button>
     <span class="grow"></span>
     ${r.n ? `<span style="font-size:11px;color:#9C8E7C">做过 ${r.n} 次${r.ivl ? " · 间隔 " + r.ivl + " 天" : ""}</span>` : ``}
   </div>
-  ${r.note && S.noteOpen !== q.id ? `<div class="noteBox">${esc(r.note)}</div>` : ``}
+  ${noteHas(r) && S.noteOpen !== q.id ? `<div class="noteBox">${r.note ? rich(r.note) : ""}${thumbBar(r.noteImgs, "nodel")}</div>` : ``}
   ${S.noteOpen === q.id ? `<div class="noteWrap">
-      <textarea id="noteTa" placeholder="写点什么：易错点、口诀、老师的说法…">${esc(r.note || "")}</textarea>
+      <textarea id="noteTa" placeholder="易错点、口诀、老师的说法…想写多长写多长">${esc(S.noteDraft ? S.noteDraft.text : (r.note || ""))}</textarea>
+      <div class="noteMeta">
+        <span id="noteCnt">${(S.noteDraft ? S.noteDraft.text : (r.note || "")).length} 字</span>
+        <span style="flex:1"></span>
+        <span style="font-size:11px">${nNoteImg ? nNoteImg + " 张图" : ""}</span>
+        <button class="mini" id="noteImg">＋ 插图</button>
+      </div>
+      ${thumbBar(S.noteDraft ? S.noteDraft.imgs : r.noteImgs, "delNoteImg")}
       <div class="acts" style="margin-top:6px"><button class="mini pri" id="noteSave">保存</button><button class="mini" id="noteCancel">取消</button></div>
     </div>` : ``}`;
 }
@@ -1567,17 +2859,77 @@ function bindOps(q){
   if(stu) stu.onclick = ()=>{
     const v = !rec(q.id).stu;
     patchRec(q.id, {stu: v});
-    const n = modeList().length;
-    if(S.qi >= n) S.qi = Math.max(0, n - 1);
-    stopAudioSoft(); render();
+    rebuildList();                    // 斩掉就移出列表，恢复就回到列表
+    handoffAudio(curList()[S.qi]); render();
     toast(v ? "已斩，之后不再出现在练习里" : "已恢复");
   };
   const nb = document.getElementById("noteBtn");
-  if(nb) nb.onclick = ()=>{ S.noteOpen = S.noteOpen === q.id ? null : q.id; render(); const t = document.getElementById("noteTa"); if(t) t.focus(); };
+  if(nb) nb.onclick = ()=>{
+    if(S.noteOpen === q.id){ S.noteOpen = null; S.noteDraft = null; }
+    else{
+      const r = rec(q.id);
+      S.noteOpen = q.id;
+      S.noteDraft = {text: r.note || "", imgs: (r.noteImgs || []).slice(), _old: (r.noteImgs || []).slice()};
+    }
+    render();
+    const t = document.getElementById("noteTa");
+    if(t) t.focus();
+  };
+  const ib = document.getElementById("imgBtn");
+  if(ib) ib.onclick = ()=>openImgSheet(q);
+
+  const ta = document.getElementById("noteTa");
+  if(ta){
+    const grow = ()=>{
+      ta.style.height = "auto";
+      ta.style.height = Math.min(Math.max(ta.scrollHeight, 130), Math.round(window.innerHeight * 0.46)) + "px";
+    };
+    grow(); ta.oninput = ()=>{
+      if(!S.noteDraft) S.noteDraft = {text: "", imgs: (rec(q.id).noteImgs || []).slice()};
+      S.noteDraft.text = ta.value;
+      const c = document.getElementById("noteCnt");
+      if(c) c.textContent = ta.value.length + " 字";
+      grow();
+    };
+  }
+  const ni = document.getElementById("noteImg");
+  if(ni) ni.onclick = ()=>{
+    const cur = document.getElementById("noteTa");
+    if(!S.noteDraft) S.noteDraft = {text: cur ? cur.value : "", imgs: (rec(q.id).noteImgs || []).slice(), _old: (rec(q.id).noteImgs || []).slice()};
+    if(cur) S.noteDraft.text = cur.value;
+    pickImages((ids)=>{
+      S.noteDraft.imgs = (S.noteDraft.imgs || []).concat(ids);
+      render();
+      setTimeout(()=>hydrateImgs(document.getElementById("main")), 0);
+    });
+  };
+  document.querySelectorAll("[data-delNoteImg]").forEach(el=>{
+    el.onclick = ()=>{
+      const i = Number(el.dataset.delnoteimg);
+      if(!S.noteDraft) return;
+      S.noteDraft.imgs.splice(i, 1);
+      render();
+    };
+  });
   const save = document.getElementById("noteSave");
-  if(save) save.onclick = ()=>{ const t = document.getElementById("noteTa"); patchRec(q.id, {note: t.value.trim()}); S.noteOpen = null; render(); toast("笔记已保存"); };
+  if(save) save.onclick = ()=>{
+    const t = document.getElementById("noteTa");
+    const d = S.noteDraft || {};
+    const imgs = (d.imgs || []).slice();
+    patchRec(q.id, {note: (t ? t.value : (d.text || "")).trim(), noteImgs: imgs});
+    S.noteOpen = null; S.noteDraft = null;
+    render();
+    toast("笔记已保存" + (imgs.length ? "（含 " + imgs.length + " 张图）" : ""));
+  };
   const cancel = document.getElementById("noteCancel");
-  if(cancel) cancel.onclick = ()=>{ S.noteOpen = null; render(); };
+  if(cancel) cancel.onclick = ()=>{
+    if(S.noteDraft && S.noteDraft.imgs){
+      const keep = S.noteDraft._old || [];
+      S.noteDraft.imgs.filter(x => !keep.includes(x)).forEach(id => IMGS.del(id));  // 没保存的新图删掉，不留垃圾
+    }
+    S.noteOpen = null; S.noteDraft = null;
+    render();
+  };
 }
 
 /* --- 背题模式 --- */
@@ -1602,8 +2954,9 @@ function renderRecite(){
     const mt = String(q.material).replace(/^\s*材料\s*[：:]\s*/, "");
     h += `<div class="mat"><div class="ml">材料</div>${mt.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
   }
-  if(q.stem) h += `<div class="stem">${esc(q.stem)}</div>`;
+  if(q.stem) h += `<div class="stem">${rich(q.stem)}</div>`;
   else h += `<div class="stem blank">本题只印选项，问题在音频中读出</div>`;
+  h += imgsHTML(q.imgs);
   if(q._t !== "text" && q.options.length){
     h += `<div class="opts">` + q.options.map((o, i) => {
       const on = keys.includes(LETTERS[i]);
@@ -1620,15 +2973,16 @@ function renderRecite(){
   h += `</div>`;
   h += opsHTML(q);
   h += `</div>`;
-  h += `<div class="filters" style="margin-top:12px">${filterChipsHTML()}</div>`;
   document.getElementById("main").innerHTML = h;
   nav.innerHTML = `<button class="btn" id="prev">上一题</button>
-    <span class="pos">${S.qi + 1} / ${list.length}</span>
+    <button class="posbtn" id="gridBtn" title="题目总览">${S.qi + 1} / ${list.length}</button>
     <button class="btn pri" id="next">下一题</button>
     <span class="grow"></span>
     <span class="pos">今日 ${todayDone()}</span>`;
   document.getElementById("prev").onclick = () => go(-1);
   document.getElementById("next").onclick = () => go(1);
+  const gb2 = document.getElementById("gridBtn");
+  if(gb2) gb2.onclick = openGrid;
   document.querySelectorAll(".self button").forEach(el => {
     el.onclick = () => { srs(q.id, Number(el.dataset.v)); go(1); toast("已安排下次复习"); };
   });
@@ -1677,7 +3031,8 @@ function renderReview(){
   if(q.audio) h += playerHTML();
   h += `<div class="card" id="revCard">
     <div class="revHide" id="revFront">
-      <div class="stem">${esc(q.stem || "（听力题，先听音频）")}</div>
+      <div class="stem">${rich(q.stem || "（听力题，先听音频）")}</div>
+      ${imgsHTML(q.imgs)}
       ${q._t !== "text" && q.options.length ? `<div class="opts">` + q.options.map((o, i) =>
         `<div class="opt"><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></div>`).join("") + `</div>` : ``}
       <div class="acts"><button class="btn pri" id="reveal">想好了，看答案</button></div>
@@ -1790,20 +3145,19 @@ function renderStats(){
       const b = byCh[k];
       lines.push(`- ${k}：${b.d}/${b.n}，${b.d ? Math.round((b.o + b.h * 0.5) / b.d * 100) : 0}%`);
     });
-    download(lines.join("\n"), (S.bank.name || "题库") + "-学习报告.md");
-    toast("报告已导出");
+    saveText(lines.join("\n"), (S.bank.name || "题库") + "-学习报告.md", "text/markdown;charset=utf-8");
   };
 }
 
 /* --- 筛选条（练习/背题/空态/筛选面板共用） --- */
-const ST_LABEL = {all:"", undone:"未做", bad:"错题", half:"半对", star:"收藏", new:"没复习过", stu:"已斩"};
+const ST_LABEL = {all:"", undone:"未做", bad:"错题", half:"半对", star:"收藏", note:"有笔记", new:"没复习过", stu:"已斩"};
 function filterChipsHTML(pfx){
   const p = pfx || "";
   const chs = S.bank.chapters || {};
   const ORDER = ["单选", "多选", "判断", "填空", "名词解释", "辨析", "简答", "材料分析", "论述"];
   const types = [...new Set(S.bank.questions.map(qLabel))]
     .sort((a, b) => { const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
-  const st = [["all","全部"],["undone","未做"],["bad","错题"],["half","半对"],["star","收藏"],["new","没复习过"],["stu","已斩"]];
+  const st = [["all","全部"],["undone","未做"],["bad","错题"],["half","半对"],["star","收藏"],["note","有笔记"],["new","没复习过"],["stu","已斩"]];
   return `<div class="chips" id="${p}chChips">
     <button data-ch="all" class="${S.filter.ch == null ? "on" : ""}">全部章节</button>
     ${Object.keys(chs).map(k => `<button data-ch="${k}" class="${String(S.filter.ch) === k ? "on" : ""}">${esc(shortCh(chs[k]))}</button>`).join("")}
@@ -1834,6 +3188,7 @@ function resetFilters(){
 /* 改筛选 → 重绘主区（面板开着时同步重绘面板） */
 function applyFilter(mut){
   mut();
+  S.list = null;      // 筛选变了，重排列表
   S.qi = 0;
   render();
   paintHeader();
@@ -1916,6 +3271,61 @@ function bindEmpty(){
   const o = document.getElementById("openFilter2");
   if(o) o.onclick = openFilterSheet;
   bindFilterChips(document.getElementById("main"));
+}
+
+/* 题目总览：题号网格，点一下就跳过去 */
+function openGrid(){
+  const list = curList();
+  if(!list.length){ toast("当前没有题目"); return; }
+  const p = bankProg(S.bankId);
+  const bits = activeFilters();
+  const cell = (q, i) => {
+    const r = p[q.id] || {};
+    let cls = "qcell";
+    if(r.stu) cls += " stu";
+    else if(r.ok === true) cls += " ok";
+    else if(r.ok === false) cls += " bad";
+    else if(r.ok === "half") cls += " half";
+    else if(r.seen) cls += " seen";
+    if(i === S.qi) cls += " cur";
+    return `<button class="${cls}" data-i="${i}" title="第 ${q.num} 题 · ${esc(qLabel(q))}">${i+1}${r.star ? "<i>★</i>" : ""}</button>`;
+  };
+  const done = list.filter(q => { const r = p[q.id] || {}; return r.ok === true || r.ok === false || r.ok === "half"; }).length;
+  const box = document.getElementById("sheetBox");
+  box.innerHTML = `<h3>题目总览<span class="grow"></span><button class="mini" id="closeG" aria-label="关闭">✕</button></h3>
+    <div class="hint" style="text-align:left;margin:0 0 8px">
+      ${bits.length ? `<b style="color:var(--accent)">${esc(bits.join(" · "))}</b>` : "全部"} · 共 ${list.length} 题 · 已作答 ${done}
+    </div>
+    <div class="glegend">
+      <span><i class="gdot ok"></i>对</span>
+      <span><i class="gdot bad"></i>错</span>
+      <span><i class="gdot half"></i>半对</span>
+      <span><i class="gdot seen"></i>看过答案</span>
+      <span><i class="gdot"></i>未做</span>
+    </div>
+    <div class="qgrid" id="qgrid">${list.map(cell).join("")}</div>
+    <div class="acts" style="margin-top:14px">
+      <button class="btn" id="regrid">按当前筛选重排</button>
+      <button class="btn pri" id="closeG2">返回题目</button>
+    </div>
+    <div class="hint" style="text-align:left;margin-top:8px">做题时列表不会缩短，答完一题的题号还在原位；想让「未做」把已答的移出去，点「按当前筛选重排」。</div>`;
+  document.getElementById("sheet").classList.add("show");
+  document.getElementById("closeG").onclick = closeSheet;
+  document.getElementById("closeG2").onclick = closeSheet;
+  document.getElementById("regrid").onclick = () => {
+    const cur = list[S.qi] && list[S.qi].id;
+    rebuildList(cur);
+    closeSheet(); render(); toast("已按当前筛选重排");
+  };
+  box.querySelectorAll("#qgrid button").forEach(el => {
+    el.onclick = () => {
+      const i = Number(el.dataset.i);
+      closeSheet();
+      S.qi = i; handoffAudio(list[i]); render(); window.scrollTo({top:0});
+    };
+  });
+  const cur = box.querySelector(".qcell.cur");
+  if(cur) setTimeout(() => { try{ cur.scrollIntoView({block:"center"}); }catch(e){} }, 30);
 }
 
 /* ================= 整卷 / 组卷 ================= */
@@ -2020,20 +3430,20 @@ function examResult(){
     if(q._t === "text"){ subj++; return; }
     full += w;
     const m = S.sel[q.id];
-    if(!m){ blank++; b.blank++; return; }
+    if(!ansFilled(m)){ blank++; b.blank++; return; }
     if(isRight(q, m)){ got += w; b.ok++; b.score += w; } else wrong++;
   });
   return {full, got, blank, wrong, subj, byType, n: qs.length};
 }
 function handinPaper(){
   const qs = paperQs();
-  const answered = qs.filter(q => S.sel[q.id]).length;
+  const answered = qs.filter(q => ansFilled(S.sel[q.id])).length;
   if(!answered){ toast("还没作答"); return; }
   if(!confirm(`交卷？已答 ${answered} / ${qs.length} 题。`)) return;
   S.paperDone = true;
   const p = bankProg(S.bankId);
   qs.forEach(q => {
-    if(q._t === "text" || !S.sel[q.id]) return;
+    if(q._t === "text" || !ansFilled(S.sel[q.id])) return;
     const ok = isRight(q, S.sel[q.id]);
     const r = p[q.id] || {};
     const n = (r.n || 0) + 1;
@@ -2048,7 +3458,7 @@ function handinPaper(){
 function renderPaper(){
   const qs = paperQs();
   const res = examResult();
-  const answered = qs.filter(q => S.sel[q.id]).length;
+  const answered = qs.filter(q => ansFilled(S.sel[q.id])).length;
   let h = "";
 
   if(S.paperDone){
@@ -2059,7 +3469,7 @@ function renderPaper(){
       <div class="rollist">${qs.map((q, i) => {
         if(q._t === "text") return `<b class="half">${i + 1}</b>`;
         const m = S.sel[q.id];
-        return `<b class="${!m ? "" : (isRight(q, m) ? "ok" : "bad")}">${i + 1}</b>`;
+        return `<b class="${!ansFilled(m) ? "" : (isRight(q, m) ? "ok" : "bad")}">${i + 1}</b>`;
       }).join("")}</div>
       ${res.subj ? `<div class="sub" style="margin-top:8px">另有 ${res.subj} 道主观题不计入客观分，答案在下方，可去「练习」逐题自评</div>` : ``}
       <div class="acts" style="justify-content:center;margin-top:12px">
@@ -2086,7 +3496,7 @@ function renderPaper(){
     </div>
     <div class="agrid" id="agrid" style="display:none">${qs.map((q, i) => {
       const m = S.sel[q.id];
-      return `<a href="#q-${q.id}" class="${m ? "done" : ""}" data-a="${q.id}">${i + 1}</a>`;
+      return `<a href="#q-${q.id}" class="${ansFilled(m) ? "done" : ""}" data-a="${q.id}">${i + 1}</a>`;
     }).join("")}</div>`;
   }
 
@@ -2101,9 +3511,10 @@ function renderPaper(){
       const mt = String(q.material).replace(/^\s*材料\s*[：:]\s*/, "");
       h += `<div class="mat" style="margin-bottom:8px"><div class="ml">材料</div>${mt.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
     }
-    if(q.stem) h += `<div class="stem" style="font-size:15px;font-weight:600;margin:0 0 6px">${esc(q.stem)}</div>`;
+    if(q.stem) h += `<div class="stem" style="font-size:15px;font-weight:600;margin:0 0 6px">${rich(q.stem)}</div>`;
+    h += imgsHTML(q.imgs);
     if(q._t !== "text" && q.options.length){
-      h += `<div class="opts" style="margin-top:7px">` + q.options.map((o, i) => {
+      h += `<div class="opts${q._t === "judge" ? " jd" : ""}" style="margin-top:7px">` + q.options.map((o, i) => {
         const k = LETTERS[i];
         let cls = "opt";
         if(show){
@@ -2113,10 +3524,24 @@ function renderPaper(){
           else if(isAns) cls += " right";
           else if(chosen) cls += " wrong";
         }else if(String(mine).includes(k)) cls += " sel";
-        return `<button class="${cls}" data-q="${q.id}" data-k="${k}" style="padding:7px 10px;font-size:14px"><span class="k">${k}</span><span>${esc(o)}</span></button>`;
+        const kk = q._t === "judge" ? (k === "A" ? "✓" : "✗") : k;
+        return `<button class="${cls}" data-q="${q.id}" data-k="${k}" style="padding:7px 10px;font-size:14px"><span class="k">${kk}</span><span>${esc(o)}</span></button>`;
       }).join("") + `</div>`;
     }
-    if(show && q._t === "text") h += `<div class="ans" style="margin-top:8px">${ansText(q).map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+    if(q._t === "blank"){
+      const slots = blankSlots(q);
+      const raw = S.sel[q.id];
+      const cur = Array.isArray(raw) ? raw : [];
+      h += `<div class="blankWrap">` + slots.map((s, i)=>{
+        const v = cur[i] == null ? "" : cur[i];
+        return `<div class="blankRow">
+          ${slots.length > 1 ? `<span class="bn">${i+1}</span>` : ``}
+          <input class="blankIn" data-pb="${esc(q.id)}" data-b="${i}" value="${esc(v)}" ${show ? "disabled" : ""}
+            placeholder="${slots.length > 1 ? "第 " + (i+1) + " 空" : "填在这里"}" autocomplete="off">
+        </div>`;
+      }).join("") + `</div>`;
+    }
+    if(show && (q._t === "text" || q._t === "blank")) h += `<div class="ans" style="margin-top:8px">${ansText(q).map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
     if(show && q.explain && q._t !== "text") h += `<p style="font-size:13px;color:#5A5044;margin:7px 0 0">${esc(q.explain)}</p>`;
     h += `</div>`;
   });
@@ -2148,7 +3573,7 @@ function renderPaper(){
       const p = bankProg(S.bankId); p[qid] = Object.assign(p[qid] || {}, {a: S.sel[qid]});
       saveProg();
       const dn = document.getElementById("dn");
-      if(dn) dn.textContent = qs.filter(x => S.sel[x.id]).length;
+      if(dn) dn.textContent = qs.filter(x => ansFilled(S.sel[x.id])).length;
       el.closest(".opts").querySelectorAll(".opt").forEach(x => x.classList.remove("sel"));
       String(S.sel[qid]).split("").forEach(kk => {
         const b = el.closest(".opts").querySelector(`.opt[data-k="${kk}"]`);
@@ -2156,6 +3581,24 @@ function renderPaper(){
       });
       const ag = document.querySelector(`.agrid a[data-a="${qid}"]`);
       if(ag) ag.classList.toggle("done", !!S.sel[qid]);
+    };
+  });
+
+  /* 整卷里的填空：边打边存，答题卡同步点亮 */
+  document.querySelectorAll(".blankIn[data-pb]").forEach(el => {
+    el.oninput = () => {
+      if(S.paperDone) return;
+      const qid = el.dataset.pb, i = Number(el.dataset.b);
+      const arr = Array.isArray(S.sel[qid]) ? S.sel[qid].slice() : [];
+      arr[i] = el.value;
+      S.sel[qid] = arr;
+      const p = bankProg(S.bankId); p[qid] = Object.assign(p[qid] || {}, {a: arr});
+      saveProg();
+      const done = ansFilled(arr);
+      const dn = document.getElementById("dn");
+      if(dn) dn.textContent = qs.filter(x => ansFilled(S.sel[x.id])).length;
+      const ag = document.querySelector(`.agrid a[data-a="${qid}"]`);
+      if(ag) ag.classList.toggle("done", done);
     };
   });
 
@@ -2362,19 +3805,40 @@ function rowsToBank(rows, name){
   new Set(qs.map(q => q.ch)).forEach(c => { if(!chapName[c]) chapName[c] = "第" + c + "章"; });
   return normalizeBank({name: name || "表格题库", chapters: chapName, questions: qs});
 }
+/* docx 里抽出来的图，挂到当前这道题上 */
+function attachImg(q, idx){
+  const d = DOCX_IMGS[idx];
+  if(!d || !q) return;
+  (q.imgs = q.imgs || []).push(d);
+}
 function txtToBank(text, name){
   const lines = String(text).replace(/\r/g, "").split("\n");
-  const qs = []; let cur = null, ch = 0; const chapName = {};
-  const push = () => { if(cur && (cur.stem || (cur.options && cur.options.length))) qs.push(cur); cur = null; };
+  const subj = pickGroupLine(lines);            // 头部的「分组：xxx」
+  const qs = []; let cur = null, ch = 0, group = ""; const chapName = {};
+  const push = () => {
+    if(cur && (cur.stem || (cur.options && cur.options.length))) qs.push(cur);
+    cur = null;
+  };
   for(const raw of lines){
+    const mk = imgMarkOf(raw);
+    if(mk !== null){ if(cur) attachImg(cur, +mk); continue; }
     let line = raw.trim();
     if(!line) continue;
+    if(line.startsWith("#")) continue;              // # 开头是注释，模板里的说明行用这个
     if(/^第[一二三四五六七八九十\d]+[章节部分]/.test(line) && line.length < 40 && !/答案|解析/.test(line)){
-      ch++; chapName[ch] = line; continue;
+      push();
+      ch++; chapName[ch] = line; group = ""; continue;
+    }
+    /* 分组标题：一、选择题 / 二、填空题 —— 当题型线索，不当题目 */
+    const gm = line.match(/^[一二三四五六七八九十]+\s*[、.．]\s*(\S.{0,13})$/);
+    if(gm && !/[。？！?]$/.test(line) && !/答案|解析/.test(line)){
+      group = gm[1].replace(/[（(].*?[）)]/g, "").trim();
+      push();
+      continue;
     }
     const qm = line.match(/^(\d{1,3})\s*[.、．)）]\s*(.+)$/);
-    if(qm){ push(); cur = {num: +qm[1], stem: qm[2], options: [], answer: "", explain: "", ch}; continue; }
-    if(!cur){ cur = {num: qs.length + 1, stem: line, options: [], answer: "", explain: "", ch}; continue; }
+    if(qm){ push(); cur = {num: +qm[1], stem: qm[2], options: [], answer: "", explain: "", ch, group}; continue; }
+    if(!cur){ cur = {num: qs.length + 1, stem: line, options: [], answer: "", explain: "", ch, group}; continue; }
     const om = line.match(/^([A-H])\s*[.、．)）:：]\s*(.*)$/);
     if(om){ cur.options.push(om[2]); continue; }
     const am = line.match(/^(?:答案|正确答案|参考答案)\s*[:：]?\s*(.*)$/);
@@ -2388,48 +3852,432 @@ function txtToBank(text, name){
   push();
   if(!qs.length) throw new Error("没有识别出题目，检查是否每道题都以「1. 」开头");
   const out = qs.map(q => {
-    const item = {type: mapType("", q.options.length > 0, q.answer), stem: q.stem, answer: q.answer, explain: q.explain, ch: q.ch};
+    let t = mapType(q.group, q.options.length > 0, q.answer);
+    if(t === "单项选择题" && String(q.answer).replace(/[^A-Ha-h]/g, "").length > 1) t = "多项选择题";
+    const item = {type: t, stem: q.stem, answer: q.answer, explain: q.explain, ch: q.ch};
     if(q.options.length) item.options = q.options;
+    if(q.imgs && q.imgs.length) item.imgs = q.imgs;
     return item;
   });
   new Set(out.map(q => q.ch)).forEach(c => { if(!chapName[c]) chapName[c] = "第" + c + "章"; });
-  return normalizeBank({name: name || "文本题库", chapters: chapName, questions: out});
+  return normalizeBank({name: name || "文本题库", subject: subj, chapters: chapName, questions: out});
+}
+
+/* ---------- Word（.docx）：读正文，再决定用哪种解析 ---------- */
+const W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const MC_NS = "http://schemas.openxmlformats.org/markup-compatibility/2006";
+const R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+/* ---------- docx 里的图片 ----------
+   docx 是个 zip：图在 word/media/ 下，正文里用 r:embed="rId5" 引用，
+   word/_rels/document.xml.rels 把 rId 映射到 media 路径。照着这条链取即可。
+   取不出的只有两类：EMF/WMF 矢量（老公式对象，浏览器没有解码器）和 OMML 公式标记（不是图）。
+*/
+const IMG_MARK = "\u0001IMG:";
+let DOCX_IMGS = [], DOCX_IMG_SKIP = 0;
+function imgMarkOf(line){
+  const s = String(line == null ? "" : line);
+  return s.slice(0, IMG_MARK.length) === IMG_MARK ? s.slice(IMG_MARK.length) : null;
+}
+function docxParaRIds(el){
+  const out = [];
+  const walk = (n) => {
+    const kids = n.childNodes || [];
+    for(let i = 0; i < kids.length; i++){
+      const c = kids[i];
+      if(c.nodeType !== 1) continue;
+      if(c.namespaceURI === MC_NS && c.localName === "Fallback") continue;  // 兼容副本，跳过防重复
+      let v = null;
+      try{
+        v = c.getAttributeNS(R_NS, "embed") || "";
+        if(!v){
+          const rid = c.getAttributeNS(R_NS, "id") || "";
+          if(/^rId/i.test(rid)) v = rid;                                    // v:imagedata 走 r:id
+        }
+      }catch(e){}
+      if(v && out[out.length - 1] !== v) out.push(v);
+      walk(c);
+    }
+  };
+  walk(el);
+  return out;
+}
+async function docxImgRels(file, ents){
+  const e = ents.filter(x => /(^|\/)word\/_rels\/document\.xml\.rels$/i.test(x.name))[0];
+  const map = {};
+  if(!e) return map;
+  let xml = "";
+  try{ xml = await (await entryBlob(file, e)).text(); }catch(err){ return map; }
+  const re = /<Relationship\b[^>]*\/?>/g;
+  let m;
+  while((m = re.exec(xml))){
+    const tag = m[0];
+    const id = (tag.match(/\bId="([^"]+)"/) || [])[1];
+    const tg = (tag.match(/\bTarget="([^"]+)"/) || [])[1];
+    const ty = (tag.match(/\bType="([^"]+)"/) || [])[1] || "";
+    if(!id || !tg || !/\/image$/i.test(ty)) continue;
+    let p = tg;
+    try{ p = decodeURIComponent(tg); }catch(err){}
+    p = p.replace(/\\/g, "/").replace(/^\.\//, "").replace(/^\/+/, "");
+    if(!/^word\//i.test(p)) p = "word/" + p;
+    map[id] = p;
+  }
+  return map;
+}
+function docxEntry(ents, path){
+  const low = String(path).replace(/^\.\//, "").toLowerCase();
+  return ents.filter(x => String(x.name).replace(/^\.\//, "").toLowerCase() === low)[0] || null;
+}
+async function docxImgData(file, ents, path){
+  const ext = (String(path).match(/\.([a-z0-9]{2,4})$/i) || [])[1];
+  if(!ext) return null;
+  if(!/^(png|jpe?g|gif|webp|bmp)$/i.test(ext)) return null;   // emf/wmf/tif 浏览器解不了
+  const e = docxEntry(ents, path);
+  if(!e) return null;
+  const blob = await entryBlob(file, e);
+  if(!blob || !blob.size) return null;
+  const type = "image/" + (ext.toLowerCase() === "jpg" ? "jpeg" : ext.toLowerCase());
+  const f = new File([blob], "docximg." + ext, {type});
+  return await compressImage(f);          // 统一缩到长边 1500、转 webp
+}
+function docxFlat(s){
+  return String(s).replace(/^[\s\u3000\u00a0]+/, "").replace(/[\s\u3000\u00a0]+$/, "");
+}
+function docxNodeText(n){
+  let out = "";
+  const kids = n.childNodes || [];
+  for(let i = 0; i < kids.length; i++){
+    const c = kids[i];
+    if(c.nodeType !== 1) continue;
+    const ns = c.namespaceURI, ln = c.localName;
+    if(ns === MC_NS && ln === "Fallback") continue;          // 兼容副本，跳过防重复
+    if(ns === W_NS){
+      if(ln === "t"){ out += (c.textContent || ""); continue; }
+      if(ln === "tab"){ out += "\t"; continue; }
+      if(ln === "br" || ln === "cr"){ out += "\n"; continue; }
+      if(ln === "delText" || ln === "instrText") continue;    // 修订删除、域代码
+    }
+    out += docxNodeText(c);
+  }
+  return out;
+}
+function docxLines(body){
+  const lines = [];
+  const walk = (parent) => {
+    const kids = parent.childNodes || [];
+    for(let i = 0; i < kids.length; i++){
+      const el = kids[i];
+      if(el.nodeType !== 1) continue;
+      const ns = el.namespaceURI, ln = el.localName;
+      if(ns === MC_NS && ln === "Fallback") continue;
+      if(ln === "p"){
+        const t = docxFlat(docxNodeText(el));
+        if(t) lines.push(t);
+        const rids = docxParaRIds(el);
+        for(const id of rids) lines.push(IMG_MARK + id);
+        continue;
+      }
+      if(ln === "tbl"){
+        const rows = el.getElementsByTagNameNS(W_NS, "tr");
+        for(let r = 0; r < rows.length; r++){
+          const cells = rows[r].getElementsByTagNameNS(W_NS, "tc");
+          const parts = [];
+          for(let c = 0; c < cells.length; c++){
+            const t = docxFlat(docxNodeText(cells[c]).replace(/\n+/g, " / ").replace(/\t+/g, " "));
+            if(t) parts.push(t);
+          }
+          if(parts.length) lines.push(parts.join(" | "));
+        }
+        continue;
+      }
+      if(ln === "sdt" || ln === "sdtContent" || ln === "txbxContent" || ln === "body") walk(el);
+    }
+  };
+  walk(body);
+  return lines;
+}
+async function docxToLines(file){
+  const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  if(head[0] === 0xD0 && head[1] === 0xCF && head[2] === 0x11 && head[3] === 0xE0)
+    throw new Error("这是 Word 97-2003 的 .doc 旧格式，用 Word / WPS 打开后「另存为」.docx 再导入");
+  const ents = await zipEntries(file);
+  const e = ents.filter(x => /(^|\/)word\/document\.xml$/i.test(x.name))[0];
+  if(!e) throw new Error("这不是 docx：包里没有 word/document.xml。若是 .doc，请另存为 .docx");
+  const xml = await (await entryBlob(file, e)).text();
+  if(typeof DOMParser !== "function") throw new Error("这个内核不支持解析 docx，请改用网页版导入");
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  if(!doc || doc.getElementsByTagName("parsererror").length)
+    throw new Error("docx 正文 XML 解不开，用 Word 另存一份再试");
+  const body = doc.getElementsByTagNameNS(W_NS, "body")[0] || doc.documentElement;
+  const lines = docxLines(body);
+  if(!lines.length) throw new Error("docx 里没有文字（可能整份是图片或扫描件）");
+  if(!lines.some(l => imgMarkOf(l) === null))
+    throw new Error("这份 docx 全是图片、没有文字；先用 OCR 转成文字再导入");
+
+  /* 把 rId 换成真正的图：压成 webp 存进 DOCX_IMGS，正文里只留索引 */
+  DOCX_IMGS = []; DOCX_IMG_SKIP = 0;
+  if(lines.some(l => imgMarkOf(l) !== null)){
+    const rels = await docxImgRels(file, ents);
+    const cache = {};
+    for(let i = 0; i < lines.length; i++){
+      const rid = imgMarkOf(lines[i]);
+      if(rid === null) continue;
+      const path = rels[rid];
+      let data = null;
+      if(path){
+        if(cache[path] === undefined){
+          try{ cache[path] = await docxImgData(file, ents, path); }catch(e){ cache[path] = null; }
+        }
+        data = cache[path];
+      }
+      if(data){ lines[i] = IMG_MARK + DOCX_IMGS.length; DOCX_IMGS.push(data); }
+      else { lines[i] = ""; DOCX_IMG_SKIP++; }
+    }
+  }
+  return lines.filter(l => l !== "");
+}
+
+/* 讲义型：题号 + 星级的写法，如「C1  ★★  求极限 …」「K3  ★  判断…」 */
+function looksLikeLecture(lines){
+  let n = 0;
+  for(let i = 0; i < lines.length; i++){
+    if(/^[A-Z]\d{1,3}[\s\u3000]+[★☆]/.test(lines[i]) && ++n >= 4) return true;
+  }
+  return false;
+}
+function lectureToBank(lines, name){
+  const items = [], byKey = {}, pos = {};
+  const chap = {};
+  let ch = 0, cur = null, inAns = false, pending = 0;
+  const hasChapterTag = lines.some(l => /^CHAPTER\s*0*\d+/i.test(l));
+
+  const newChap = (label) => {
+    ch++;
+    const t = String(label || "")
+      .replace(/^CHAPTER\s*0*\d+\s*/i, "")
+      .replace(/^[｜|]\s*/, "")
+      .trim();
+    chap[ch] = (t || ("第" + ch + "章")).slice(0, 32);
+    pending = ch;
+  };
+
+  for(const raw of lines){
+    const mk = imgMarkOf(raw);
+    if(mk !== null){ if(cur) attachImg(cur, +mk); continue; }
+    const line = docxFlat(raw);
+    if(!line || line.startsWith("#")) continue;
+
+    /* 章节名补齐：CHAPTER 行的下一行若是短标题，接到章名后面 */
+    if(pending){
+      if(line.length <= 16 && !/[｜|0-9]/.test(line) && !/^[A-Za-z]\d/.test(line) && !/答案|解析|题/.test(line))
+        chap[pending] = (chap[pending] + " " + line).slice(0, 32);
+      pending = 0;
+    }
+
+    /* 章节标题：CHAPTER 01 ｜ 第一章 */
+    const cm = line.match(/^CHAPTER\s*0*(\d+)/i);
+    if(cm && line.length <= 40){
+      newChap(line);
+      cur = null; inAns = false;
+      continue;
+    }
+    if(!hasChapterTag && line.length <= 20 && /^第[一二三四五六七八九十\d]+章/.test(line)){
+      newChap(line.replace(/^第[一二三四五六七八九十\d]+章\s*/, ""));
+      cur = null; inAns = false;
+      continue;
+    }
+    /* 小节标题（1.9 本章复盘）：退出答案区 */
+    if(/^\d+(\.\d+)?[\s\u3000]+/.test(line) && /复盘|附录|答案与|索引|小结/.test(line)){
+      cur = null; inAns = false;
+      continue;
+    }
+    /* 题目行 */
+    const qm = line.match(/^([A-Z])(\d{1,3})[\s\u3000]+([★☆]{1,3})[\s\u3000]+(.+)$/);
+    if(qm){
+      let body = qm[4].trim(), tag = "";
+      const cut = body.lastIndexOf("\u3000");
+      if(cut > 8){
+        const tail = body.slice(cut + 1).trim();
+        if(tail && tail.length <= 26){ tag = tail; body = body.slice(0, cut).trim(); }
+      }
+      cur = {key: qm[1] + qm[2], star: qm[3].length, stem: body, tag, ch: ch || 1, ans: "", exp: ""};
+      (byKey[cur.key] = byKey[cur.key] || []).push(cur);
+      items.push(cur);
+      inAns = false;
+      continue;
+    }
+    /* 答案行：C1　答案　−4 */
+    const am = line.match(/^([A-Z])(\d{1,3})[\s\u3000]*答案[\s\u3000:：]+(.+)$/);
+    if(am){
+      const k = am[1] + am[2], arr = byKey[k] || [];
+      pos[k] = pos[k] || 0;
+      const it = arr[pos[k]];
+      if(it){ it.ans = am[3].trim(); pos[k]++; cur = it; inAns = true; }
+      else { cur = null; inAns = false; }
+      continue;
+    }
+    /* 解析及其续行 */
+    const em = line.match(/^解析[\s\u3000:：]*(.*)$/);
+    if(em && cur && inAns){
+      if(em[1]) cur.exp += (cur.exp ? "\n" : "") + em[1];
+      continue;
+    }
+    if(cur && inAns && !/^[一二三四五六七八九十]+、/.test(line)){
+      cur.exp += (cur.exp ? "\n" : "") + line;
+    }
+  }
+
+  if(!items.length) throw new Error("这份 docx 里没有识别到题目");
+  const qs = items.map((it, i) => {
+    const a = String(it.ans || "").trim();
+    const isJudge = /^(√|×|✓|✗|对|错|正确|错误|是|否|T|F)$/i.test(a);
+    const type = isJudge ? "判断题" : (it.key.charAt(0) === "C" ? "计算题" : "简答题");
+    const one = {
+      id: "q" + (i + 1), num: i + 1, ch: it.ch, type,
+      stem: it.stem,
+      answer: isJudge ? (/^(√|✓|对|正确|是|T)$/i.test(a) ? "对" : "错") : a,
+      explain: it.exp.replace(/\n{2,}/g, "\n"),
+      tag: it.tag, level: Math.min(3, it.star || 0)
+    };
+    if(it.imgs && it.imgs.length) one.imgs = it.imgs;
+    return one;
+  });
+  new Set(qs.map(q => q.ch)).forEach(c => { if(!chap[c]) chap[c] = "第" + c + "章"; });
+  return normalizeBank({name: name || "讲义题库", chapters: chap, questions: qs});
 }
 
 /* --- 导入预览 --- */
-function previewImport(banks, src, errs){
+/* ---------- 导入体检 ----------
+   模板是契约，不是灵感来源。缺字段、章号对不上，导入时当场说清楚，
+   不靠「看起来能跑」蒙过去。
+*/
+const TYPE_ENUM = ["单项选择题","多项选择题","判断题","填空题","名词解释","简答题","辨析题","材料分析题","论述题"];
+function bankAudit(bank){
+  const errs = [], warns = [];
+  const qs = Array.isArray(bank.questions) ? bank.questions : [];
+  const chs = Object.keys(bank.chapters || {});
+
+  if(!qs.length) errs.push("题目数是 0");
+  const noStem = qs.filter(q => !String(q.stem || "").trim()).length;
+  if(noStem) errs.push(noStem + " 题没有题干（stem 为空）");
+
+  if(!chs.length){
+    warns.push("没有 chapters 字段：全部题会挤进「第 0 部分」。分章方案必须写在 chapters 里");
+  }else if(bank._autoChap){
+    errs.push("原文没有分章：全部题会归到「" + String(bank.chapters[Object.keys(bank.chapters)[0]] || "第 1 部分") + "」。先补分章再导");
+  }else{
+    const set = new Set(chs.map(String));
+    const bad = qs.filter(q => !set.has(String(q.ch)));
+    if(bad.length){
+      const s = bad.slice(0, 3).map(q => "第" + (q.num || "?") + "题 ch=" + q.ch).join("、");
+      errs.push(bad.length + " 题的 ch 不在 chapters 里（" + s + "）");
+    }
+    const used = new Set(qs.map(q => String(q.ch)));
+    if(chs.length > 1 && used.size === 1 && qs.length > 3)
+      warns.push("chapters 有 " + chs.length + " 章，但所有题都落在同一章，ch 大概率没写对");
+    const lone = chs.length === 1 ? chs[0] : null;
+    if(lone !== null && qs.length > 5 && (String(lone) === "0" || /^第\s*0/.test(String(bank.chapters[lone] || ""))))
+      errs.push("整份题库没有分章：全部题都落在「第 0 部分」。docx 里加「第一章 XXX」这样的标题行，或在 JSON 里写 chapters");
+    const empty = chs.filter(k => !qs.some(q => String(q.ch) === String(k)));
+    if(empty.length && chs.length > 1)
+      warns.push("有 " + empty.length + " 章一道题都没有：" + empty.slice(0, 4).map(k => bank.chapters[k]).join("、"));
+  }
+
+  const nums = qs.map(q => Number(q.num)).filter(n => n > 0);
+  const dup = nums.length - new Set(nums).size;
+  if(dup > 0) warns.push("题号重复 " + dup + " 处（num 有重号，排序会乱）");
+
+  const noAns = qs.filter(q => !String(q.answer == null ? "" : q.answer).trim()).length;
+  if(noAns) warns.push(noAns + " 题没有答案");
+
+  const letter = q => String(q.answer == null ? "" : q.answer).replace(/[^A-Ha-h]/g, "").toUpperCase();
+  const tOf = q => q._t || typeOf(q);
+  const badSingle = qs.filter(q => tOf(q) === "single" && letter(q).length > 1).length;
+  if(badSingle) warns.push(badSingle + " 题标的是单选，答案却是多个字母（会按多选判）");
+  const badMulti = qs.filter(q => tOf(q) === "multi" && letter(q).length === 1 && q.options && q.options.length > 2).length;
+  if(badMulti) warns.push(badMulti + " 题标的是多选，答案只有一个字母");
+
+  const dist = chs.map(k => [String(bank.chapters[k] || k), qs.filter(q => String(q.ch) === String(k)).length]);
+  return {errs, warns, dist, noAns};
+}
+async function previewImport(banks, src, errs, info){
+  const exist = await allGroups();
+  const pre = banks.map(b => b.subject || bestGroup(b.name, exist)).filter(Boolean);
+  const uniq = [...new Set(pre)];
+  const guess = uniq.length === 1 ? uniq[0] : "";
   const total = banks.reduce((s, b) => s + b.questions.length, 0);
   const types = {};
-  let noAns = 0;
+  let noAns = 0, withImg = 0;
   banks.forEach(b => b.questions.forEach(q => {
     const t = q.type || "未分类";
     types[t] = (types[t] || 0) + 1;
-    if(!String(q.answer || "").trim() && q._t !== "text") noAns++;
+    if(!String(q.answer || "").trim()) noAns++;
+    if(q.imgs && q.imgs.length) withImg++;
   }));
+  const audits = banks.map(bankAudit);
+  const allErr = audits.reduce((a, x) => a.concat(x.errs), []);
+  const allWarn = audits.reduce((a, x) => a.concat(x.warns), []);
   const sample = banks[0].questions.slice(0, 3);
+  const dist = audits[0].dist;
+  const noChap = audits.some(x => x.errs.some(e => e.indexOf("第 0 部分") >= 0));
   document.getElementById("sheetBox").innerHTML = `<h3>导入预览<span class="grow"></span><button class="mini" id="closeS">关闭</button></h3>
     <div class="stats" style="margin-bottom:10px">
       <div><b>${banks.length}</b><span>个题库</span></div>
+      <div class="${dist.length && !noChap ? "g" : "r"}"><b>${dist.length}</b><span>章</span></div>
       <div><b>${total}</b><span>道题</span></div>
-      <div class="${noAns ? "r" : "g"}"><b>${noAns}</b><span>客观题缺答案</span></div>
+      <div class="${noAns ? "r" : "g"}"><b>${noAns}</b><span>缺答案</span></div>
     </div>
+    ${allErr.length ? `<div class="dtip" style="margin-bottom:10px;background:#FBECEA;border-left-color:#8C2F26">
+      <b style="color:#8C2F26">格式有 ${allErr.length} 处硬伤，导进去会错。</b><br>
+      ${allErr.map(x => "· " + esc(x)).join("<br>")}
+      <div style="margin-top:6px"><button class="lnk" id="pvFmt">对照模板改</button></div>
+    </div>` : ``}
+    ${allWarn.length ? `<div class="dtip" style="margin-bottom:10px;background:#F8F4EA;border-color:#E2D6BE;color:#5A5044">
+      <b>还有 ${allWarn.length} 处要确认（不拦，但导进去会别扭）：</b><br>
+      ${allWarn.map(x => "· " + esc(x)).join("<br>")}
+      <div style="margin-top:6px"><button class="lnk" id="pvFmt2">看格式要求</button></div>
+    </div>` : ``}
+    ${dist.length ? `<div class="sechead">分章</div>
+    <div class="filelist" style="line-height:1.8">${dist.map(([n, c]) => `${esc(n)} <b style="color:${c ? "#3E6B4F" : "#8C2F26"}">${c}</b> 题`).join("<br>")}</div>` : ``}
+    <div class="sechead">归到哪一组</div>
+    <input class="inp" id="pvGrp" value="${esc(guess)}" placeholder="留空 = 未分组，例如「高等数学」" maxlength="40">
+    <div class="chips" style="margin-top:7px;flex-wrap:wrap;max-height:88px;overflow:auto">
+      ${exist.map(g => `<button data-pg="${esc(g)}">${esc(g)}</button>`).join("")}
+      <button data-pg="">未分组</button>
+    </div>
+    <div class="filelist">${banks.length > 1 ? `这 ${banks.length} 个题库都放进同一组；` : ""}导入后在题库列表里点「组」还能单独改。</div>
+    <div class="sechead">要导入的题库</div>
+    <div class="filelist" style="line-height:1.75">${banks.map(b => `${esc(b.name)} · ${b.questions.length} 题${b.subject ? ` · <b>${esc(b.subject)}</b>` : ""}`).join("<br>")}</div>
     <div class="filelist">来源：${esc(src || "—")}</div>
-    <div class="filelist">题型：${Object.keys(types).map(k => `${esc(k)} ${types[k]}`).join(" · ")}</div>
+    <div class="filelist">题型：${Object.keys(types).map(k => `${esc(k)} ${types[k]}`).join(" · ")}${withImg ? ` · 含图 ${withImg} 题` : ""}</div>
+    ${info && info.length ? `<div class="dtip" style="margin-bottom:10px;background:#F3F0E8;border-left-color:#B9A98D">
+      ${info.map(x => esc(x)).join("<br>")}
+    </div>` : ``}
     ${errs && errs.length ? `<div class="filelist" style="color:#8C2F26">有 ${errs.length} 个文件没读成：${esc(errs[0])}</div>` : ``}
     <div class="sechead">前 3 题长这样</div>
     ${sample.map(q => `<div class="pv">
-      <div class="pvt">${esc(q.type || "题")}${q.options && q.options.length ? " · " + q.options.length + " 选项" : ""}</div>
+      <div class="pvt">${esc(q.type || "题")}${q.options && q.options.length ? " · " + q.options.length + " 选项" : ""}${q.ch ? " · 第" + esc(String(q.ch)) + "章" : ""}</div>
       <div class="pvs">${esc(String(q.stem || "").slice(0, 80))}</div>
       <div class="pva">答案：${esc(String(q.answer || "（空）").slice(0, 40))}</div>
     </div>`).join("")}
     <div class="acts" style="margin-top:14px">
-      <button class="btn pri" id="pvGo">确认导入 ${total} 题</button>
+      <button class="btn ${allErr.length ? "" : "pri"}" id="pvGo" ${allErr.length ? 'style="background:#8C2F26;color:#fff"' : ""}>${allErr.length ? "仍然导入（不推荐）" : "确认导入 " + total + " 题"}</button>
       <button class="btn" id="pvNo">取消</button>
     </div>`;
   document.getElementById("sheet").classList.add("show");
   document.getElementById("closeS").onclick = closeSheet;
   document.getElementById("pvNo").onclick = closeSheet;
+  const pvf = document.getElementById("pvFmt");
+  if(pvf) pvf.onclick = openDocxHelp;
+  const pvf2 = document.getElementById("pvFmt2");
+  if(pvf2) pvf2.onclick = openDocxHelp;
+  const pgrp = document.getElementById("pvGrp");
+  document.querySelectorAll("#sheetBox [data-pg]").forEach(el => {
+    el.onclick = ()=>{ if(pgrp) pgrp.value = el.dataset.pg; };
+  });
   document.getElementById("pvGo").onclick = async () => {
+    const g = pgrp ? pgrp.value.trim().slice(0, 40) : "";
+    if(g) banks.forEach(b => { b.subject = g; });   // 一次导入统一归一组
     const r = await importBanks(banks);
     closeSheet();
     toast(`导入 ${r.added} 个题库${r.skipped ? "，跳过 " + r.skipped + " 个已存在" : ""}`);
@@ -2448,13 +4296,14 @@ async function importBanks(banks){
     const nb = normalizeBank(raw);
     const sig = (nb.meta && nb.meta.paper) ? String(nb.meta.paper) : nb.name + "|" + nb.questions.length;
     if(sigs.has(sig)){ skipped++; continue; }
+    await unwindImgs(nb);                // docx / JSON 里的 dataURL 拆回本地库
     await B.set(bankIdOf(nb.name), nb);
     sigs.add(sig); added++;
   }
   return {added, skipped};
 }
 async function importFiles(files){
-  const banks = [], errs = [];
+  const banks = [], errs = [], info = [];
   for(const f of files){
     const n = f.name.toLowerCase();
     try{
@@ -2466,13 +4315,25 @@ async function importFiles(files){
         banks.push(rowsToBank(parseCSV(await f.text()), f.name.replace(/\.csv$/i, "")));
       }else if(/\.txt$/.test(n)){
         banks.push(txtToBank(await f.text(), f.name.replace(/\.txt$/i, "")));
+      }else if(/\.docx$/.test(n)){
+        const lines = await docxToLines(f);
+        const nm = f.name.replace(/\.docx$/i, "").replace(/^\d{15,}[-_]\s*/, "");
+        const grp = pickGroupLine(lines);        // 文档头部写「分组：xxx」就自动归组
+        const bank = looksLikeLecture(lines) ? lectureToBank(lines, nm) : txtToBank(lines.join("\n"), nm);
+        if(grp) bank.subject = grp;
+        const nImg = (bank.questions || []).filter(q => q.imgs && q.imgs.length).length;
+        if(nImg) info.push("文档里的 " + nImg + " 张图已自动带入，放在对应题目下面");
+        if(DOCX_IMG_SKIP) info.push("有 " + DOCX_IMG_SKIP + " 张图读不出（Word 公式对象 / EMF 矢量），用题目上的「配图」补一下");
+        banks.push(bank);
+      }else if(/\.doc$/.test(n)){
+        throw new Error("Word 97-2003 的 .doc 旧格式读不了，用 Word / WPS「另存为」.docx 再导入");
       }else{
-        errs.push(f.name + "：不支持的格式（xlsx / csv / txt / json）");
+        errs.push(f.name + "：不支持的格式（docx / xlsx / csv / txt / json）");
       }
     }catch(e){ errs.push(f.name + "：" + e.message); }
   }
   if(!banks.length){ alert("没有解析出题库。\n" + (errs.join("\n") || "文件内容为空")); return; }
-  previewImport(banks, files.map(f => f.name).join("、"), errs);
+  await previewImport(banks, files.map(f => f.name).join("、"), errs, info);
 }
 
 /* ---------- 键盘 ---------- */
