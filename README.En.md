@@ -2,7 +2,7 @@
 
 [中文说明](README.md)
 
-A 217 KB single-file quiz app, shipped as a 109 KB Android APK. Five study modes, nine question types, audio practice with per-question time ranges, spaced repetition — and it asks for **zero permissions**, because it never touches the network.
+A 230 KB single-file quiz app, shipped as a 113 KB Android APK. Six study modes, nine question types, audio practice with per-question time ranges, spaced repetition — and it asks for **zero permissions**, because it never touches the network.
 
 Built for a specific problem: how to carry a whole course's question bank, listening audio and review schedule on a phone that may never be online, without an account, without a server that can shut down.
 
@@ -12,7 +12,8 @@ Built for a specific problem: how to carry a whole course's question bank, liste
 |---|---|
 | **Practice** | One question per screen, instant grading, subjective questions graded by self-assessment (got it / half / no idea) |
 | **Recite** | Answers shown up front, memory self-rating only, does not pollute your accuracy stats |
-| **Exam** | Build a paper by question type and points, countdown timer, answer card, auto-submit, per-type score |
+| **Full paper** | Walk the whole bank in its original order, one question per screen; linked listening questions stay in one group and the audio keeps playing across pages |
+| **Mock exam** | Build a paper by question type and points, countdown timer, answer card, auto-submit, per-type score |
 | **Review** | Simplified SM-2 due queue — only today's questions |
 | **Stats** | Accuracy, mastery by type and by chapter, 7-day streak, projected score, Markdown report export |
 
@@ -51,6 +52,7 @@ aapt2 dump badging shuatiqi.apk | grep uses-permission   # prints nothing
 | Import formats | docx / xlsx / txt / json / pdf | apkg / csv | json / xlsx / csv / txt / zip |
 | Preview before import | ✗ | ✗ | ✔ |
 | Paper mode with timer + answer card | ✔ | ✗ | ✔ |
+| Full paper in source order, audio continues across questions | partial | ✗ | ✔ |
 | Spaced repetition | ✗ | ✔ | ✔ (driven by 3-level self-rating) |
 | Subjective self-assessment loop | ✗ | ✗ (memory rating only) | ✔ |
 | Audio with per-question start/end | ✗ | manual | ✔ manual marking, speed control, continuous play |

@@ -1,16 +1,16 @@
 # 刷题器 · shuatiqi
 
-> 一个 217 KB 的单文件刷题器。五种模式、九种题型、离线、零权限、无依赖。
+> 一个 230 KB 的单文件刷题器。六种模式、九种题型、离线、零权限、无依赖。
 > 能刷选择题，也能刷名词解释、简答、辨析、材料分析、论述；能刷文字题，也能刷听力题。
 
 ![platform](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
-![size](https://img.shields.io/badge/APK-101%20KB-lightgrey)
+![size](https://img.shields.io/badge/APK-113%20KB-lightgrey)
 ![single file](https://img.shields.io/badge/web-single%20file-8C2F1E)
 ![offline](https://img.shields.io/badge/offline-100%25-success)
 ![permissions](https://img.shields.io/badge/permissions-none-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-大多数刷题 App 只认 A/B/C/D。可真实考试里，一半的分在主观题，另一半的分在「听完这段音频再回答」。这个项目从一个很具体的问题长出来：**怎么在一台不联网的安卓手机上，把一整套课的题库、音频、复习计划装进一个 109 KB 的安装包，并且不用注册、不用上传、不会因为服务器关停而变成砖。**
+大多数刷题 App 只认 A/B/C/D。可真实考试里，一半的分在主观题，另一半的分在「听完这段音频再回答」。这个项目从一个很具体的问题长出来：**怎么在一台不联网的安卓手机上，把一整套课的题库、音频、复习计划装进一个 113 KB 的安装包，并且不用注册、不用上传、不会因为服务器关停而变成砖。**
 
 答案是一个单文件 HTML 应用 + 一个 30 行的无 Gradle 打包脚本。
 
@@ -22,7 +22,7 @@
 |---|---|---|
 | <img src="screenshots/01-practice.png" width="250"> | <img src="screenshots/02-recite.png" width="250"> | <img src="screenshots/03-review.png" width="250"> |
 
-| 组卷（按题型配分） | 整卷（倒计时 + 答题卡） | 统计（按题型 / 章节） |
+| 组卷（按题型配分） | 模考（倒计时 + 答题卡） | 统计（按题型 / 章节） |
 |---|---|---|
 | <img src="screenshots/04-exam-config.png" width="250"> | <img src="screenshots/05-paper.png" width="250"> | <img src="screenshots/06-stats.png" width="250"> |
 
@@ -39,13 +39,14 @@
 
 ## 它有什么
 
-### 五种模式，对应复习的五个阶段
+### 六种模式，对应复习的六个阶段
 
 | 模式 | 做什么 | 什么时候用 |
 |---|---|---|
 | **练习** | 一题一屏，选完即判，主观题看答案后自评「会 / 半 / 不会」 | 精读、抠错题 |
 | **背题** | 答案直接摊开，只做记忆自评，**不计入正确率** | 考前快速过一遍 |
-| **整卷** | 按题型配题量与分值、倒计时、答题卡、到点自动交卷 | 模拟考 |
+| **整卷** | 题库原顺序一题一题做，不筛选不随机；听力按材料分组，音频连着放，翻页不断音 | 把一整套卷从头做到尾 |
+| **模考** | 按题型配题量与分值、倒计时、答题卡、到点自动交卷 | 模拟考、练时间 |
 | **复习** | 简化 SM-2 到期队列，只推今天该复习的题 | 每天 10 分钟维护记忆 |
 | **统计** | 正确率、按题型 / 按章节掌握度、7 日打卡、折算分 | 每周复盘 |
 
@@ -195,6 +196,7 @@ ZIP  ─┘   ← 一个压缩包同时带音频与题库
 | 多格式导入 | docx / xlsx / txt / json / pdf | xlsx | apkg / csv | json / xlsx / csv / txt / zip |
 | 导入前预览核对 | ✗ | ✗ | ✗ | ✔ |
 | 整卷组卷 + 倒计时 + 答题卡 | ✔ | ✗ | ✗ | ✔ |
+| 整卷按原顺序逐题 + 听力分段连播 | 部分 | ✗ | ✗ | ✔ |
 | 间隔重复 | ✗ | ✗ | ✔（SM-2 系） | ✔（三档自评驱动） |
 | 背题 / 斩题 / 收藏 / 笔记 | ✔ | 部分 | 部分 | ✔ |
 | 主观题三档自评 | ✗ | ✗ | ✗（只有记忆评级） | ✔ |

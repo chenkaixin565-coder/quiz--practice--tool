@@ -143,6 +143,22 @@ main{max-width:860px;margin:0 auto;padding:13px 14px calc(74px + env(safe-area-i
 .mini[disabled]{opacity:.45}
 .filelist{font-size:12px;color:var(--muted);margin:8px 0;line-height:1.7}
 .mk{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);align-items:center}
+.mkseg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;padding:7px 9px;border:1px solid #E6DCC6;border-radius:9px;background:#FBF7EE;font-size:11.5px;color:#6B6152}
+.mkseg .si{flex:1;min-width:126px;line-height:1.5}
+.mkseg b{color:#8C2F26;font-weight:700}
+.mkseg .lk{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+.gbar{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px solid #E6DCC6;border-radius:10px;background:#FBF7EE;font-size:11.5px;color:#6B6152}
+.gbar .gt{flex:1;min-width:168px;line-height:1.6}
+.gbar .gk{display:block;font-size:10.5px;letter-spacing:.4px;color:#9C8A6E}
+.gbar b{color:#8C2F26;font-size:12.5px}
+.gbar .gn{white-space:nowrap}
+.gbar .ga{display:flex;gap:5px;flex-wrap:wrap}
+.seqhint{margin:0 0 10px;font-size:11.5px;color:#7C7264;line-height:1.6}
+.lmap{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.lmsec{padding:7px 10px;background:#F7F2E7;color:#8C2F26;font-size:12px;font-weight:700;letter-spacing:.2px}
+.lmp{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-top:1px solid #F0E9DB;font-size:12.5px}
+.lmp b{font-weight:600;color:#4B4237}
+.lmp span{color:#8a7d6a;white-space:nowrap}
 .sechead{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.5px}
 .sechead:before{content:"";width:3px;height:13px;border-radius:2px;background:var(--accent)}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;box-shadow:var(--shadow)}
@@ -258,7 +274,8 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
   <div id="tabs">
     <button data-m="practice" class="on">练习</button>
     <button data-m="recite">背题</button>
-    <button data-m="paper">整卷</button>
+    <button data-m="seq">整卷</button>
+    <button data-m="paper">模考</button>
     <button data-m="review">复习<i id="dueN"></i></button>
     <button data-m="stats">统计</button>
   </div>
@@ -587,6 +604,7 @@ const S = {
   speed:1, autoNext:false, noteOpen:null, noteDraft:null,
   paper:null,
   list:null, peek:{},                 // list = 当前锁定的题号快照；peek = 本次看过答案
+  sqi:0, seqSel:{}, seqGraded:{}, seqRes:{}, seqPeek:{},   // 整卷模式：本次作答独立记账，不翻旧账
   filter:{ch:null, type:null, status:"all", shuffle:false, stu:false}
 };
 let PROG = LS.get("tl_prog",{});
@@ -944,6 +962,14 @@ function bindPlayer(q){
       const t = AE.el.currentTime;
       if(!AE.manual && e != null && (t < s-0.2 || t > e-0.2)) playSeg(s,e);
       else { AE.seg = (AE.manual || e == null) ? null : {start:s, end:e}; AE.el.playbackRate=S.speed; AE.el.play().catch(()=>{}); }
+    }else if(S.mode === "seq" && q && q.audio){
+      /* 整卷：不切片段，整条音轨连着放。只有位置离本段太远（比如刚跳题过来）才先回到本段开头 */
+      const g = groupOf(q);
+      const t = AE.el.currentTime;
+      if(!AE.manual && g && g.start != null && (t < g.start - 1 || (g.end != null && t > g.end + 1))){
+        AE.el.currentTime = g.start;
+      }
+      AE.seg = null; AE.el.playbackRate=S.speed; AE.el.play().catch(()=>{});
     }else{
       AE.seg = null; AE.el.playbackRate=S.speed; AE.el.play().catch(()=>{});
     }
@@ -1051,9 +1077,10 @@ function renderEmpty(){
   document.getElementById("eDemo").onclick = loadDemo;
 }
 
-/* ---------- 练习模式 ---------- */
+/* ---------- 练习 / 整卷（逐题）---------- */
 function renderPractice(){
-  const list = curList();
+  const isSeq = S.mode === "seq";            // 整卷：原顺序、一题一屏、音频连着放
+  const list = isSeq ? seqList() : curList();
   const nav = document.getElementById("nav");
   if(!list.length){
     document.getElementById("main").innerHTML = emptyFilterHTML();
@@ -1061,12 +1088,18 @@ function renderPractice(){
     bindEmpty();
     return;
   }
-  S.qi = Math.max(0, Math.min(S.qi, list.length-1));
-  const q = list[S.qi];
+  let pos = isSeq ? S.sqi : S.qi;
+  pos = Math.max(0, Math.min(pos, list.length - 1));
+  if(isSeq) S.sqi = pos; else S.qi = pos;
+  const q = list[pos];
   const pr = bankProg(S.bankId)[q.id] || {};
-  const graded = !!S.graded[q.id];
-  const revealed = graded || !!S.peek[q.id] || !!pr.seen;   // 看过答案 ≠ 做过
-  const mine = S.sel[q.id] || "";
+  const gSel = isSeq ? S.seqSel : S.sel;     // 整卷的作答单独记，不受以前做过的影响
+  const isG = () => isSeq ? !!S.seqGraded[q.id] : !!S.graded[q.id];
+  const setG = (v) => { if(isSeq) S.seqGraded[q.id] = v; else S.graded[q.id] = v; };
+  const graded = isG();
+  const res = isSeq ? S.seqRes[q.id] : pr.ok;
+  const revealed = graded || (isSeq ? !!S.seqPeek[q.id] : (!!S.peek[q.id] || !!pr.seen));   // 看过答案 ≠ 做过
+  const mine = gSel[q.id] || "";
   const chName = S.bank.chapters[q.ch] || "";
   const hasAudio = !!(q.audio && (q.audio.src || q.audio.start != null));
   const typeLabel = q.type || TYPE_LABEL[q._t];
@@ -1075,12 +1108,14 @@ function renderPractice(){
     <span class="pill ch" title="${esc(chName)}">${esc(shortCh(chName))}</span>
     <span class="pill">第 ${q.num} 题</span>
     <span class="pill">${esc(typeLabel)}</span>
-    ${graded ? (pr.ok===true? `<span class="pill ok">对</span>` : pr.ok==="half"? `<span class="pill half">半对</span>` : pr.ok===false? `<span class="pill bad">错</span>` : `<span class="pill warn">待自评</span>`) : (revealed ? `<span class="pill warn">看过答案</span>` : ``)}
+    ${isSeq ? `<span class="pill">整卷 · ${hasAudio ? "连播" : "顺序"}</span>` : ``}
+    ${graded ? (res===true? `<span class="pill ok">对</span>` : res==="half"? `<span class="pill half">半对</span>` : res===false? `<span class="pill bad">错</span>` : `<span class="pill warn">待自评</span>`) : (revealed ? `<span class="pill warn">看过答案</span>` : ``)}
     <span class="grow"></span>
-    ${fltBtnHTML()}
-    ${hasAudio ? `<span class="pill ${q.audio.start!=null?'':'warn'}">${q.audio.start!=null?"已切题":"整段"}</span>`:``}
+    ${isSeq ? `<button class="mini" id="seqReset">重做本卷</button>` : fltBtnHTML()}
+    ${hasAudio && !isSeq ? `<span class="pill ${q.audio.start!=null?'':'warn'}">${q.audio.start!=null?"已切题":"整段"}</span>`:``}
   </div>`;
 
+  if(isSeq) h += groupBarHTML(q);
   if(hasAudio) h += playerHTML();
   {
     const au = (S.bank.audios || {});
@@ -1089,6 +1124,7 @@ function renderPractice(){
       h += `<div class="filelist">缺音频：<b>${esc(one.file)}</b> · 点下面「绑定音频」选这个文件（可一次多选，按文件名自动分配）</div>`;
     if(hasAudio && AE.ready && AE.shared)
       h += `<div class="filelist">本套题目与另一套逐题相同（同一场考试的多套卷），已共用那份音频。</div>`;
+    if(isSeq && hasAudio) h += `<div class="seqhint">翻页不断音；想重听某一段，点上面的「本段」。</div>`;
   }
 
   h += `<div class="card">`;
@@ -1123,7 +1159,7 @@ function renderPractice(){
   /* 填空题：白名单判分，不必一字不差 */
   if(q._t === "blank"){
     const slots = blankSlots(q);
-    const raw = S.sel[q.id] != null ? S.sel[q.id] : pr.a;
+    const raw = isSeq ? gSel[q.id] : (gSel[q.id] != null ? gSel[q.id] : pr.a);
     const cur = Array.isArray(raw) ? raw : (raw == null || raw === "" ? [] : [String(raw)]);
     const jr = graded ? blankJudge(q, cur) : null;
     h += `<div class="blankWrap">` + slots.map((s, i)=>{
@@ -1211,7 +1247,7 @@ function renderPractice(){
   if(q.level) metas.push("难度 "+"★".repeat(Math.min(3,Number(q.level)||0)));
   if(metas.length) h += `<div class="qmeta">${metas.map(m=>`<span>${esc(m)}</span>`).join("")}</div>`;
 
-  if(AE.ready && hasAudio){
+  if(AE.ready && hasAudio && !isSeq){
     h += `<div class="mk">
       <span>打点：</span>
       <button class="mini" id="mkS">设起点</button>
@@ -1220,6 +1256,12 @@ function renderPractice(){
       <span class="grow"></span>
       <span>${q.audio.start!=null? fmt(q.audio.start)+" – "+(q.audio.end!=null?fmt(q.audio.end):"…") : "未打点"}</span>
     </div>`;
+    const seg = segOf(q);
+    if(seg) h += `<div class="mkseg">
+      <span class="si"><b class="lk" id="segInfo">${esc(seg.label)}</b> · 第 ${seg.from}–${seg.to} 题，共 ${seg.n} 题</span>
+      <button class="mini" id="mkSS">整段起点</button>
+      <button class="mini" id="mkEE">整段终点</button>
+    </div>`;
   }
   h += opsHTML(q);
   h += `</div>`;
@@ -1227,21 +1269,22 @@ function renderPractice(){
   document.getElementById("main").innerHTML = h;
   const st = stats();
   nav.innerHTML = `<button class="btn" id="prev">上一题</button>
-    <button class="posbtn" id="gridBtn" title="题目总览">${S.qi+1} / ${list.length}</button>
+    <button class="posbtn" id="gridBtn" title="题目总览">${pos+1} / ${list.length}</button>
     <button class="btn" id="next">下一题</button>
     <span class="grow"></span>
-    <span class="pos" style="margin-right:2px">对 ${st.ok} · 错 ${st.bad}</span>`;
+    ${isSeq ? `<span class="pos" style="margin-right:2px">整卷</span>` : `<span class="pos" style="margin-right:2px">对 ${st.ok} · 错 ${st.bad}</span>`}`;
 
   /* --- 交互 --- */
   document.querySelectorAll(".opt").forEach(el=>{
     el.onclick = ()=>{
-      if(S.graded[q.id]) return;
+      if(isG()) return;
       const k = el.dataset.k;
       /* 判断题只有两个选项，点一下直接判，省掉「确认选择」 */
       if(q._t === "judge"){
-        S.sel[q.id] = k;
+        gSel[q.id] = k;
         const ok = isRight(q, k);
-        S.graded[q.id] = true;
+        setG(true);
+        if(isSeq) S.seqRes[q.id] = ok;
         const p = bankProg(S.bankId);
         p[q.id] = Object.assign(p[q.id]||{}, {a:k, ok:ok, self:null, t:Date.now()});
         saveProg(); renderPractice(); paintHeader();
@@ -1249,13 +1292,13 @@ function renderPractice(){
         return;
       }
       if(q._t === "single"){
-        S.sel[q.id] = k;
+        gSel[q.id] = k;
       }else{
-        let cur = S.sel[q.id] || "";
+        let cur = gSel[q.id] || "";
         cur = cur.includes(k) ? cur.replace(k,"") : (cur + k).split("").sort().join("");
-        S.sel[q.id] = cur;
+        gSel[q.id] = cur;
       }
-      const p = bankProg(S.bankId); p[q.id] = Object.assign(p[q.id]||{}, {a:S.sel[q.id]});
+      const p = bankProg(S.bankId); p[q.id] = Object.assign(p[q.id]||{}, {a:gSel[q.id]});
       saveProg(); renderPractice(); paintHeader();
     };
   });
@@ -1269,28 +1312,30 @@ function renderPractice(){
       if(!arr.some(x => String(x || "").trim())){ toast("先填一个空"); const el = document.querySelector(".blankIn"); if(el) el.focus(); return; }
       const jr = blankJudge(q, arr);
       const ok = jr.state === "right" ? true : (jr.state === "half" ? "half" : false);
-      S.sel[q.id] = arr;
-      S.graded[q.id] = true;
+      gSel[q.id] = arr;
+      setG(true);
+      if(isSeq) S.seqRes[q.id] = ok;
       const p = bankProg(S.bankId);
       p[q.id] = Object.assign(p[q.id]||{}, {a:arr, ok:ok, self:null, t:Date.now()});
       saveProg(); renderPractice(); paintHeader();
       toast(ok === true ? "答对了" : (ok === "half" ? "接近了，看下正确答案" : "答错了，看下正确答案"));
       return;
     }
-    if(!S.sel[q.id]){ toast(q._t==="multi"?"至少选一项":"先选一项"); return; }
-    const ok = isRight(q, S.sel[q.id]);
-    S.graded[q.id] = true;
+    if(!gSel[q.id]){ toast(q._t==="multi"?"至少选一项":"先选一项"); return; }
+    const ok = isRight(q, gSel[q.id]);
+    setG(true);
+    if(isSeq) S.seqRes[q.id] = ok;
     const p = bankProg(S.bankId);
-    p[q.id] = Object.assign(p[q.id]||{}, {a:S.sel[q.id], ok:ok, self:null, t:Date.now()});
+    p[q.id] = Object.assign(p[q.id]||{}, {a:gSel[q.id], ok:ok, self:null, t:Date.now()});
     saveProg(); renderPractice(); paintHeader();
     toast(ok? "答对了" : "答错了，看下解析");
   };
   /* 填空题：边打边存内存，切题不丢；回车直接提交 */
   document.querySelectorAll(".blankIn").forEach(el=>{
     el.oninput = ()=>{
-      const arr = Array.isArray(S.sel[q.id]) ? S.sel[q.id].slice() : [];
+      const arr = Array.isArray(gSel[q.id]) ? gSel[q.id].slice() : [];
       arr[Number(el.dataset.b)] = el.value;
-      S.sel[q.id] = arr;
+      gSel[q.id] = arr;
     };
     el.onkeydown = (e)=>{ if(e.key === "Enter"){ e.preventDefault(); const b = document.getElementById("submit"); if(b) b.click(); } };
   });
@@ -1298,6 +1343,7 @@ function renderPractice(){
   /* 客观题「看答案」：只展开答案，不写入 ok，仍留在「未做」里 */
   const peek = document.getElementById("peek");
   if(peek) peek.onclick = ()=>{
+    if(isSeq){ S.seqPeek[q.id] = true; renderPractice(); return; }
     S.peek[q.id] = true;
     const p = bankProg(S.bankId);
     p[q.id] = Object.assign(p[q.id]||{}, {seen:true});
@@ -1307,9 +1353,14 @@ function renderPractice(){
   /* 主观题「对答案」：带走草稿，展开参考答案与自评 */
   const showAns = document.getElementById("showAns");
   if(showAns) showAns.onclick = ()=>{
-    S.peek[q.id] = true;
     const ta = document.getElementById("draft");
     const p = bankProg(S.bankId);
+    if(isSeq){
+      S.seqPeek[q.id] = true;
+      p[q.id] = Object.assign(p[q.id]||{}, {draft: ta ? ta.value : ((p[q.id]||{}).draft || "")});
+      saveProg(); renderPractice(); return;
+    }
+    S.peek[q.id] = true;
     p[q.id] = Object.assign(p[q.id]||{}, {seen:true, draft: ta ? ta.value : ((p[q.id]||{}).draft || "")});
     saveProg(); renderPractice(); paintHeader();
   };
@@ -1325,7 +1376,8 @@ function renderPractice(){
     el.onclick = ()=>{
       const v = Number(el.dataset.v);
       const ok = v===1 ? true : (v===2 ? "half" : false);
-      S.graded[q.id] = true;
+      setG(true);
+      if(isSeq) S.seqRes[q.id] = ok;
       const p = bankProg(S.bankId);
       p[q.id] = Object.assign(p[q.id]||{a:""}, {ok, self:v, t:Date.now()});
       saveProg(); renderPractice(); paintHeader();
@@ -1335,15 +1387,17 @@ function renderPractice(){
 
   const again = document.getElementById("again");
   if(again) again.onclick = ()=>{
-    S.graded[q.id] = false; delete S.peek[q.id];
+    setG(false); delete S.peek[q.id];
+    if(isSeq){ delete S.seqSel[q.id]; delete S.seqRes[q.id]; delete S.seqPeek[q.id]; }
     const p = bankProg(S.bankId); delete p[q.id];
-    delete S.sel[q.id];
+    delete gSel[q.id];
     saveProg(); renderPractice(); paintHeader();
   };
   const passIt = document.getElementById("passIt");
   if(passIt) passIt.onclick = ()=>{
     patchRec(q.id, {ok: true});
-    S.graded[q.id] = true;
+    setG(true);
+    if(isSeq) S.seqRes[q.id] = true;
     renderPractice(); paintHeader();
     toast("已记为答对");
   };
@@ -1359,6 +1413,39 @@ function renderPractice(){
     delete q.audio.start; delete q.audio.end;
     await persistBank(); renderPractice(); toast("已清除本题打点");
   };
+  const mkSS = document.getElementById("mkSS");
+  if(mkSS) mkSS.onclick = ()=>markSeg("start");
+  const mkEE = document.getElementById("mkEE");
+  if(mkEE) mkEE.onclick = ()=>markSeg("end");
+  const segInfo = document.getElementById("segInfo");
+  if(segInfo) segInfo.onclick = showListenMap;
+
+  /* 整卷：本段重听 / 本组跳到最后 / 重做整卷 */
+  const pg = document.getElementById("playGroup");
+  if(pg) pg.onclick = ()=>{
+    const g = groupOf(q);
+    if(!g || g.start == null) return;
+    if(!AE.ready){ toast("这套题还没有音频，先绑定"); return; }
+    AE.manual = true; AE.seg = null; AE.segDoneAt = 0; KEEP_PLAY = 0;
+    AE.el.currentTime = Math.max(0, g.start);
+    AE.el.playbackRate = S.speed;
+    AE.el.play().catch(()=>{});
+    paintPlayer();
+  };
+  const ng = document.getElementById("nextGroup");
+  if(ng) ng.onclick = ()=>{
+    const g = groupOf(q);
+    if(!g) return;
+    if(g.to >= seqList().length){ toast("已经是最后一组"); return; }
+    seqJump(g.to);
+  };
+  const sr = document.getElementById("seqReset");
+  if(sr) sr.onclick = ()=>{
+    if(!confirm("重做本卷？这一卷在整卷模式里的作答会清空（练习记录和统计不受影响）。")) return;
+    seqList().forEach(x => { delete S.seqSel[x.id]; delete S.seqGraded[x.id]; delete S.seqRes[x.id]; delete S.seqPeek[x.id]; });
+    seqJump(0);
+    toast("从头开始");
+  };
 
   document.getElementById("prev").onclick = ()=>go(-1);
   document.getElementById("next").onclick = ()=>go(1);
@@ -1373,15 +1460,30 @@ function renderPractice(){
 
 function modeList(){
   if(S.mode === "review") return dueQs();
+  if(S.mode === "seq") return seqList();
   return curList();
 }
 function go(d){
   const list = modeList();
   if(!list.length) return;
+  if(S.mode === "seq"){
+    const n = S.sqi + d;
+    if(n < 0){ toast("已经是第一题"); return; }
+    if(n >= list.length){ toast("已经是最后一题"); return; }
+    S.sqi = n; seqSavePos(list[n]); render(); window.scrollTo({top:0});   // 翻题只翻页，不碰音频
+    return;
+  }
   const n = S.qi + d;
   if(n < 0){ toast("已经是第一题"); return; }
   if(n >= list.length){ toast("已经是最后一题"); return; }
   S.qi = n; handoffAudio(list[n]); render(); window.scrollTo({top:0});
+}
+function seqJump(i){
+  const list = seqList();
+  if(!list.length) return;
+  S.sqi = Math.max(0, Math.min(list.length - 1, i));
+  seqSavePos(list[S.sqi]);
+  render(); window.scrollTo({top:0});
 }
 function stopAudioSoft(keep){ try{ AE.el.pause(); }catch(e){} AE.seg = null; if(!keep){ KEEP_PLAY = 0; AE.segDoneAt = 0; } }
 /* 切题时把音频交接到下一题：原来在播就接着播，不打断；
@@ -1410,6 +1512,89 @@ function handoffAudio(nextQ){
 /* ---------- 整卷 / 组卷（V4 版在引擎区） ---------- */
 
 /* ---------- 打点 ---------- */
+/* 四六级听力结构：一段材料连着几道小题。打点时按段走，不用一题一题设。
+   四级 25 题 = 新闻 3 篇 7 题（2+2+3）+ 长对话 2 篇 8 题（4+4）+ 篇章 3 篇 10 题（3+3+4）
+   六级 25 题 = 长对话 2 篇 8 题（4+4）+ 篇章 2 篇 7 题（3+4）+ 讲座 3 篇 10 题（3+3+4） */
+const EXAM_SEGS = {
+  cet4: {name:"四级", segs:[
+    {s:"Section A 短篇新闻", p:[["News 1",1,2],["News 2",3,4],["News 3",5,7]]},
+    {s:"Section B 长对话",   p:[["Conversation 1",8,11],["Conversation 2",12,15]]},
+    {s:"Section C 听力篇章", p:[["Passage 1",16,18],["Passage 2",19,21],["Passage 3",22,25]]}
+  ]},
+  cet6: {name:"六级", segs:[
+    {s:"Section A 长对话",   p:[["Conversation 1",1,4],["Conversation 2",5,8]]},
+    {s:"Section B 听力篇章", p:[["Passage 1",9,11],["Passage 2",12,15]]},
+    {s:"Section C 讲座/讲话", p:[["Lecture 1",16,18],["Lecture 2",19,21],["Lecture 3",22,25]]}
+  ]}
+};
+function examKey(b){
+  b = b || S.bank;
+  if(!b || (b.questions || []).length !== 25) return null;   // 只对整卷 25 题生效
+  if(b._exam === "cet4" || b._exam === "cet6") return b._exam;
+  const t = [b.name, b.subject, (b.chapters && Object.values(b.chapters).join(" ")) || ""].join(" ");
+  if(/六级|CET[\s-]?6|CET6|band\s*6/i.test(t)) return "cet6";
+  if(/四级|CET[\s-]?4|CET4|band\s*4/i.test(t)) return "cet4";
+  return null;
+}
+/* 这道题落在哪一段材料里；返回 {sec,label,from,to,n} */
+function segOf(q){
+  const k = examKey(); if(!k || !q) return null;
+  const i = S.bank.questions.indexOf(q); if(i < 0) return null;
+  const no = i + 1;
+  for(const s of EXAM_SEGS[k].segs){
+    for(const p of s.p){
+      if(no >= p[1] && no <= p[2]) return {sec:s.s, label:p[0], from:p[1], to:p[2], n:p[2]-p[1]+1};
+    }
+  }
+  return null;
+}
+/* 整段打点：当前时间写进这一段的所有题 */
+async function markSeg(which){
+  if(!AE.ready){ toast("先绑定音频"); return; }
+  const q = curList()[S.qi];
+  const seg = segOf(q);
+  if(!seg) return;
+  const t = Math.round(AE.el.currentTime*10)/10;
+  const all = S.bank.questions;
+  let done = 0, need = 0;
+  for(let no = seg.from; no <= seg.to; no++){
+    const x = all[no-1]; if(!x) continue;
+    x.audio = x.audio || {src:"a1"};
+    if(which === "start"){
+      x.audio.start = t;
+      if(x.audio.end != null && x.audio.end <= t) delete x.audio.end;
+      done++;
+    }else{
+      if(x.audio.start == null){ need++; continue; }
+      if(t <= x.audio.start + 1){ need++; continue; }
+      x.audio.end = t; done++;
+    }
+  }
+  await persistBank(); renderPractice();
+  if(!done){ toast(which === "start" ? "没写进去" : "这几题还没设起点"); return; }
+  toast(`第 ${seg.from}–${seg.to} 题${which === "start" ? "起点" : "终点"} → ${fmt(t)}` + (need ? `（${need} 题跳过）` : ""));
+}
+/* 一张表看清：哪个 Section 分几篇材料、每篇几道小题 */
+function showListenMap(){
+  const k = examKey(); if(!k) return;
+  const ex = EXAM_SEGS[k];
+  let rows = "";
+  ex.segs.forEach(s=>{
+    const tot = s.p.reduce((n, p)=>n + p[2]-p[1]+1, 0);
+    rows += `<div class="lmsec">${esc(s.s)} · ${s.p.length} 篇 / ${tot} 题</div>`;
+    s.p.forEach(p=>{
+      rows += `<div class="lmp"><b>${esc(p[0])}</b><span>第 ${p[1]}–${p[2]} 题 · ${p[2]-p[1]+1} 题</span></div>`;
+    });
+  });
+  document.getElementById("sheetBox").innerHTML = `
+    <h2>${esc(ex.name)}听力结构</h2>
+    <div class="filelist" style="margin-bottom:9px">一套 ${esc(ex.name)}听力 25 题。听一段材料，做下面那几道小题。</div>
+    <div class="lmap">${rows}</div>
+    <div class="acts" style="margin-top:13px"><button class="btn pri" id="lmOk">知道了</button></div>`;
+  document.getElementById("sheet").classList.add("show");
+  const cs = document.getElementById("closeS"); if(cs) cs.onclick = closeSheet;
+  document.getElementById("lmOk").onclick = closeSheet;
+}
 async function mark(which){
   if(!AE.ready){ toast("先绑定音频"); return; }
   const list = curList();
@@ -2129,6 +2314,7 @@ async function useBank(id){
   S.bankId = id; S.bank = normalizeBank(raw);
   S.qi = 0; S.sel = {}; S.graded = {}; S.paperDone = false; S.tElapsed = 0;
   S.list = null; S.peek = {};
+  S.seqSel = {}; S.seqGraded = {}; S.seqRes = {}; S.seqPeek = {}; S.sqi = seqPos();
   const p = bankProg(id);
   for(const qid in p){
     const r = p[qid];
@@ -2815,6 +3001,71 @@ function rebuildList(keepId){
   S.qi = i >= 0 ? i : Math.min(S.qi, Math.max(0, S.list.length - 1));
 }
 
+/* --- 整卷（逐题）---
+   整卷不筛选、不随机、不按题切音频：题库原顺序，一题一屏，点「下一题」走。
+   前后有关联的题（同一段听力材料、同一段共用材料）在列表里天然相邻，
+   页面顶部单独标出「本段 · 第 x–y 题 · 本组第 i/n 题」，听的时候一条音轨连着放。 */
+function seqList(){ return (S.bank && S.bank.questions) || []; }
+function seqPos(){
+  const qs = seqList();
+  const last = (LS.get("tl_seq", {}) || {})[S.bankId];
+  const i = last ? qs.findIndex(q => q.id === last) : -1;
+  return i >= 0 ? i : 0;
+}
+function seqSavePos(q){
+  if(!q) return;
+  const m = LS.get("tl_seq", {}) || {};
+  m[S.bankId] = q.id;
+  LS.set("tl_seq", m);
+}
+function matKey(s){ return String(s || "").replace(/\s+/g, "").slice(0, 80); }
+function grpStart(gq){
+  let m = null;
+  gq.forEach(x => { const s = x.audio && x.audio.start; if(s != null && (m == null || s < m)) m = s; });
+  return m;
+}
+function grpEnd(gq){
+  let m = null;
+  gq.forEach(x => { const e = x.audio && x.audio.end; if(e != null && (m == null || e > m)) m = e; });
+  return m;
+}
+/* 当前题属于哪一组：听力按 Section 材料分；其余按「同一段 material」分；都没有就是单题 */
+function groupOf(q){
+  const qs = seqList();
+  const i = qs.indexOf(q);
+  if(i < 0) return null;
+  const seg = segOf(q);
+  if(seg && seg.n > 1){
+    const gq = qs.slice(seg.from - 1, seg.to);
+    return {kind:"listen", sec:seg.sec, label:seg.label, from:seg.from, to:seg.to,
+            n:seg.to - seg.from + 1, idx:i + 1 - seg.from, gq, start:grpStart(gq), end:grpEnd(gq)};
+  }
+  const key = matKey(q.material);
+  if(key){
+    let a = i, b = i;
+    while(a - 1 >= 0 && matKey(qs[a - 1].material) === key) a--;
+    while(b + 1 < qs.length && matKey(qs[b + 1].material) === key) b++;
+    if(b > a){
+      const gq = qs.slice(a, b + 1);
+      return {kind:"material", sec:"共用材料", label:"同一段材料", from:a + 1, to:b + 1,
+              n:b - a + 1, idx:i - a, gq, start:grpStart(gq), end:grpEnd(gq)};
+    }
+  }
+  return null;
+}
+function groupBarHTML(q){
+  const g = groupOf(q);
+  if(!g) return "";
+  return `<div class="gbar">
+    <div class="gt"><span class="gk">${esc(g.sec)}</span><b>${esc(g.label)}</b>
+      <span class="gn"> · 第 ${g.from}–${g.to} 题 · 本组第 ${g.idx + 1}/${g.n} 题</span></div>
+    <div class="ga">
+      ${g.start != null ? `<button class="mini" id="playGroup" title="从本段开头听，不会在本段结尾停">▶ ${fmt(g.start)}${g.end != null ? "–" + fmt(g.end) : ""}</button>` : ``}
+      ${g.idx < g.n - 1 ? `<button class="mini" id="nextGroup">下一组 →</button>` : ``}
+    </div>
+  </div>`;
+}
+
 /* --- 题目操作条 --- */
 function noteHas(r){ return !!(r.note && String(r.note).trim()) || !!(r.noteImgs && r.noteImgs.length); }
 /* 可删的缩略图条（笔记图用） */
@@ -2859,6 +3110,7 @@ function bindOps(q){
   if(stu) stu.onclick = ()=>{
     const v = !rec(q.id).stu;
     patchRec(q.id, {stu: v});
+    if(S.mode === "seq"){ render(); toast(v ? "已斩，下一轮不再出现" : "已恢复"); return; }   // 整卷不改题量
     rebuildList();                    // 斩掉就移出列表，恢复就回到列表
     handoffAudio(curList()[S.qi]); render();
     toast(v ? "已斩，之后不再出现在练习里" : "已恢复");
@@ -3275,26 +3527,31 @@ function bindEmpty(){
 
 /* 题目总览：题号网格，点一下就跳过去 */
 function openGrid(){
-  const list = curList();
+  const isSeq = S.mode === "seq";
+  const list = isSeq ? seqList() : curList();
   if(!list.length){ toast("当前没有题目"); return; }
   const p = bankProg(S.bankId);
   const bits = activeFilters();
+  const curPos = isSeq ? S.sqi : S.qi;
   const cell = (q, i) => {
     const r = p[q.id] || {};
     let cls = "qcell";
-    if(r.stu) cls += " stu";
+    if(isSeq && !!S.seqGraded[q.id]){
+      const sr = S.seqRes[q.id];
+      cls += sr === true ? " ok" : sr === "half" ? " half" : sr === false ? " bad" : "";
+    }else if(r.stu) cls += " stu";
     else if(r.ok === true) cls += " ok";
     else if(r.ok === false) cls += " bad";
     else if(r.ok === "half") cls += " half";
     else if(r.seen) cls += " seen";
-    if(i === S.qi) cls += " cur";
+    if(i === curPos) cls += " cur";
     return `<button class="${cls}" data-i="${i}" title="第 ${q.num} 题 · ${esc(qLabel(q))}">${i+1}${r.star ? "<i>★</i>" : ""}</button>`;
   };
   const done = list.filter(q => { const r = p[q.id] || {}; return r.ok === true || r.ok === false || r.ok === "half"; }).length;
   const box = document.getElementById("sheetBox");
   box.innerHTML = `<h3>题目总览<span class="grow"></span><button class="mini" id="closeG" aria-label="关闭">✕</button></h3>
     <div class="hint" style="text-align:left;margin:0 0 8px">
-      ${bits.length ? `<b style="color:var(--accent)">${esc(bits.join(" · "))}</b>` : "全部"} · 共 ${list.length} 题 · 已作答 ${done}
+      ${isSeq ? "整卷 · 按题库原顺序" : (bits.length ? `<b style="color:var(--accent)">${esc(bits.join(" · "))}</b>` : "全部")} · 共 ${list.length} 题 · 已作答 ${done}
     </div>
     <div class="glegend">
       <span><i class="gdot ok"></i>对</span>
@@ -3305,14 +3562,15 @@ function openGrid(){
     </div>
     <div class="qgrid" id="qgrid">${list.map(cell).join("")}</div>
     <div class="acts" style="margin-top:14px">
-      <button class="btn" id="regrid">按当前筛选重排</button>
+      ${isSeq ? `` : `<button class="btn" id="regrid">按当前筛选重排</button>`}
       <button class="btn pri" id="closeG2">返回题目</button>
     </div>
-    <div class="hint" style="text-align:left;margin-top:8px">做题时列表不会缩短，答完一题的题号还在原位；想让「未做」把已答的移出去，点「按当前筛选重排」。</div>`;
+    <div class="hint" style="text-align:left;margin-top:8px">${isSeq ? "点题号直接跳过去，前后有关联的题就在相邻位置。" : "做题时列表不会缩短，答完一题的题号还在原位；想让「未做」把已答的移出去，点「按当前筛选重排」。"}</div>`;
   document.getElementById("sheet").classList.add("show");
   document.getElementById("closeG").onclick = closeSheet;
   document.getElementById("closeG2").onclick = closeSheet;
-  document.getElementById("regrid").onclick = () => {
+  const rg = document.getElementById("regrid");
+  if(rg) rg.onclick = () => {
     const cur = list[S.qi] && list[S.qi].id;
     rebuildList(cur);
     closeSheet(); render(); toast("已按当前筛选重排");
@@ -3321,6 +3579,7 @@ function openGrid(){
     el.onclick = () => {
       const i = Number(el.dataset.i);
       closeSheet();
+      if(isSeq){ seqJump(i); return; }
       S.qi = i; handoffAudio(list[i]); render(); window.scrollTo({top:0});
     };
   });
@@ -4372,6 +4631,16 @@ document.addEventListener("keydown", (e)=>{
     b.onclick = ()=>{
       const m = b.dataset.m;
       stopTimer();
+      if(m === "seq"){
+        if(!S.bank){ toast("先载入题库"); return; }
+        if(S.mode !== "seq"){
+          S.mode = "seq";
+          S.sqi = seqPos();          // 接着上次这一套停的地方
+          AE.seg = null; AE.segDoneAt = 0; KEEP_PLAY = 0;   // 整卷不按题切音频
+        }
+        render(); window.scrollTo({top:0});
+        return;
+      }
       if(m === "paper"){
         if(!S.bank){ toast("先载入题库"); return; }
         if(S.paper && S.paper.ids && S.paper.ids.length){ S.mode = "paper"; render(); }
